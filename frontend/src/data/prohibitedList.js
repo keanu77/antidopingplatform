@@ -148,6 +148,7 @@ export const prohibitedList = [
       "Hashish",
       "合成大麻素（如 JWH-018）",
     ],
+    isSpecified: true,
   },
   {
     id: "s9",
@@ -227,8 +228,8 @@ export const timingLabels = {
   method: { label: "禁用方法", color: "text-gray-700", bgColor: "bg-gray-100" },
 };
 
-// 清單上的標籤只影響裁罰或監控，不影響「是否違規」。依據：World Anti-Doping Code 2021 第 10 條、
-// WADA 2026 禁用清單與監控計畫。
+// 清單上的標籤只影響裁罰或監控，不影響「是否違規」。此處為 2026 年適用內容：World Anti-Doping
+// Code 2021 第 10 條、WADA 2026 禁用清單與監控計畫。2027 年版見 prohibitedListYears.js。
 export const listLabelGuide = [
   {
     id: "specified",
@@ -267,6 +268,15 @@ export const annualChanges = {
         "M1.4 新增：以再呼吸系統輸送一氧化碳（診斷用途除外）",
         "salmeterol 加上每 8 小時 ≤100µg 的上限",
         "M3.2 明列細胞組成部分（如粒線體）",
+      ],
+    },
+    {
+      year: "2027",
+      items: [
+        "S8 改為禁用 THC 及能模擬 Δ9-THC 作用的半合成與合成大麻素（如 Δ8-THC、HHC）；CBD 仍不禁用",
+        "S9 糖皮質激素不禁用的局部途徑增列陰道給藥，限核准劑量與適應症",
+        "明列 imlunestrant（S4.2）、seladelpar 與 SLU-PP-332／915（S4.4.1）、eplerenone 與 finerenone（S5）",
+        "codeine、hydrocodone 移出監控計畫，仍未列入禁用清單",
       ],
     },
   ],

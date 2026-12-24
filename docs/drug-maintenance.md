@@ -6,7 +6,8 @@
 
 - `data/drugs/catalog.json.gz`：版本控制中的西藥商品與成分快照。
 - `data/drugs/manifest.json`：來源、授權、時間與雜湊。
-- `backend/data/drug-*.json`、`backend/data/substances.json`：名稱對照、規則與來源狀態。
+- `backend/data/drug-*.json`、`backend/data/substances.json`：名稱對照、2026 基準規則與來源狀態。
+- `backend/data/wada-2027-changes.json`：2027 年相對 2026 年的差異、官方來源與雜湊；`shared/wada-rule-years.mjs` 依此產生 2027 年規則。
 - `frontend/public/drug-data/`：建置時生成的瀏覽器索引與明細分片；不進 Git。
 - `artifacts/drugs/`：本機 SQLite、候選更新與查驗證據；不進 Git，也不是正式 D1。
 

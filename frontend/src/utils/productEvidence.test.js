@@ -20,8 +20,13 @@ describe("food and herbal evidence never becomes a product clearance", () => {
     expect(reviewProductEvidence({ compositionScope: "health-effect-components" }).compositionLabel).toContain("不是完整配方");
     expect(reviewProductEvidence({ compositionScope: "not-provided" }).compositionLabel).toContain("未提供完整處方");
   });
+  it("applies the list of the year in which the product is used", () => {
+    const flags = (date) => reviewProductEvidence({ ingredientNames: ["SELADELPAR", "DHEA"] }, date).flags.map((flag) => flag.code);
+    expect(flags("2026-12-31")).toEqual(["S1.1"]);
+    expect(flags("2027-01-01")).toEqual(["S4.4.1", "S1.1"]);
+  });
   it("stops chemical flags for future, prior and invalid dates", () => {
-    for (const date of ["2027-01-01", "2025-12-31", "2026-02-31", "bad"]) {
+    for (const date of ["2028-01-01", "2025-12-31", "2026-02-31", "bad"]) {
       const result = reviewProductEvidence({ ingredientNames: ["DHEA"] }, date);
       expect(result.rulesCurrent).toBe(false);
       expect(result.flags).toEqual([]);

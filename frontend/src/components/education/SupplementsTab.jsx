@@ -9,7 +9,7 @@ import {
   ExternalLink,
 } from "lucide-react";
 
-// 污染風險較高的產品類別與常見無意違規來源（WADA 2026 禁用清單 S6；Geyer 2004 等污染研究）
+// 污染風險較高的產品類別與常見無意違規來源（WADA 2026、2027 禁用清單 S6；Geyer 2004 等污染研究）
 const HIGH_RISK_PRODUCTS = [
   "多成分賽前補充劑（pre-workout）",
   "減重、燃脂類產品",

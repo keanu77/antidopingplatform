@@ -2,7 +2,7 @@ import { S5_RULE_NOTE, S5_EXCEPTIONS_NOTE } from "./s5Rule.js";
 
 // 常見疾病 TUE 重點。檢查表連結來自 CTADA，醫師指引連結來自 WADA；
 // guideline 標示指引發布年月或版本，方便核對時效。
-// 臨床重點依 WADA TUE Physician Guidelines 與 2026 禁用清單整理，僅供教育參考。
+// 臨床重點依 WADA TUE Physician Guidelines 與 2026、2027 禁用清單整理，僅供教育參考。
 
 const CTADA = "https://www.antidoping.org.tw/wp-content/uploads";
 const WADA = "https://www.wada-ama.org/sites/default/files";
@@ -29,7 +29,7 @@ export const tueDiseases = [
     prohibited: ["糖皮質激素及礦物質皮質類固醇"],
     keyPoints: [
       "口服 hydrocortisone 等糖皮質激素於賽內禁用，長期替代治療須申請 TUE。",
-      "腎上腺危象的緊急注射屬急迫治療，可依 ISTUE 4.1(a) 申請追溯 TUE。",
+      "腎上腺危象的緊急注射屬急迫治療，可依 ISTUE 4.1(a)（2027 年起為 4.3(a)） 申請追溯 TUE。",
     ],
     checklistUrl: `${CTADA}/2021/03/TUE申請檢查表_Adrenal-insufficiency.pdf`,
     guidelineUrl: `${WADA}/resources/files/tuec_adrenal_insufficiency_6.0_0.pdf`,
@@ -40,7 +40,7 @@ export const tueDiseases = [
     title: "過敏性休克",
     prohibited: ["糖皮質激素"],
     keyPoints: [
-      "急救時先救命。使用全身性糖皮質激素等禁用物質後，可依 ISTUE 4.1(a) 緊急情況申請追溯 TUE，並保留急救紀錄。",
+      "急救時先救命。使用全身性糖皮質激素等禁用物質後，可依 ISTUE 4.1(a)（2027 年起為 4.3(a)） 緊急情況申請追溯 TUE，並保留急救紀錄。",
     ],
     checklistUrl: `${CTADA}/2021/03/TUE申請檢查表_Anaphylaxis.pdf`,
     guidelineUrl: `${WADA}/resources/files/tuec_anaphylaxis_version3.0.pdf`,
@@ -51,7 +51,7 @@ export const tueDiseases = [
     title: "氣喘",
     prohibited: ["Beta-2 激動劑", "全身性糖皮質激素（賽內）"],
     keyPoints: [
-      "四種吸入劑在限量內免 TUE：Salbutamol（24h ≤1600µg 且每 8h ≤600µg）、Formoterol（24h ≤54µg 且每 12h ≤36µg）、Salmeterol（24h ≤200µg 且每 8h ≤100µg，後者為 2026 新規）、Vilanterol（24h ≤25µg）。",
+      "四種吸入劑在限量內免 TUE：Salbutamol（24h ≤1600µg 且每 8h ≤600µg）、Formoterol（24h ≤54µg 且每 12h ≤36µg）、Salmeterol（24h ≤200µg 且每 8h ≤100µg，後者自 2026 年起）、Vilanterol（24h ≤25µg）。",
       "Terbutaline、所有口服 Beta-2 激動劑，以及超過上述劑量者，一律需 TUE。",
       "尿液 salbutamol >1000 ng/mL、formoterol >40 ng/mL 時，須以藥物動力學研究證明來自治療劑量。",
       "運動誘發支氣管收縮不能只靠症狀診斷，需客觀激發試驗，例如 EVH 後 FEV1 自基線下降 ≥10% 為陽性。",
@@ -232,7 +232,7 @@ export const tueDiseases = [
     keyPoints: [
       "morphine、oxycodone、fentanyl 等麻醉劑僅賽內禁用；tramadol 自 2024 年起列入 S7。",
       "急性或術後於賽內需要使用，可依緊急情況申請追溯 TUE，但須有完整病歷。",
-      "codeine、hydrocodone 目前屬監控計畫、未列禁用（2026），監控項目每年可能調整。",
+      "codeine、hydrocodone 未列入禁用清單；兩者 2026 年屬監控計畫，2027 年起移出監控。複方產品仍須逐一核對其他成分。",
     ],
     alternatives: "paracetamol、NSAIDs、局部麻醉劑不在禁用清單，可優先考慮。",
     checklistUrl: `${CTADA}/2023/11/TUE申請檢查表_pain_management_december_2021.pdf`,

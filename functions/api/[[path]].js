@@ -1,4 +1,4 @@
-import { publicQuiz, publicSubstance } from "../../shared/content-evidence.mjs";
+import { publicQuiz, publicSubstance, publicSubstanceData } from "../../shared/content-evidence.mjs";
 /**
  * /api/* 的單一路由入口（Cloudflare Pages Functions）。
  *
@@ -277,7 +277,7 @@ export async function onRequest({ request, env, params }) {
 
   // ---- /api/tue ----
   if (group === "tue") {
-    if (a === "substances") return json({ ...substancesData, substances: Object.fromEntries(Object.entries(substancesData.substances).map(([key, value]) => [key, publicSubstance(value)])) }, 200, NO_STORE);
+    if (a === "substances") return json(publicSubstanceData(substancesData), 200, NO_STORE);
     if (a === "check") {
       if (method !== "POST") return json({ error: "需使用 POST" }, 405, NO_STORE);
       const parsed = await readJson(request);

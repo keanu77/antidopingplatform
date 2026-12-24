@@ -1,7 +1,7 @@
 {
   "_meta": {
     "source": "World Anti-Doping Code 2021, Article 2 (違反運動禁藥管制規則) 與前言 The Spirit of Sport",
-    "note": "以 2021 年版《世界運動禁藥管制規範》為準；ADRV 共 11 類，運動精神價值共 12 項"
+    "note": "以 2021 年版《世界運動禁藥管制規範》為準；ADRV 共 11 類，運動精神價值共 12 項。2027 年版（2027-01-01 生效）違規類型條號與名稱相同，運動精神改寫為三組價值，見 spiritEditions"
   },
   "adrvTypes": [
     {
@@ -73,25 +73,55 @@
     }
   ],
   "spiritValues": [
-    { "value": "健康", "valueEn": "Health" },
-    { "value": "倫理、公平競賽與誠實", "valueEn": "Ethics, fair play and honesty" },
+    {
+      "value": "健康",
+      "valueEn": "Health"
+    },
+    {
+      "value": "倫理、公平競賽與誠實",
+      "valueEn": "Ethics, fair play and honesty"
+    },
     {
       "value": "規範所載之運動員權利",
       "valueEn": "Athletes' rights as set forth in the Code",
       "isNew2021": true
     },
-    { "value": "卓越的表現", "valueEn": "Excellence in performance" },
-    { "value": "品格與教育", "valueEn": "Character and education" },
-    { "value": "樂趣與喜悅", "valueEn": "Fun and joy" },
-    { "value": "團隊合作", "valueEn": "Teamwork" },
-    { "value": "奉獻與投入", "valueEn": "Dedication and commitment" },
-    { "value": "遵守規則與法律", "valueEn": "Respect for rules and laws" },
+    {
+      "value": "卓越的表現",
+      "valueEn": "Excellence in performance"
+    },
+    {
+      "value": "品格與教育",
+      "valueEn": "Character and education"
+    },
+    {
+      "value": "樂趣與喜悅",
+      "valueEn": "Fun and joy"
+    },
+    {
+      "value": "團隊合作",
+      "valueEn": "Teamwork"
+    },
+    {
+      "value": "奉獻與投入",
+      "valueEn": "Dedication and commitment"
+    },
+    {
+      "value": "遵守規則與法律",
+      "valueEn": "Respect for rules and laws"
+    },
     {
       "value": "尊重自己與其他參與者",
       "valueEn": "Respect for self and other participants"
     },
-    { "value": "勇氣", "valueEn": "Courage" },
-    { "value": "社群精神與團結", "valueEn": "Community and solidarity" }
+    {
+      "value": "勇氣",
+      "valueEn": "Courage"
+    },
+    {
+      "value": "社群精神與團結",
+      "valueEn": "Community and solidarity"
+    }
   ],
   "listStructure": {
     "allTimes": {
@@ -107,8 +137,110 @@
     "particularSports": {
       "label": "特定運動禁用",
       "categories": "P1（Beta 阻斷劑）",
-      "note": "僅於特定運動項目禁用；射箭與射擊為賽內外皆禁，其餘相關項目僅賽內禁用。"
+      "note": "僅於特定運動項目禁用；射箭、射擊與 CMAS 水下運動（自由潛水、魚槍捕魚、水下標靶射擊）為賽內外皆禁，其餘相關項目僅賽內禁用。"
     },
     "inCompetitionDefinition": "賽內（In-Competition）原則上指運動員預定參加之比賽前一日 23:59 起，至該比賽及相關檢體採集程序結束為止（除非國際單項運動總會另有規定）。"
+  },
+  "spiritEditions": {
+    "2027": {
+      "source": "World Anti-Doping Code 2027, Fundamental Rationale（第 13–14 頁）",
+      "groups": [
+        {
+          "title": "在運動中體現的價值",
+          "values": [
+            {
+              "value": "社群",
+              "valueEn": "Community"
+            },
+            {
+              "value": "平等",
+              "valueEn": "Equality"
+            },
+            {
+              "value": "樂趣與喜悅",
+              "valueEn": "Fun and joy"
+            },
+            {
+              "value": "尊重",
+              "valueEn": "Respect"
+            },
+            {
+              "value": "團結",
+              "valueEn": "Solidarity"
+            }
+          ]
+        },
+        {
+          "title": "運動員展現的價值",
+          "values": [
+            {
+              "value": "成就",
+              "valueEn": "Accomplishment"
+            },
+            {
+              "value": "投入",
+              "valueEn": "Commitment"
+            },
+            {
+              "value": "勇氣",
+              "valueEn": "Courage"
+            },
+            {
+              "value": "紀律",
+              "valueEn": "Discipline"
+            },
+            {
+              "value": "卓越的表現",
+              "valueEn": "Excellence in performance"
+            },
+            {
+              "value": "公平競賽",
+              "valueEn": "Fair play"
+            },
+            {
+              "value": "誠實",
+              "valueEn": "Honesty"
+            },
+            {
+              "value": "個人責任",
+              "valueEn": "Personal responsibility"
+            }
+          ]
+        },
+        {
+          "title": "運動禁藥管制計畫蘊含的價值",
+          "values": [
+            {
+              "value": "規範所載之運動員權利與責任",
+              "valueEn": "Athletes' rights and responsibilities as set forth in the Code"
+            },
+            {
+              "value": "與他人合作",
+              "valueEn": "Cooperation with others"
+            },
+            {
+              "value": "教育與知識",
+              "valueEn": "Education and knowledge"
+            },
+            {
+              "value": "公平",
+              "valueEn": "Fairness"
+            },
+            {
+              "value": "健康",
+              "valueEn": "Health"
+            },
+            {
+              "value": "尊重人權",
+              "valueEn": "Respect for human rights"
+            },
+            {
+              "value": "尊重規則、法律與正義",
+              "valueEn": "Respect for rules, laws and justice"
+            }
+          ]
+        }
+      ]
+    }
   }
 }

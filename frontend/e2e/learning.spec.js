@@ -27,6 +27,8 @@ for (const [role, title] of [['athlete', '上場前，自己也會查核'], ['co
 }
 
 test('quiz keeps the drawn questions paired with answers, supports wrong-answer practice and clears progress', async ({ page }) => {
+  // Fixed start so the reminder date stays inside the saved-progress window.
+  await page.clock.install({ time: new Date('2026-10-23T12:00:00+08:00') });
   await page.goto('/quiz');
   await page.getByRole('button', { name: /知識測驗（隨機/ }).click();
   const seen = [];

@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { ExternalLink, ArrowLeft, AlertTriangle } from "lucide-react";
-import { assessDrugProduct, DRUG_RULE_VERSION, DRUG_SPORTS } from "../utils/drugAssessment.js";
+import { assessDrugProduct, DRUG_RULE_YEARS, DRUG_SPORTS } from "../utils/drugAssessment.js";
 import { taiwanDate } from "../utils/drugCatalog.js";
 
 const tones = {
@@ -60,7 +60,7 @@ export default function DrugProductDetail({ product, manifest, onClose, headingR
         <p className="mb-4 text-sm text-gray-600">以下條件會同時套用至賽內、賽外判讀。請依實際用法選擇，不能僅從劑型推定。</p>
         <div className="grid gap-4 sm:grid-cols-2">
           <label className="text-sm font-medium text-gray-700">給藥途徑<select className={fieldClass} value={route} onChange={(e) => setRoute(e.target.value)}>
-            <option value="">尚未確認</option><option value="oral">口服／口腔黏膜</option><option value="inhaled">吸入</option><option value="injection">注射（尚未確認是否為靜脈）</option><option value="intravenous">靜脈輸注／注射</option><option value="non-intravenous-injection">非靜脈注射（肌肉／皮下／關節等）</option><option value="ophthalmic">眼部局部使用</option><option value="dermal">皮膚外用</option><option value="topical">其他局部／尚未細分（鼻／耳等）</option><option value="rectal">直腸</option>
+            <option value="">尚未確認</option><option value="oral">口服／口腔黏膜</option><option value="inhaled">吸入</option><option value="injection">注射（尚未確認是否為靜脈）</option><option value="intravenous">靜脈輸注／注射</option><option value="non-intravenous-injection">非靜脈注射（肌肉／皮下／關節等）</option><option value="ophthalmic">眼部局部使用</option><option value="dermal">皮膚外用</option><option value="topical">其他局部／尚未細分（鼻／耳等）</option><option value="rectal">直腸</option><option value="vaginal">陰道</option>
           </select></label>
           <label className="text-sm font-medium text-gray-700">運動項目<select className={fieldClass} value={sport} onChange={(e) => setSport(e.target.value)}>
             <option value="">尚未確認</option>{DRUG_SPORTS.map((item) => <option key={item} value={item}>{item}</option>)}<option value="其他運動">其他運動（確認不屬上述項目）</option>
@@ -68,7 +68,7 @@ export default function DrugProductDetail({ product, manifest, onClose, headingR
           <label className="text-sm font-medium text-gray-700">是否併用 S5 利尿劑／掩蔽劑<select className={fieldClass} value={concomitant} onChange={(e) => setConcomitant(e.target.value)}>
             <option value="unknown">尚未確認</option><option value="none">已確認沒有併用</option><option value="prohibited">有併用禁用的 S5 物質</option><option value="exception">已由專業人員確認符合 S5 例外</option>
           </select></label>
-          <label className="text-sm font-medium text-gray-700">使用日期<input type="date" className={fieldClass} required value={date} onChange={(e) => setDate(e.target.value)} /></label>
+          <label className="text-sm font-medium text-gray-700">使用日期<input type="date" className={fieldClass} required value={date} onChange={(e) => setDate(e.target.value)} aria-describedby="drug-date-help" /></label>
           {inside.ingredients.some((item) => item.sexRestriction) && <label className="text-sm font-medium text-gray-700">S2 性別適用條件<select className={fieldClass} value={sex} onChange={(e) => setSex(e.target.value)}>
             <option value="">尚未確認</option><option value="male">男性，適用本項限制</option><option value="female">女性，不適用本項男性限制</option>
           </select><span className="mt-1 block text-xs font-normal text-gray-500">此選項只判讀列名 S2 條款，不判定參賽資格；適用性不明時請由醫療人員確認。</span></label>}
@@ -76,11 +76,12 @@ export default function DrugProductDetail({ product, manifest, onClose, headingR
             <option value="">尚未確認</option><option value="systemic">一般全身用途</option><option value="local-anesthetic">已確認用於局部麻醉</option>
           </select><span className="mt-1 block text-xs font-normal text-gray-500">此例外須由醫療人員確認與局部麻醉藥共同使用，注射另須確認非靜脈途徑；不能只因配方含麻醉藥就選此例外。鼻、眼等局部給藥依上方途徑判讀。</span></label>}
         </div>
+        <p id="drug-date-help" className="mt-3 text-xs text-gray-500">依使用日期套用當年度 WADA 清單（目前支援 {DRUG_RULE_YEARS.map((rule) => rule.year).join("、")} 年）。跨年使用時，請以比賽日期再判讀一次。</p>
       </fieldset>
 
       <div className="grid gap-4 sm:grid-cols-2" aria-live="polite">
         {[["比賽期間", inside], ["非比賽期間", outside]].map(([label, result]) => <div key={label} className={`rounded-lg border p-4 ${tones[result.verdict]}`}>
-          <p className="text-sm font-medium">{label} · WADA {result.ruleYear}</p>
+          <p className="text-sm font-medium">{label} · {result.ruleYear ? `WADA ${result.ruleYear}` : "無適用年度規則"}</p>
           <p className="mt-2 text-lg font-bold">{result.label}</p>
           <p className="mt-2 text-sm">{result.unknownCount > 0 ? `${result.unknownCount} 個成分名稱／途徑仍待確認。` : "請一併閱讀各成分的條件與注意事項。"}</p>
         </div>)}
@@ -125,7 +126,7 @@ export default function DrugProductDetail({ product, manifest, onClose, headingR
       </details>}
       <div className="mt-6 flex flex-wrap gap-x-5 gap-y-3 text-sm">
         <External href="https://www.check-antidoping.org.tw/inquiry.php?category=2">前往 TADA 核對商品</External>
-        <External href={DRUG_RULE_VERSION.sourceUrl}>WADA 2026 原始清單</External>
+        {DRUG_RULE_YEARS.filter((rule) => !inside.ruleYear || rule.year === inside.ruleYear).map((rule) => <External key={rule.year} href={rule.sourceUrl}>WADA {rule.year} 原始清單</External>)}
         <External href={manifest.sources.licenses.dataset}>TFDA 藥品資料來源</External>
       </div>
       <p className="mt-4 text-xs leading-relaxed text-gray-500">資料取得時間：{new Date(manifest.retrievedAt).toLocaleString("zh-TW")}。{manifest.attribution}</p>

@@ -46,6 +46,17 @@ describe('anonymous learning progress', () => {
     expect(contentRevision({ option: 'A' })).not.toBe(contentRevision({ option: 'B' }));
   });
 
+  it('keeps saving after the 2027 boundary, and stops when no question has current rules', () => {
+    const next = new Date('2027-01-15T12:00:00+08:00').getTime();
+    const storage = storageMock();
+    expect(saveProgress(storage, { ...progress, reviewOn: '2027-02-01' }, next)).toBe(true);
+    expect(readProgress(storage, next).answers).toEqual([answer]);
+    expect(progressExpiry(next)).toBe(next + 90 * 24 * 60 * 60 * 1000);
+    const exam = allQuestions.find(q => q.id === 'kn4');
+    expect(saveProgress(storage, { ...progress, answers: [{ questionId: 'kn4', optionIndex: 0, option: exam.options[0] }] }, next)).toBe(false);
+    expect(saveProgress(storageMock(), emptyProgress(), new Date('2028-01-01T00:00:00+08:00').getTime())).toBe(false);
+  });
+
   it('clears only this feature storage, including the reminder and wrong answers', () => {
     const storage = storageMock(); saveProgress(storage, progress, now);
     expect(clearProgress(storage)).toBe(true);

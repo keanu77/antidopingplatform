@@ -1,6 +1,6 @@
 // TUE 制度內容（基礎知識／申請指引／工具分頁共用）。
 // 依據：WADA ISTUE（2023 年 1 月版）、World Anti-Doping Code 2021、2026 禁用清單。
-// 2027/1/1 起 2027 Code 與新版 ISTUE 生效，條號與細節屆時需統一在此檔更新。
+// 2027-01-01 起的內容在 tueGuideYears.js；頁面一律經由 tueGuideFor(年度) 取用有年度差異的部分。
 
 export const ISTUE_VERSION = "ISTUE 2023";
 
@@ -128,6 +128,8 @@ export const documentationStandard = [
 ];
 
 // ISTUE 2023 第 4.1 條：追溯 TUE 的五種情形；第 4.3 條另立
+export const retroactiveIntro = "ISTUE 2023 第 4.1 條列出五種可以事後申請的情形：";
+
 export const retroactiveGrounds = [
   { code: "4.1(a)", text: "需要緊急或急迫的醫療治療" },
   {

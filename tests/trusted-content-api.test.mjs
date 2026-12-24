@@ -24,8 +24,24 @@ test('actual Pages responses expose source identity and prevent missing-evidence
     assert.doesNotMatch(pending.data.explanation,/一般允許|無需 TUE/);
   }
 });
-test('actual Pages endpoint expires all2026 decisions and legacy scores at2027 boundary',async t=>{
-  t.mock.timers.enable({apis:['Date'],now:new Date('2027-01-01T12:00:00Z')});
+test('actual Pages endpoint serves the checked 2027 edition from Taiwan midnight',async t=>{
+  t.mock.timers.enable({apis:['Date'],now:new Date('2026-12-31T15:59:59Z')});
+  const before=await api('tue/substances');
+  assert.equal(before.data._meta.listVersion,'2026');assert.equal(before.data.substances.codeine.prohibition,'monitored');
+  assert.equal(before.data.substances.prednisolone.routes.vaginal,undefined);
+  t.mock.timers.setTime(new Date('2026-12-31T16:00:00Z').getTime());
+  const after=await api('tue/substances');
+  assert.equal(after.headers.get('Cache-Control'),'no-store');
+  assert.equal(after.data._meta.listVersion,'2027');assert.equal(after.data.substances.codeine.prohibition,'not-prohibited');
+  assert.equal(after.data.substances.prednisolone.routes.vaginal.status,'conditions-required');
+  assert.equal(Object.values(after.data.substances).filter(drug=>drug.evidence.valid&&drug.ruleVersion==='wada-2027').length,44);
+  for(const drug of Object.values(after.data.substances).filter(drug=>!drug.evidence.valid)){assert.equal(drug.needsTUE,null);assert.equal(drug.prohibition,'unverified');}
+  const check=await api('tue/check',{drugName:'codeine'});
+  assert.equal(check.data.prohibition,'not-prohibited');assert.equal(check.data.ruleVersion,'wada-2027');
+  const quiz=await api('education/quizzes/1/answer',{answer:1});assert.notEqual(quiz.data.correct,null);
+});
+test('actual Pages endpoint stops every decision after the last checked year',async t=>{
+  t.mock.timers.enable({apis:['Date'],now:new Date('2028-01-01T12:00:00Z')});
   const all=await api('tue/substances');
   assert.equal(all.headers.get('Cache-Control'),'no-store');
   for(const drug of Object.values(all.data.substances)){assert.equal(drug.needsTUE,null);assert.equal(drug.evidence.valid,false);}

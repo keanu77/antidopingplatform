@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-24 · WADA 2027 rules
+
+- Keep the 2026 and 2027 rules side by side and select them by date (Taiwan time): 2026 rules apply through 2026-12-31, 2027 rules from 2027-01-01. Product assessments accept a future date of use.
+- Apply the 2027 List changes: S8 scope, vaginal route for S9 glucocorticoids, newly named S4.2 / S4.4.1 / S5 substances, and codeine / hydrocodone leaving the monitoring programme.
+- Update the 2027 Code, International Standard for Testing and TUE standard wording in the quiz, TUE guide, list labels and Spirit of Sport section.
+- Correct dihydrocodeine: it was shown as not listed, but is in the 2026 and 2027 in-competition monitoring programmes (not prohibited).
+- Correct the P1 summary: CMAS underwater sports are also prohibited out of competition.
+- Unchanged ingredients carry forward their 2026 evidence with a visible notice. Clinical review remains pending; six drugs still have no decision. Glucocorticoid washout guidance is still the September 2025 edition.
+
 ## v1.0.0 · 2026-10-23
 
 First documented GitHub release of the existing deployed platform.

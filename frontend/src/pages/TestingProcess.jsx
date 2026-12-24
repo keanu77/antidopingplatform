@@ -58,7 +58,7 @@ const steps = [
   },
 ];
 
-// 賽外檢測與長期監測（WADA Code 2021 第 2.4 條、ISTI、運動員生物護照）
+// 賽外檢測與長期監測（WADA Code 第 2.4 條、ISTI 2023／IST 2027、運動員生物護照；2021 與 2027 年版數字相同）
 const monitoringTopics = [
   {
     title: "A／B 樣本與覆核權",

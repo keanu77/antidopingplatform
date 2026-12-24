@@ -1,8 +1,15 @@
-import { registry, assessEvidence, calendarDate } from '../../../shared/content-evidence.mjs';
+import { registry, assessEvidence, calendarDate, resolveRuleVersion } from '../../../shared/content-evidence.mjs';
 
 export function questionEvidence(question, asOf = calendarDate(), catalog = registry) {
   const id = `quiz:${question?.id}`;
-  return assessEvidence(id, catalog.entries[id]?.ruleVersion, asOf, catalog);
+  return assessEvidence(id, resolveRuleVersion(id, asOf, catalog), asOf, catalog);
+}
+
+// Wording that names a rule year follows the edition in force. Options and the
+// answer index never vary, so a session keeps meaning across the boundary.
+export function questionForDate(question, asOf = calendarDate(), catalog = registry) {
+  const edition = question?.editions?.[resolveRuleVersion(`quiz:${question?.id}`, asOf, catalog)];
+  return edition ? { ...question, ...edition } : question;
 }
 
 export function eligibleQuestions(questions, asOf = calendarDate(), catalog = registry) {
@@ -29,7 +36,7 @@ export function answerQuestion(session, question, optionIndex, asOf = calendarDa
 
 export function sessionResults(session, questions, asOf = calendarDate(), catalog = registry) {
   return session.answers.map(answer => {
-    const question = questions.find(q => q.id === answer.questionId);
+    const question = questionForDate(questions.find(q => q.id === answer.questionId), asOf, catalog);
     const valid = question && question.options[answer.optionIndex] === answer.option && questionEvidence(question, asOf, catalog).valid;
     return { ...answer, question, correct: valid ? answer.optionIndex === question.correctIndex : null };
   });

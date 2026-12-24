@@ -1,7 +1,30 @@
 import { useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { registry, assessEvidence } from '../../../shared/content-evidence.mjs';
+import { registry, assessEvidence, evidenceEdition, resolveRuleVersion } from '../../../shared/content-evidence.mjs';
+import { changes2027, ruleYearFor } from '../../../shared/wada-rule-years.mjs';
 import EvidenceLinks from '../components/EvidenceLinks';
+import useContentDate from '../utils/useContentDate';
+
+const TRANSITION_SOURCES = ['list-2027', 'list-2027-changes', 'list-2027-notes', 'monitoring-2027', 'code-2027', 'ist-2027', 'istue-2027'];
+
+function RegistryEntry({ id, entry, asOf, open }) {
+  const current = resolveRuleVersion(id, asOf);
+  const evidence = assessEvidence(id, current, asOf);
+  const editions = [entry.ruleVersion, ...Object.keys(entry.editions ?? {})].map(version => evidenceEdition(id, version));
+  return <details open={open || undefined} className="rounded-lg border border-gray-200 bg-white p-4">
+    <summary className="cursor-pointer font-semibold">{entry.title} <span className="font-normal text-sm">（{registry.statusLabels[evidenceEdition(id, current).verificationStatus]}）</span></summary>
+    <p className="mt-3 text-sm text-gray-600">識別碼：{id} · 目前採用：{registry.versions[current].label}</p>
+    {!evidence.valid && <p className="mt-2 text-amber-800">{evidence.reason}</p>}
+    <EvidenceLinks evidenceId={id} />
+    <h3 className="font-semibold mt-3">各年度版本</h3>
+    <ul className="mt-1 space-y-2 text-sm">{editions.map(edition => {
+      const version = registry.versions[edition.ruleVersion];
+      return <li key={edition.ruleVersion}><strong>{version.label}</strong>：有效期間 {version.effectiveFrom || '尚未確認'} 起，至 {version.effectiveUntil || '尚未確認'} 前；複核期限 {edition.nextReviewAt}；責任角色 {edition.ownerRole}。{edition.reviewScope}</li>;
+    })}</ul>
+    <h3 className="font-semibold mt-3">修訂紀錄</h3>
+    <ul className="list-disc pl-5 text-sm">{editions.flatMap(edition => edition.history).map((item, index) => <li key={index}>{item.date}：{item.action}（{item.role}）</li>)}</ul>
+  </details>;
+}
 
 export default function ContentSources() {
   const [params] = useSearchParams();
@@ -11,27 +34,26 @@ export default function ContentSources() {
 
 function SourceRegistry({ selectedId }) {
   const [query, setQuery] = useState(selectedId);
+  const asOf = useContentDate();
+  const currentYear = ruleYearFor(asOf);
   const entries = Object.entries(registry.entries).filter(([id,e]) => `${id} ${e.title}`.toLowerCase().includes(query.toLowerCase()));
   return <div className="max-w-4xl mx-auto space-y-8">
     <header><h1 className="text-3xl font-bold">來源、規則版本與核對紀錄</h1><p className="mt-3 text-gray-700">完整盤點 50 項藥物、16 題正式測驗及 70 題舊題庫。來源核對與臨床簽核是不同程序；尚無逐項具名專業簽核紀錄。</p><Link to="/editorial-policy" className="inline-block mt-3 text-primary-700 underline">編輯政策與內容更正</Link></header>
     <section id="rule-transition" className="rounded-lg border border-amber-200 bg-amber-50 p-5 space-y-3">
       <h2 className="text-xl font-bold">2026／2027 規則交接</h2>
-      <p>目前平台啟用的藥物規則為 2026 清單，有效期間為 2026-01-01 至 2026-12-31。WADA 已於 2026-09-21 公布 2027 清單，官方生效日為 2027-01-01。</p>
-      <p>2027 版在本平台仍為「已公布、未啟用」。完成逐項來源核對、差異更新、日期與判定測試後，才會另行發布。跨年不會自動把舊規則標成新版；過期、缺證據或逾複核日會停止確定判定。</p>
-      <p className="text-sm">平台內容有效期與複核期限統一以臺灣時間（Asia/Taipei，UTC+08:00）為準，於日期邊界重新檢查。這是內容版本的有效期限，不是個別賽會的賽內／賽外時段判定。</p>
-      <a className="block text-primary-700 underline" href={registry.sources['list-2027'].url} target="_blank" rel="noopener noreferrer">開啟 WADA 2027 官方公告、清單與修訂摘要</a>
-      <p className="text-sm">公告及日期核對：2026-10-23；負責角色：規則內容維護編輯；下次複核：2026-12-31。這不是已完成 2027 全站內容審查的聲明。</p>
+      <p>平台同時保存兩個年度的規則，依臺灣日期自動選用：2026-12-31 以前適用 2026 清單與 2021 Code，2027-01-01 起適用 2027 清單與 2027 Code。查詢工具可選未來的使用日期，提前確認跨年後的判定。</p>
+      <p>目前日期 {asOf} 適用：{currentYear ? `${currentYear} 年規則` : '無已核對的年度規則，停止確定判定'}。</p>
+      <h3 className="font-semibold">2027 清單與 2026 清單的差異</h3>
+      <ul className="list-disc pl-5 space-y-1 text-sm">{changes2027.changes.map(change => <li key={`${change.section}-${change.page}`}><strong>{change.section}</strong>（第 {change.page} 頁）：{change.summary}</li>)}</ul>
+      <p className="text-sm">{changes2027.carryForward.basis}</p>
+      <p className="text-sm">平台內容有效期與複核期限統一以臺灣時間（Asia/Taipei，UTC+08:00）為準，於日期邊界重新檢查。這是內容版本的有效期限，不是個別賽會的賽內／賽外時段判定。過期、缺證據或逾複核日會停止確定判定。</p>
+      <ul className="space-y-1">{TRANSITION_SOURCES.map(id => <li key={id}><a className="text-primary-700 underline" href={registry.sources[id].url} target="_blank" rel="noopener noreferrer">{registry.sources[id].title}</a><span className="text-sm text-gray-700">（{registry.sources[id].publisher}）</span></li>)}</ul>
+      <p className="text-sm">2027 版核對日期：{changes2027.checkedAt}；負責角色：規則內容維護編輯；下次複核：{registry.versions['wada-2027'].nextReviewAt}。這是來源核對，不是專業臨床簽核；糖皮質激素清除期仍依 WADA 2025-09 指引，2027 年版更新（待確認）。</p>
     </section>
     <section className="space-y-3"><h2 className="text-xl font-bold">逐項來源登錄</h2><p className="text-gray-700">44 項藥物已核對所列規則來源；6 項尚缺個別許可證據，工具顯示資料不足，不代表禁用。舊題庫僅第 1 題已核對，另外 69 題暫停答案評分。</p>
       <label className="block font-medium" htmlFor="source-search">搜尋藥物、題目或來源識別碼</label><input id="source-search" value={query} onChange={e=>setQuery(e.target.value)} className="w-full rounded-lg border border-gray-300 px-4 py-3" placeholder="例如 salbutamol、sc4、legacy-quiz" />
       <p role="status" className="text-sm text-gray-600">找到 {entries.length} 項</p>
-      {entries.map(([id,e]) => <details key={id} open={selectedId === id || undefined} className="rounded-lg border border-gray-200 bg-white p-4">
-        <summary className="cursor-pointer font-semibold">{e.title} <span className="font-normal text-sm">（{registry.statusLabels[e.verificationStatus]}）</span></summary>
-        <p className="mt-3 text-sm text-gray-600">識別碼：{id} · {registry.versions[e.ruleVersion].label}</p>
-        <p className="mt-2">{e.reviewScope}</p><p className="mt-2 text-sm">責任角色：{e.ownerRole}；複核期限：{e.nextReviewAt}；有效期間：{registry.versions[e.ruleVersion].effectiveFrom || "尚未確認"} 起，至 {registry.versions[e.ruleVersion].effectiveUntil || "尚未確認"} 前。</p>
-        {!assessEvidence(id,e.ruleVersion).valid && <p className="mt-2 text-amber-800">{assessEvidence(id,e.ruleVersion).reason}</p>}
-        <EvidenceLinks evidenceId={id}/><h3 className="font-semibold mt-3">修訂紀錄</h3><ul className="list-disc pl-5 text-sm">{e.history.map((h,i)=><li key={i}>{h.date}：{h.action}（{h.role}）</li>)}</ul>
-      </details>)}
+      {entries.map(([id, entry]) => <RegistryEntry key={id} id={id} entry={entry} asOf={asOf} open={selectedId === id} />)}
       {!entries.length && <p>沒有符合的登錄；查無資料不代表允許。</p>}
     </section>
     <Link to="/case-learning" className="text-primary-700 underline">查看 30 案教學與案例證據待辦</Link>

@@ -158,6 +158,23 @@ test("lecture scenarios Q1–Q3 resolve to the taught answers through the decisi
   assert.equal(evaluateDrug(substances.pseudoephedrine, { route: "oral", inCompetition: true, s5Concomitant: "none" }).verdict, "permitted-threshold");
 });
 
+test("2027 TUE guide renumbers the criteria and retroactive articles without editing the 2026 text", async () => {
+  const { tueGuideFor } = await import("../frontend/src/data/tueGuideYears.js");
+  const [current, next] = [tueGuideFor("2026"), tueGuideFor("2027")];
+  assert.deepEqual(current.approvalCriteria.map((item) => item.code), ["4.2(a)", "4.2(b)", "4.2(c)", "4.2(d)"]);
+  assert.match(current.approvalCriteria[2].title, /替代治療/);
+  assert.match(next.approvalCriteria[1].title, /替代/);
+  assert.match(next.approvalCriteria[2].title, /不超過回復正常健康/);
+  assert.deepEqual(current.retroactiveGrounds.map((item) => item.code[2]), ["1", "1", "1", "1", "1"]);
+  assert.deepEqual(next.retroactiveGrounds.map((item) => item.code), ["4.3(a)", "4.3(b)", "4.3(c)", "4.3(d)", "4.3(e)"]);
+  assert.deepEqual([current.retroactiveFairness.code, next.retroactiveFairness.code], ["4.3", "4.4"]);
+  assert.match(next.timingRules[1].body, /條文未訂固定天數/);
+  assert.match(next.lifecycleItems[0].body, /不超過 10 年/);
+  assert.match(next.lifecycleItems[3].body, /自動承認/);
+  assert.equal(next.timingRules.length, current.timingRules.length);
+  assert.throws(() => tueGuideFor("2028"));
+});
+
 test("Pages lookup preserves the S5 and P1 fields needed by the shared decision engine", async () => {
   for (const key of ["salbutamol", "formoterol", "ephedrine", "methylephedrine", "pseudoephedrine"]) {
     const drug = await api("tue/check", { drugName: key });
@@ -182,6 +199,12 @@ test("education API classifies SARMs, tibolone and IGF-1 in their WADA 2026 sect
   assert.match(subgroup("S1", "S1.2").examples, /SARM/);
   assert.doesNotMatch(subgroup("S2", "S2.2").examples, /IGF-1/);
   assert.match(subgroup("S2", "S2.3").examples, /IGF-1/);
+});
+
+test("education API names every P1 sport that is also prohibited out of competition", async () => {
+  const { listStructure, spiritEditions } = await api("education/adrv");
+  assert.match(listStructure.particularSports.note, /射箭、射擊與 CMAS 水下運動.*賽內外皆禁/);
+  assert.deepEqual(spiritEditions["2027"].groups.map((group) => group.values.length), [5, 8, 7]);
 });
 
 test("every TUE disease card carries both official links and a dated guideline label", () => {

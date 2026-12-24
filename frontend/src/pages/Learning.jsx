@@ -2,9 +2,10 @@ import { useEffect, useRef } from 'react';
 import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { ArrowRight, BookOpen, Printer, Trash2 } from 'lucide-react';
 import EvidenceLinks from '../components/EvidenceLinks';
-import { learningPaths, sharedLearningSources } from '../data/learningPaths';
+import { learningPaths, sharedLearningSourcesFor } from '../data/learningPaths';
 import { registry } from '../../../shared/content-evidence.mjs';
 import { SITE_URL } from '../data/routeMeta';
+import useContentDate from '../utils/useContentDate';
 import useLearningProgress from '../utils/useLearningProgress';
 
 function ResourceLink({ href, children, className = 'text-emerald-800 underline underline-offset-4' }) {
@@ -15,6 +16,7 @@ function ResourceLink({ href, children, className = 'text-emerald-800 underline 
 export default function Learning() {
   const [params] = useSearchParams();
   const location = useLocation();
+  const asOf = useContentDate();
   const path = learningPaths.find(item => item.id === params.get('role')) || learningPaths[0];
   const { progress, update, clear, status } = useLearningProgress();
   const headingRef = useRef(null);
@@ -112,7 +114,7 @@ export default function Learning() {
     <section className="mb-8 border-t border-gray-200 pt-6" aria-labelledby="shared-sources-heading">
       <h2 id="shared-sources-heading" className="text-xl font-bold mb-3">三種角色共用的來源</h2>
       <p className="text-gray-700 text-sm mb-4">來源用來核對規則；課程用來循序學習。請先看適用年度、核對範圍與待查項目。</p>
-      <ul className="space-y-3">{sharedLearningSources.map(id => <li key={id}><ResourceLink href={registry.sources[id].url}>{registry.sources[id].title}</ResourceLink></li>)}
+      <ul className="space-y-3">{sharedLearningSourcesFor(asOf).map(id => <li key={id}><ResourceLink href={registry.sources[id].url}>{registry.sources[id].title}</ResourceLink></li>)}
         <li><Link className="text-emerald-800 underline" to="/sources">來源、有效期與修訂紀錄</Link></li>
       </ul>
     </section>

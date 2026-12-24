@@ -1,4 +1,5 @@
 import axios from "axios";
+import { calendarDate } from "../../../shared/content-date.mjs";
 
 // 根據環境使用不同的 API URL
 const API_BASE_URL = import.meta.env.PROD
@@ -12,8 +13,10 @@ const api = axios.create({
   },
 });
 
-// 高影響規則更新須避開瀏覽器已快取的舊分類與舊物質欄位。
-const RULES_PARAMS = { rulesVersion: "2026-10-23" };
+// 高影響規則更新須避開瀏覽器已快取的舊分類與舊物質欄位；帶上臺灣年度，
+// 跨年後不會沿用前一年快取的判定。
+const RULES_REVISION = "2026-12-24";
+const rulesParams = () => ({ rulesVersion: `${RULES_REVISION}.${calendarDate().slice(0, 4)}` });
 
 // Cases API
 export const casesAPI = {
@@ -39,19 +42,19 @@ export const statsAPI = {
 
 // Education API
 export const educationAPI = {
-  getAll: () => api.get("/education", { params: RULES_PARAMS }),
-  getSubstances: () => api.get("/education/substances", { params: RULES_PARAMS }),
+  getAll: () => api.get("/education", { params: rulesParams() }),
+  getSubstances: () => api.get("/education/substances", { params: rulesParams() }),
   getQuizzes: () => api.get("/education/quizzes"),
   submitQuizAnswer: (id, answer) =>
     api.post(`/education/quizzes/${id}/answer`, { answer }),
   getArticles: () => api.get("/education/articles"),
   getArticle: (id) => api.get(`/education/articles/${id}`),
-  getAdrv: () => api.get("/education/adrv"),
+  getAdrv: () => api.get("/education/adrv", { params: rulesParams() }),
 };
 
 // TUE API
 export const tueAPI = {
-  getSubstances: () => api.get("/tue/substances", { params: RULES_PARAMS }),
+  getSubstances: () => api.get("/tue/substances", { params: rulesParams() }),
   checkDrugTUE: (drugName) => api.post("/tue/check", { drugName }),
 };
 

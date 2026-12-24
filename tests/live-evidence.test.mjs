@@ -33,29 +33,46 @@ test('verification dates later than asOf fail closed for entry and version', () 
   }
 });
 
-test('live check passes quietly while 2026 rules are current', async t => {
-  const result = assessLiveSubstances(await servedSubstances(t, '2026-10-23T12:00:00Z'));
-  assert.deepEqual(result.errors, []);
-  assert.deepEqual(result.warnings, []);
-  assert.ok(result.valid > 0);
-  assert.equal(result.lastValidDate, '2026-12-31');
+// The production registry already carries the checked 2027 editions. Dropping
+// them reproduces a year whose successor has not been reviewed yet.
+function withoutNextEditions() {
+  const copy = structuredClone(registry);
+  for (const entry of Object.values(copy.entries)) delete entry.editions;
+  return copy;
+}
+
+test('live check stays quiet across the boundary when the next year is already checked', async t => {
+  for (const [iso, version] of [['2026-10-23T12:00:00Z', 'wada-2026'], ['2026-12-31T15:59:00Z', 'wada-2026'], ['2026-12-31T16:00:00Z', 'wada-2027'], ['2027-06-01T12:00:00Z', 'wada-2027']]) {
+    const payload = await servedSubstances(t, iso);
+    assert.equal(payload.substances.salbutamol.ruleVersion, version, iso);
+    const result = assessLiveSubstances(payload);
+    assert.deepEqual([result.errors, result.warnings], [[], []], iso);
+    assert.equal(result.valid, 44);
+    assert.equal(result.lastValidDate, '2027-12-31');
+  }
 });
 
-test('live check warns when rules or reviews are about to expire', async t => {
-  const result = assessLiveSubstances(await servedSubstances(t, '2026-12-15T12:00:00Z'));
+test('live check warns when the last checked year is about to expire', async t => {
+  const result = assessLiveSubstances(await servedSubstances(t, '2027-12-15T12:00:00Z'));
   assert.deepEqual(result.errors, []);
   assert.equal(result.warnings.length, 1);
-  assert.match(result.warnings[0], /2026-12-31 \(16 day\(s\) left\)/);
+  assert.match(result.warnings[0], /wada-2027 expires after 2027-12-31 \(16 day\(s\) left\)/);
+});
+
+test('live check still warns if the following year was never checked', async t => {
+  const result = assessLiveSubstances(await servedSubstances(t, '2026-12-15T12:00:00Z'), { catalog: withoutNextEditions() });
+  assert.equal(result.lastValidDate, '2026-12-31');
+  assert.match(result.warnings[0], /wada-2026 expires after 2026-12-31 \(16 day\(s\) left\)/);
 });
 
 test('the warning window is inclusive of its last day', async t => {
-  const payload = await servedSubstances(t, '2026-12-01T12:00:00Z');
+  const payload = await servedSubstances(t, '2027-12-01T12:00:00Z');
   assert.match(assessLiveSubstances(payload).warnings[0] || '', /\(30 day\(s\) left\)/);
   assert.deepEqual(assessLiveSubstances(payload, { warnDays: 29 }).warnings, []);
 });
 
-test('live check fails after the 2027-01-01 rule expiry even though s5ThresholdRule is still served', async t => {
-  const payload = await servedSubstances(t, '2027-01-01T12:00:00Z');
+test('live check fails after the last checked year even though s5ThresholdRule is still served', async t => {
+  const payload = await servedSubstances(t, '2028-01-01T12:00:00Z');
   assert.equal(payload.substances.salbutamol.s5ThresholdRule, true);
   const result = assessLiveSubstances(payload);
   assert.ok(result.errors.some(e => /salbutamol evidence invalid/.test(e)));

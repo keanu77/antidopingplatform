@@ -25,8 +25,8 @@ const resources = [
         url: "https://www.globaldro.com/",
       },
       {
-        name: "WADA 禁用清單 2026（中英對照）",
-        desc: "官方完整禁用物質與方法清單",
+        name: "WADA 禁用清單（官方各年度版本）",
+        desc: "官方完整禁用物質與方法清單；每年 1 月 1 日換版，請確認適用年度",
         url: "https://www.wada-ama.org/en/prohibited-list",
       },
     ],

@@ -4,10 +4,10 @@ import { Search, ArrowRight, Database, ExternalLink, RotateCcw } from "lucide-re
 import DrugProductDetail from "../components/DrugProductDetail.jsx";
 import CatalogNavigation from "../components/CatalogNavigation.jsx";
 import { createDrugSearchClient } from "../services/drugSearch.js";
-import { DRUG_RULE_VERSION, matchDrugIngredient } from "../utils/drugAssessment.js";
+import { DRUG_RULE_YEARS, matchDrugIngredient } from "../utils/drugAssessment.js";
 
 function MatchSummary({ product }) {
-  const matches = product.ingredientNames.map(matchDrugIngredient);
+  const matches = product.ingredientNames.map((name) => matchDrugIngredient(name));
   const codes = [...new Set(matches.map((m) => m?.rule.wadaCode).filter((code) => code && code !== "none"))];
   const unknown = matches.filter((m) => !m).length;
   return <p className="mt-3 flex flex-wrap gap-2 text-xs">
@@ -138,7 +138,7 @@ export default function DrugSearch() {
       <p>{manifest.attribution} <a className="text-emerald-800 underline" href={manifest.licenseUrl} target="_blank" rel="noopener noreferrer">授權條款</a></p>
       <p>資料為下載時的快照，不代表即時藥證狀態；請至原始來源核對最新資料。</p>
       <p>部分來源缺少成分，規則尚未涵蓋所有同類藥理作用物質；尚無逐商品的專業核准。</p>
-      <p>WADA 規則適用期間：{DRUG_RULE_VERSION.effectiveFrom} 至 {DRUG_RULE_VERSION.effectiveThrough}，核對日期：{DRUG_RULE_VERSION.checkedAt}。產品許可證與禁用判讀屬不同資料層。</p>
+      <p>判讀依使用日期選擇當年度規則：{DRUG_RULE_YEARS.map((rule) => `WADA ${rule.year}（${rule.effectiveFrom} 至 ${rule.effectiveThrough}，核對日期 ${rule.checkedAt}）`).join("；")}。產品許可證與禁用判讀屬不同資料層。</p>
       <a className="inline-flex items-center gap-1 text-emerald-800 underline" href="https://www.check-antidoping.org.tw/inquiry.php?category=2" target="_blank" rel="noopener noreferrer">到 TADA 官方系統核對<ExternalLink size={14} /></a>
     </div></details>}
   </div>;

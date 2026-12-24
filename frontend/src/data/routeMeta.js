@@ -6,7 +6,7 @@ export const SITE_URL = "https://antidopingplatform.sportsmedicine.tw";
 export const SITE_NAME = "乾淨運動從你我開始";
 
 export const routesMeta = [
-  { path: "/drug-search", title: "台灣西藥商品與禁用成分查詢 | 乾淨運動從你我開始", description: "查詢 TFDA 西藥商品與完整配方，核對 WADA 2026 使用條件及資料查驗範圍；未對應成分保留待確認。" },
+  { path: "/drug-search", title: "台灣西藥商品與禁用成分查詢 | 乾淨運動從你我開始", description: "查詢 TFDA 西藥商品與完整配方，依使用日期核對 WADA 2026、2027 使用條件及資料查驗範圍；未對應成分保留待確認。" },
   { path: "/adel", title: "ADEL 官方學習資源 | 乾淨運動從你我開始", description: "選手、教練與醫療人員的 WADA ADEL 官方課程入口；本站測驗紀錄與官方證明分開。" },
   { path: "/sources", title: "內容來源與版本 | 乾淨運動從你我開始", description: "查詢每個用藥結論與測驗答案的官方來源、適用年度、生效日期及查核狀態。" },
   { path: "/editorial-policy", title: "編輯政策與勘誤 | 乾淨運動從你我開始", description: "了解本站的來源選擇、查核範圍、年度更新、利益衝突揭露狀態與錯誤更正流程。" },
@@ -46,7 +46,7 @@ export const routesMeta = [
     path: "/prohibited-list",
     title: "禁用清單 | 乾淨運動從你我開始",
     description:
-      "WADA 運動禁藥禁用清單分類速查，快速了解各類別（S0–S9、M1–M3、P1）的禁用物質與方法。",
+      "WADA 運動禁藥禁用清單分類速查，快速了解各類別（S0–S9、M1–M3、P1）的禁用物質與方法，並列 2026 與 2027 年版。",
   },
   {
     path: "/quiz",

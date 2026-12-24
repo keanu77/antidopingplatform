@@ -1,6 +1,6 @@
 import { learningPaths, questionLearning } from '../data/learningPaths';
 import { scenarioQuestions, knowledgeQuestions } from '../data/quiz';
-import { registry, calendarDate } from '../../../shared/content-evidence.mjs';
+import { registry, calendarDate, evidenceEdition, resolveRuleVersion } from '../../../shared/content-evidence.mjs';
 import { questionEvidence } from './quizSession';
 
 export const PROGRESS_KEY = 'clean-sport-learning-v1';
@@ -25,8 +25,14 @@ export function validReviewDate(value) {
 }
 
 export function progressExpiry(now) {
-  const boundaries = allQuestions.flatMap(q => {
-    const entry = registry.entries[`quiz:${q.id}`];
+  const asOf = calendarDate(new Date(now));
+  // A question already past its own rules cannot be answered, so it must not
+  // expire the progress saved for the questions that are still current.
+  const current = allQuestions.filter(q => questionEvidence(q, asOf).valid);
+  if (!current.length) return now;
+  const boundaries = current.flatMap(q => {
+    const id = `quiz:${q.id}`;
+    const entry = evidenceEdition(id, resolveRuleVersion(id, asOf));
     const version = registry.versions[entry?.ruleVersion];
     return [version?.effectiveUntil && new Date(`${version.effectiveUntil}T00:00:00+08:00`).getTime(),
       entry?.nextReviewAt && new Date(`${entry.nextReviewAt}T23:59:59.999+08:00`).getTime(),

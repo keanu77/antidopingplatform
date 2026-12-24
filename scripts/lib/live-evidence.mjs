@@ -1,18 +1,30 @@
 // Pure checks for scripts/check-live.mjs so the six-hour monitor alerts on rule expiry.
-import { registry as defaultRegistry, calendarDate } from '../../shared/content-evidence.mjs';
+import { registry as defaultRegistry, assessEvidence, calendarDate, evidenceEdition, resolveRuleVersion } from '../../shared/content-evidence.mjs';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 const daysBetween = (from, to) => Math.round((Date.parse(to) - Date.parse(from)) / DAY_MS);
 
-// Last calendar date on which served evidence stays valid (effectiveUntil is exclusive, nextReviewAt inclusive).
-function lastValidDate(evidenceId, ruleVersion, catalog) {
-  const entry = catalog.entries[evidenceId];
+const shiftDays = (date, days) => new Date(Date.parse(date) + days * DAY_MS).toISOString().slice(0, 10);
+
+// Last calendar date on which one edition stays valid (effectiveUntil is exclusive, nextReviewAt inclusive).
+function editionLastValidDate(evidenceId, ruleVersion, catalog) {
+  const entry = evidenceEdition(evidenceId, ruleVersion, catalog);
   const version = catalog.versions[ruleVersion];
   if (!entry || !version) return null;
   const candidates = [entry.nextReviewAt, version.nextReviewAt];
-  if (version.effectiveUntil) candidates.push(new Date(Date.parse(version.effectiveUntil) - DAY_MS).toISOString().slice(0, 10));
+  if (version.effectiveUntil) candidates.push(shiftDays(version.effectiveUntil, -1));
   const dates = candidates.filter(d => typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d));
   return dates.length ? dates.sort()[0] : null;
+}
+
+// Follows already checked editions that take over the next day without a gap.
+function lastValidEdition(evidenceId, ruleVersion, catalog) {
+  const date = editionLastValidDate(evidenceId, ruleVersion, catalog);
+  if (!date) return null;
+  const nextDay = shiftDays(date, 1);
+  const next = resolveRuleVersion(evidenceId, nextDay, catalog);
+  return next !== ruleVersion && assessEvidence(evidenceId, next, nextDay, catalog).valid
+    ? lastValidEdition(evidenceId, next, catalog) : { date, ruleVersion };
 }
 
 export function assessLiveSubstances(payload, { warnDays = 30, catalog = defaultRegistry, today } = {}) {
@@ -29,8 +41,11 @@ export function assessLiveSubstances(payload, { warnDays = 30, catalog = default
   const asOf = salbutamol?.evidence?.asOf || valid[0]?.[1]?.evidence?.asOf || today || calendarDate();
   let soonest = null;
   for (const [, drug] of valid) {
-    const last = lastValidDate(drug.evidence.evidenceId, drug.evidence.ruleVersion, catalog);
-    if (last && (!soonest || last < soonest.date)) soonest = { date: last, ruleVersion: drug.evidence.ruleVersion };
+    const served = editionLastValidDate(drug.evidence.evidenceId, drug.evidence.ruleVersion, catalog);
+    // A stale response must fail on the edition it actually carries.
+    const last = served && asOf > served ? { date: served, ruleVersion: drug.evidence.ruleVersion }
+      : lastValidEdition(drug.evidence.evidenceId, drug.evidence.ruleVersion, catalog);
+    if (last && (!soonest || last.date < soonest.date)) soonest = last;
   }
   if (soonest && asOf) {
     const remaining = daysBetween(asOf, soonest.date);

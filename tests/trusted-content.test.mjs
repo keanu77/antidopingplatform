@@ -19,6 +19,17 @@ test('every substance and both quiz inventories resolve to traceable evidence wi
     if (e.verificationStatus === 'source_checked') assert.match(e.verifiedAt, /^\d{4}-\d{2}-\d{2}$/);
   }
 });
+test('every later edition names its own sources, review scope and history', () => {
+  const registry = JSON.parse(readFileSync(registryPath));
+  const editions = Object.entries(registry.entries).flatMap(([id, entry]) => Object.entries(entry.editions ?? {}).map(([version, edition]) => ({ id, entry, version, edition })));
+  assert.equal(editions.length, 66);
+  for (const { id, entry, version, edition } of editions) {
+    assert.ok(registry.versions[version], id); assert.notEqual(version, entry.ruleVersion);
+    assert.equal(edition.verificationStatus, entry.verificationStatus, `${id} must not upgrade its review state`);
+    assert.ok(edition.reviewScope); assert.ok(edition.history.length); assert.ok(edition.references.length, id);
+    for (const ref of edition.references) { assert.ok(registry.sources[ref.sourceId], id); assert.ok(ref.locator, id); }
+  }
+});
 test('teaching records retain existing facts, source locators and unknown outcomes', () => {
   assert.ok(existsSync(new URL('../data/case-teaching.json', import.meta.url)));
   const records = read('data/case-teaching.json').records;

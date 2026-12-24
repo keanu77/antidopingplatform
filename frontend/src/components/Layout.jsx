@@ -334,7 +334,7 @@ function Layout({ children }) {
                 本平台致力於分享運動禁藥案例與實用知識，幫助選手、教練及醫療人員正確認識風險與規範，打造更安全與公平的運動環境。
               </p>
               <p className="text-gray-400 text-xs">
-                資料來源：WADA 2026 Prohibited List、CTADA
+                資料來源：WADA 2026、2027 Prohibited List、CTADA
               </p>
             </div>
             <div>

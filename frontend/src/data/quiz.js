@@ -1,3 +1,5 @@
+// editions 依題目適用的規則版本改寫文字（見 utils/quizSession.js 的 questionForDate）；
+// 選項與正解不可放進 editions，否則跨年時已作答的紀錄會對不上。
 export const scenarioQuestions = [
   {
     id: "sc1",
@@ -16,6 +18,12 @@ export const scenarioQuestions = [
     explanation:
       "高壓氧的吸入補氧本身不屬禁用方法；2026 清單 M1.2 排除吸入補充氧氣。若同時施行其他療程，仍須分別核對物質與方法規則。",
     category: "scenario",
+    editions: {
+      "wada-2027": {
+        explanation:
+          "高壓氧的吸入補氧本身不屬禁用方法；2027 清單 M1.2 排除吸入補充氧氣。若同時施行其他療程，仍須分別核對物質與方法規則。",
+      },
+    },
   },
   {
     id: "sc3",
@@ -65,6 +73,13 @@ export const scenarioQuestions = [
     explanation:
       "2026 年 WADA 監控計畫列入 semaglutide（Ozempic／Wegovy）與 tirzepatide（Mounjaro）的標記物，賽內與賽外皆監控。兩者未列入 2026 年禁用清單；監控是收集使用資料，不能據此推定未來禁用日期。",
     category: "scenario",
+    editions: {
+      "wada-2027": {
+        question: "依 2027 年 WADA 規範，Ozempic（瘦瘦筆）的狀態是？",
+        explanation:
+          "2027 年 WADA 監控計畫續列 semaglutide（Ozempic／Wegovy）與 tirzepatide（Mounjaro），賽內與賽外皆監控。兩者未列入 2027 年禁用清單；監控是收集使用資料，不能據此推定未來禁用日期。",
+      },
+    },
   },
   {
     id: "sc8",
@@ -99,6 +114,12 @@ export const knowledgeQuestions = [
     explanation:
       "WADA Code 第 10.2 條對存在、使用／企圖使用或持有違規，以四年或兩年為一般基準，故意與舉證規則會影響判定。四年不是所有違規的固定結果；濫用物質特別規定、加重情節、無過失或無重大過失、其他減免條款及重複違規等，可能改變最終處分。",
     category: "knowledge",
+    editions: {
+      "code-2027": {
+        explanation:
+          "2027 年 WADA Code 第 10.2 條依物質類別訂定基準：非特定物質四年，能證明物質來源且非故意時為兩年；特定物質兩年，運動禁藥管制組織證明故意時為四年。不能證明非故意，但能證明來源且與運動表現無關時為三年。四年不是所有違規的固定結果；濫用物質特別規定、加重情節、無過失或無重大過失、其他減免條款及重複違規等，可能改變最終處分。",
+      },
+    },
   },
   {
     id: "kn3",
@@ -160,6 +181,12 @@ export const knowledgeQuestions = [
     explanation:
       "未成年運動員可要求代表（如家長或其他適當成年人）陪同，採樣程序須依未成年人規範調整並保護隱私。代表陪同不等於必須直接觀看排尿；實際觀察安排依採樣規範及運動員要求辦理。",
     category: "knowledge",
+    editions: {
+      "ist-2027": {
+        explanation:
+          "依 2027 年檢測國際標準（IST）附錄 B，未成年運動員應在代表（如家長或其他適當成年人）在場時接受通知，並由代表全程陪同。運動員可以不要代表，但須記錄，並由兩名採樣人員全程陪同；沒有代表不會使檢測無效。代表陪同不等於必須直接觀看排尿，除非運動員要求。",
+      },
+    },
   },
   {
     id: "kn8",
@@ -169,5 +196,11 @@ export const knowledgeQuestions = [
     explanation:
       "2026 清單 M1.4 禁止使用再呼吸系統或設備輸送一氧化碳；在醫療或科學專業人員監督下作為診斷程序者為例外。不要把這項規則外推成所有一氧化碳暴露均為同一禁用方法。",
     category: "knowledge",
+    editions: {
+      "wada-2027": {
+        explanation:
+          "M1.4 自 2026 年起禁止使用再呼吸系統或設備輸送一氧化碳，2027 清單沿用；在醫療或科學專業人員監督下作為診斷程序者為例外。不要把這項規則外推成所有一氧化碳暴露均為同一禁用方法。",
+      },
+    },
   },
 ];

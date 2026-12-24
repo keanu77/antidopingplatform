@@ -11,6 +11,7 @@ export const ROUTE_LABELS = {
   injection: "注射（關節內／肌腱周圍／肌肉／靜脈）",
   topical: "局部（皮膚／鼻／眼）",
   rectal: "直腸",
+  vaginal: "陰道",
 };
 
 // 判定結果的顯示中繼資料（label + tone；tone 對應前端色票）
