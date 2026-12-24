@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { scenarioQuestions, knowledgeQuestions } from '../src/data/quiz.js';
-const questions = [...scenarioQuestions, ...knowledgeQuestions];
+// The site asks each question in its newest checked edition.
+const questions = [...scenarioQuestions, ...knowledgeQuestions].map(q => ({ ...q, ...Object.values(q.editions ?? {}).at(-1) }));
 
 test.beforeEach(async ({ page }) => {
   await page.route('**/api/feedback', route => route.abort());

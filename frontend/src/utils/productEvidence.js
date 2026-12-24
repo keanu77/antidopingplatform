@@ -1,10 +1,10 @@
 import { matchDrugIngredient } from "./drugAssessment.js";
 import { ruleSetFor } from "./drugRuleSets.js";
-import { taiwanDate } from "./drugCatalog.js";
+import { rulesDate } from "../../../shared/content-date.mjs";
 
 // Food registration and NHI reimbursement contain no athlete batch clearance.
 // This helper deliberately has no "permitted" or "safe" product outcome.
-export function reviewProductEvidence(product, date = taiwanDate()) {
+export function reviewProductEvidence(product, date = rulesDate()) {
   const rulesCurrent = ruleSetFor(date) !== null;
   const names = product.ingredientNames || [];
   const flags = rulesCurrent ? names.flatMap((name) => {

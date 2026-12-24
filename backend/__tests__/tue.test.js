@@ -132,7 +132,7 @@ describe("GET /api/tue/substances 單一來源清單", () => {
 });
 
 // 講座對照補充的常用藥（2026-09）：清除期最長的 triamcinolone、非吸入例外的 terbutaline、
-// 非禁用替代藥，以及監控物質 hydrocodone。
+// 非禁用替代藥，以及 2027 年移出監控的 hydrocodone。
 describe("POST /api/tue/check 講座補充藥物", () => {
   const check = (drugName) => request(app).post("/api/tue/check").send({ drugName });
 
@@ -157,9 +157,10 @@ describe("POST /api/tue/check 講座補充藥物", () => {
     }
   });
 
-  it("hydrocodone 屬監控計畫、未列禁用", async () => {
+  it("hydrocodone 自 2027 年起移出監控計畫、未列禁用", async () => {
     const res = await check("hydrocodone");
-    expect(res.body.prohibition).toBe("monitored");
+    expect(res.body.prohibition).toBe("not-prohibited");
+    expect(res.body.ruleVersion).toBe("wada-2027");
   });
 
   it("meldonium → S4.4.3 全時段禁用、需 TUE", async () => {
@@ -174,7 +175,7 @@ describe("POST /api/tue/check 講座補充藥物", () => {
     const thc = await check("大麻");
     expect(thc.body.matchedKey).toBe("thc");
     expect(thc.body.prohibition).toBe("in-competition");
-    expect(thc.body.explanation).toMatch(/150 ng\/mL/);
+    expect(thc.body.explanation).toMatch(/半合成與合成大麻素/);
     expect(thc.body.explanation).toMatch(/濫用物質/);
     const cbd = await check("CBD");
     expect(cbd.body.prohibition).toBe("not-prohibited");

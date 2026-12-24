@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-25 · Site defaults to the 2027 rules
+
+- Open every page, the TUE tools, the quiz and the API on the WADA 2027 rules now instead of waiting for 2027-01-01. The start date is shown, and the 2026 edition stays available on the prohibited list page and through the date of use in the medicine lookup.
+- No 2026 restriction is looser under the 2027 rules (checked for every ingredient, route and competition period), so the early switch cannot show a banned use as allowed.
+
 ## 2026-12-24 · WADA 2027 rules
 
 - Keep the 2026 and 2027 rules side by side and select them by date (Taiwan time): 2026 rules apply through 2026-12-31, 2027 rules from 2027-01-01. Product assessments accept a future date of use.

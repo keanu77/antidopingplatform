@@ -1,5 +1,6 @@
 import { evaluateDrug, evaluateDrugConditions } from "./tueDecision.js";
-import { normalizeDrugText, taiwanDate } from "./drugCatalog.js";
+import { rulesDate } from "../../../shared/content-date.mjs";
+import { normalizeDrugText } from "./drugCatalog.js";
 import { DRUG_RULE_YEARS, LATEST_RULE_SET, federationRules, literalAliases, normalizeDrugIngredientName, ruleSetFor, saltSuffixes, sourceAliases } from "./drugRuleSets.js";
 
 export { DRUG_RULE_COUNT, DRUG_RULE_FINGERPRINT_INPUT, DRUG_RULE_YEARS, DRUG_SPORTS, normalizeDrugIngredientName } from "./drugRuleSets.js";
@@ -114,7 +115,7 @@ const LABELS = {
   "outdated-rules": "超出規則適用年份，請重新查證",
 };
 
-export function assessDrugProduct(product, { route = null, sport = null, sex = null, epinephrineUse = null, inCompetition = true, s5Concomitant = "unknown", date = taiwanDate() } = {}) {
+export function assessDrugProduct(product, { route = null, sport = null, sex = null, epinephrineUse = null, inCompetition = true, s5Concomitant = "unknown", date = rulesDate() } = {}) {
   const ruleSet = ruleSetFor(date);
   const stale = !ruleSet;
   const names = product.ingredientNames ?? [];

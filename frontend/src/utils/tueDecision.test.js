@@ -1,6 +1,6 @@
-import { afterAll, beforeAll, describe, it, expect, vi } from "vitest";
+import { describe, it, expect } from "vitest";
 import {
-  evaluateDrug,
+  evaluateDrug as evaluateOn,
   availableRoutes,
   requiresSport,
   requiresCompetitionContext,
@@ -9,9 +9,8 @@ import {
 } from "./tueDecision.js";
 import data from "../../../backend/data/substances.json";
 
-// 樣本為 2026 規則；固定日期，避免跨年後因規則到期而改變結果。
-beforeAll(() => { vi.setSystemTime(new Date("2026-10-23T12:00:00+08:00")); });
-afterAll(() => { vi.useRealTimers(); });
+// 樣本為 2026 規則；網站預設採 2027 規則，因此逐次指定 2026 年的日期。
+const evaluateDrug = (substance, options) => evaluateOn(substance, { asOf: "2026-10-23", ...options });
 
 // 貼近 backend/data/substances.json schema 的代表性樣本，
 // 每種 prohibition 分支各一，用以驗證決策引擎邏輯（非資料正確性）。

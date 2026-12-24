@@ -11,6 +11,14 @@ export function calendarDate(now = new Date()) {
   return `${parts.year}-${parts.month}-${parts.day}`;
 }
 
+// The site opened on the 2027 edition ahead of its start date (editor's decision,
+// 2026-12-25), so rules are never picked for an earlier day unless a reader enters
+// one. From 2027-01-01 this is simply today. Reminders, licence expiry and
+// "in force" labels must keep using calendarDate.
+export const RULES_OPEN_FROM = '2027-01-01';
+export const rulesDateFor = (date) => (date && date < RULES_OPEN_FROM ? RULES_OPEN_FROM : date);
+export const rulesDate = (now = new Date()) => rulesDateFor(calendarDate(now));
+
 // Taiwan's platform date boundary is midnight UTC+08:00, regardless of host TZ.
 export function nextContentDateBoundary(now = new Date()) {
   const date = calendarDate(now);

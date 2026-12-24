@@ -6,7 +6,7 @@ import { learningPaths, questionLearning } from '../data/learningPaths';
 import { allQuestions, mergeAnswer, validReviewDate, progressExpiry } from '../utils/learningProgress';
 import { answerQuestion, createQuizSession, eligibleQuestions, questionEvidence, questionForDate, sessionResults } from '../utils/quizSession';
 import useLearningProgress from '../utils/useLearningProgress';
-import { calendarDate, nextContentDateBoundary } from '../../../shared/content-evidence.mjs';
+import { calendarDate, nextContentDateBoundary, rulesDateFor } from '../../../shared/content-evidence.mjs';
 
 const primaryButton = 'inline-flex items-center justify-center gap-2 rounded-lg bg-emerald-800 px-5 py-3 font-semibold text-white hover:bg-emerald-900 disabled:opacity-50 disabled:cursor-not-allowed';
 const secondaryButton = 'inline-flex items-center justify-center gap-2 rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-800 hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed';
@@ -37,7 +37,8 @@ function Quiz() {
   const [view, setView] = useState('menu');
   const [session, setSession] = useState(null);
   const [current, setCurrent] = useState(0);
-  const [asOf, setAsOf] = useState(() => calendarDate());
+  const [today, setToday] = useState(() => calendarDate());
+  const asOf = rulesDateFor(today);
   const [reminderError, setReminderError] = useState('');
   const { progress, update, clear, status } = useLearningProgress();
   const headingRef = useRef(null);
@@ -49,12 +50,12 @@ function Quiz() {
   }, [view, current]);
 
   useEffect(() => {
-    const refresh = () => setAsOf(calendarDate());
+    const refresh = () => setToday(calendarDate());
     const boundary = nextContentDateBoundary(new Date());
     const timer = window.setTimeout(refresh, boundary.getTime() - Date.now() + 50);
     document.addEventListener('visibilitychange', refresh);
     return () => { window.clearTimeout(timer); document.removeEventListener('visibilitychange', refresh); };
-  }, [asOf]);
+  }, [today]);
 
   const available = eligibleQuestions(allQuestions, asOf);
   const roleQuestions = available.filter(q => !role || questionLearning[q.id].roles.includes(role));
@@ -71,8 +72,8 @@ function Quiz() {
 
   function start(mode, pool) {
     const liveDate = calendarDate();
-    const validPool = eligibleQuestions(pool, liveDate);
-    setAsOf(liveDate);
+    const validPool = eligibleQuestions(pool, rulesDateFor(liveDate));
+    setToday(liveDate);
     if (!validPool.length) return;
     setSession(createQuizSession(mode, validPool));
     setCurrent(0);
@@ -80,14 +81,14 @@ function Quiz() {
   }
   function choose(optionIndex) {
     const liveDate = calendarDate();
-    setAsOf(liveDate);
-    const next = answerQuestion(session, q, optionIndex, liveDate);
+    setToday(liveDate);
+    const next = answerQuestion(session, q, optionIndex, rulesDateFor(liveDate));
     if (next === session) return;
     setSession(next);
     update(mergeAnswer(progress, next.answers.at(-1)));
   }
   function nextQuestion() {
-    setAsOf(calendarDate());
+    setToday(calendarDate());
     if (current + 1 === session.questionIds.length) setView('result');
     else setCurrent(index => index + 1);
   }
@@ -113,7 +114,7 @@ function Quiz() {
       {reviewOn && <button className={secondaryButton} onClick={() => reminder('')}>移除複習日期</button>}
     </div>
     {reminderError && <p id="review-date-error" role="alert" className="mt-2 text-red-800">{reminderError}</p>}
-    {reviewOn && <p className="mt-2">{reviewOn <= asOf ? `已到複習日期（${reviewOn}），可以開始錯題複習。` : `下次回來複習：${reviewOn}`}</p>}
+    {reviewOn && <p className="mt-2">{reviewOn <= today ? `已到複習日期（${reviewOn}），可以開始錯題複習。` : `下次回來複習：${reviewOn}`}</p>}
     <button onClick={clearAll} className={`${secondaryButton} mt-4`}><Trash2 size={16} />清除所有本機學習紀錄</button>
     <p role="status" className="mt-2 min-h-5">{status}</p>
   </aside>;

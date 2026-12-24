@@ -42,7 +42,7 @@ function withoutNextEditions() {
 }
 
 test('live check stays quiet across the boundary when the next year is already checked', async t => {
-  for (const [iso, version] of [['2026-10-23T12:00:00Z', 'wada-2026'], ['2026-12-31T15:59:00Z', 'wada-2026'], ['2026-12-31T16:00:00Z', 'wada-2027'], ['2027-06-01T12:00:00Z', 'wada-2027']]) {
+  for (const [iso, version] of [['2026-12-25T12:00:00Z', 'wada-2027'], ['2026-12-31T15:59:00Z', 'wada-2027'], ['2026-12-31T16:00:00Z', 'wada-2027'], ['2027-06-01T12:00:00Z', 'wada-2027']]) {
     const payload = await servedSubstances(t, iso);
     assert.equal(payload.substances.salbutamol.ruleVersion, version, iso);
     const result = assessLiveSubstances(payload);
@@ -59,8 +59,9 @@ test('live check warns when the last checked year is about to expire', async t =
   assert.match(result.warnings[0], /wada-2027 expires after 2027-12-31 \(16 day\(s\) left\)/);
 });
 
-test('live check still warns if the following year was never checked', async t => {
-  const result = assessLiveSubstances(await servedSubstances(t, '2026-12-15T12:00:00Z'), { catalog: withoutNextEditions() });
+test('live check still warns if the following year was never checked', () => {
+  const served = { substances: { salbutamol: { s5ThresholdRule: true, evidence: { valid: true, evidenceId: 'drug:salbutamol', ruleVersion: 'wada-2026', asOf: '2026-12-15' } } } };
+  const result = assessLiveSubstances(served, { catalog: withoutNextEditions() });
   assert.equal(result.lastValidDate, '2026-12-31');
   assert.match(result.warnings[0], /wada-2026 expires after 2026-12-31 \(16 day\(s\) left\)/);
 });
