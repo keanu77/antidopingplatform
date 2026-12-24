@@ -1,35 +1,34 @@
 import registry from '../backend/data/content-registry.json' with { type: 'json' };
-export { registry };
+import { isCalendarDate, ruleYearFor, substanceForYear, substancesForYear } from './wada-rule-years.mjs';
+import { CONTENT_TIME_ZONE, calendarDate, nextContentDateBoundary } from './content-date.mjs';
+export { registry, CONTENT_TIME_ZONE, calendarDate, nextContentDateBoundary };
 
-export const CONTENT_TIME_ZONE = 'Asia/Taipei';
-const contentDateFormatter = new Intl.DateTimeFormat('en', {
-  timeZone: CONTENT_TIME_ZONE, year: 'numeric', month: '2-digit', day: '2-digit',
-});
-
-// Content validity and review deadlines use Taiwan time in both browser and API.
-// This is separate from an event's in-/out-of-competition timing.
-export function calendarDate(now = new Date()) {
-  if (!(now instanceof Date) || Number.isNaN(now.getTime())) return null;
-  const parts = Object.fromEntries(contentDateFormatter.formatToParts(now).map(({ type, value }) => [type, value]));
-  return `${parts.year}-${parts.month}-${parts.day}`;
+// A registry entry describes its first checked rule version. Later versions that
+// were checked separately live in `editions` and never inherit silently.
+export function evidenceEdition(evidenceId, ruleVersion, catalog = registry) {
+  const entry = catalog.entries[evidenceId];
+  if (!entry) return null;
+  if (entry.ruleVersion === ruleVersion) return entry;
+  const edition = Object.hasOwn(entry.editions ?? {}, ruleVersion) ? entry.editions[ruleVersion] : null;
+  return edition ? { ...entry, ...edition, ruleVersion } : null;
 }
 
-// Taiwan's platform date boundary is midnight UTC+08:00, regardless of host TZ.
-export function nextContentDateBoundary(now = new Date()) {
-  const date = calendarDate(now);
-  return date ? new Date(Date.parse(`${date}T00:00:00+08:00`) + 24 * 60 * 60 * 1000) : null;
-}
-
-function isCalendarDate(value) {
-  return typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value)
-    && !Number.isNaN(Date.parse(value)) && new Date(value).toISOString().slice(0, 10) === value;
+// Rule version whose effective window contains the date; otherwise the most
+// recent one that had already started, so the reader sees why it stopped.
+export function resolveRuleVersion(evidenceId, asOf = calendarDate(), catalog = registry) {
+  const entry = catalog.entries[evidenceId];
+  if (!entry) return undefined;
+  const candidates = [entry.ruleVersion, ...Object.keys(entry.editions ?? {})]
+    .filter(id => isCalendarDate(catalog.versions[id]?.effectiveFrom) && catalog.versions[id].effectiveFrom <= asOf)
+    .sort((a, b) => catalog.versions[a].effectiveFrom.localeCompare(catalog.versions[b].effectiveFrom));
+  return candidates.find(id => asOf < catalog.versions[id].effectiveUntil) ?? candidates.at(-1) ?? entry.ruleVersion;
 }
 
 export function assessEvidence(evidenceId, ruleVersion, asOf = calendarDate(), catalog = registry) {
-  const entry = catalog.entries[evidenceId];
+  const entry = evidenceEdition(evidenceId, ruleVersion, catalog);
   const version = catalog.versions[ruleVersion];
   let reason = null;
-  if (!entry || !version || entry.ruleVersion !== ruleVersion) reason = '來源或規則版本不完整，無法作出確定判定。';
+  if (!entry || !version) reason = '來源或規則版本不完整，無法作出確定判定。';
   else if (entry.verificationStatus !== 'source_checked' || !isCalendarDate(entry.verifiedAt)
     || !isCalendarDate(version.verifiedAt) || !entry.references?.length
     || entry.references.some(ref => !catalog.sources[ref.sourceId]?.url || !ref.locator)) reason = '此內容尚缺已核對的對應證據；待查不代表禁用或允許，請向運動禁藥管制組織確認。';
@@ -45,19 +44,29 @@ export function assessEvidence(evidenceId, ruleVersion, asOf = calendarDate(), c
 }
 
 // Preserve legacy inventory shape without publishing answers that have not been checked.
-export function publicQuiz(quiz, asOf) {
-  const entry = registry.entries[quiz.evidenceId];
-  const evidence = assessEvidence(quiz.evidenceId, entry?.ruleVersion, asOf);
+export function publicQuiz(quiz, asOf = calendarDate()) {
+  const evidence = assessEvidence(quiz.evidenceId, resolveRuleVersion(quiz.evidenceId, asOf), asOf);
   const { correctAnswer, explanation, ...inventory } = quiz;
   return evidence.valid
     ? { ...inventory, correctAnswer, explanation, evidence }
     : { ...inventory, correctAnswer: null, explanation: null, publicationStatus: 'pending_verification', evidence, learningUrl: '/quiz' };
 }
 
-export function publicSubstance(substance, asOf) {
-  const evidence = assessEvidence(substance.evidenceId, substance.ruleVersion, asOf);
-  return evidence.valid ? { ...substance, evidence } : {
-    ...substance, evidence, prohibition: 'unverified', needsTUE: null, tueEligible: null,
+const substanceKey = (evidenceId) => String(evidenceId ?? '').replace(/^drug:/, '');
+
+export function publicSubstance(substance, asOf = calendarDate()) {
+  const current = substanceForYear(substanceKey(substance.evidenceId), substance, ruleYearFor(asOf));
+  const evidence = assessEvidence(current.evidenceId, current.ruleVersion, asOf);
+  return evidence.valid ? { ...current, evidence } : {
+    ...current, evidence, prohibition: 'unverified', needsTUE: null, tueEligible: null,
     routes: null, washout: null, categoryLabel: '資料待核對', note: evidence.reason,
   };
+}
+
+// Whole TUE dataset as served on a given Taiwan date, including the rule year label.
+export function publicSubstanceData(data, asOf = calendarDate()) {
+  const year = ruleYearFor(asOf);
+  const substances = substancesForYear(data.substances, year);
+  return { ...data, _meta: { ...data._meta, listVersion: year ?? data._meta.listVersion },
+    substances: Object.fromEntries(Object.entries(substances).map(([key, value]) => [key, publicSubstance(value, asOf)])) };
 }

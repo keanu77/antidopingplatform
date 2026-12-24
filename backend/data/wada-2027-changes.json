@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "listVersion": "2027",
+  "baseListVersion": "2026",
+  "ruleVersion": "wada-2027",
+  "baseRuleVersion": "wada-2026",
+  "effectiveFrom": "2027-01-01",
+  "effectiveThrough": "2027-12-31",
+  "checkedAt": "2026-12-24",
+  "clinicalReview": "pending",
+  "sourceUrl": "https://www.wada-ama.org/sites/default/files/2026-11/2027list_en_final_clean_4_nov_2026.pdf",
+  "sources": {
+    "list": {
+      "title": "WADA 2027 Prohibited List（2026-11-04 定稿）",
+      "url": "https://www.wada-ama.org/sites/default/files/2026-11/2027list_en_final_clean_4_nov_2026.pdf"
+    },
+    "listCopy": {
+      "title": "WADA 2027 Prohibited List（NADA Austria 提供）",
+      "url": "https://www.nada.at/files/doc/Listen/Verbotsliste-2027-Englisch.pdf",
+      "sha256": "34238ecb26282c9aa2d12e84dd59aacd984ec8e4b4f8ab338563a95add0b40dc"
+    },
+    "trackedChanges": {
+      "title": "WADA 2027 Prohibited List 修訂追蹤版（2026-11-04）",
+      "url": "https://www.wada-ama.org/sites/default/files/2026-11/2027list_en_final_tracked_changes_04_november_2026.pdf",
+      "sha256": "8695a0837cd0cb662bae42082077167ef005439cc30b6ee349e2de0a20d033a2"
+    },
+    "notes": {
+      "title": "WADA 2027 清單主要修訂摘要與說明",
+      "url": "https://www.wada-ama.org/sites/default/files/2026-09/2027_list_explanatory_note_en_final_17_august_2026_1.pdf",
+      "sha256": "d781a37590f56d9df922d8185214dc7e4da1f8baa72ea05a4f3f02f051715810"
+    },
+    "monitoring": {
+      "title": "WADA 2027 監控計畫（NADA Austria 提供）",
+      "url": "https://www.nada.at/files/doc/Listen/Monitoring-Program-2027.pdf",
+      "sha256": "7dadae7609409a546bbd32f33d57ca2b2b80e339d4499258416af7d94591c8e6"
+    }
+  },
+  "carryForward": {
+    "basis": "已逐頁核對 2027 修訂追蹤版全文 26 頁與修訂摘要；上列以外的條文、例外、閾值及頁碼與 2026 版相同。未受異動的成分沿用 2026 年已登錄的來源與判定，不代表重新逐品項審核。",
+    "notice": "2027 年判讀：禁用分類已逐條對照 WADA 2027 修訂版；未受異動的成分沿用 2026 年查證來源，仍待臨床審核。TADA 或原廠資料更新後請再次核對。"
+  },
+  "changes": [
+    { "section": "前言", "page": 3, "kind": "clarified", "summary": "濫用物質增列「或其代謝物，且其存在與使用濫用物質相符」。" },
+    { "section": "S0", "page": 4, "kind": "clarified", "summary": "例示增列胜肽（peptides）。許多未經核准用於人體的胜肽屬 S0，或屬 S2、S4；未逐一列名不代表允許。" },
+    { "section": "S4.2", "page": 10, "kind": "listed", "summary": "標題增列雌激素受體降解劑（SERDs）；imlunestrant 列為例示。", "ingredients": ["imlunestrant"] },
+    { "section": "S4.4.1", "page": 11, "kind": "listed", "summary": "seladelpar 列為 PPARδ 促效劑例示；新增 SLU-PP-332、SLU-PP-915 及相關物質。", "ingredients": ["seladelpar", "slu-pp-332", "slu-pp-915"] },
+    { "section": "S5", "page": 12, "kind": "listed", "summary": "eplerenone、finerenone 列為利尿劑例示。", "ingredients": ["eplerenone", "finerenone"] },
+    { "section": "S8", "page": 18, "kind": "revised", "summary": "禁用範圍改為四氫大麻酚（THC），以及能模擬 Δ9-THC 作用的半合成與合成大麻素；例示 Δ8-THC、Δ10-THC、HHC、AB-FUBINACA、5F-ADB。大麻二酚（CBD）不禁用，但植物萃取的 CBD 產品仍可能含 THC。" },
+    { "section": "S9", "page": 19, "kind": "revised", "summary": "糖皮質激素不禁用的局部途徑增列陰道給藥，限製造商核准的劑量與治療適應症。" },
+    { "section": "P1", "page": 20, "kind": "clarified", "summary": "撞球（WCBS）刪除「所有項目」字樣，禁用條件不變。" },
+    { "section": "監控計畫", "page": 1, "kind": "monitoring", "summary": "移出 codeine、hydrocodone、dermorphin 及其類似物，以及 fentanyl、tramadol 的賽外監控；dihydrocodeine、tapentadol 續列賽內監控，semaglutide、tirzepatide 續列賽內外監控。", "ingredients": ["codeine", "hydrocodone"] }
+  ],
+  "substances": {
+    "codeine": {
+      "categoryLabel": "未列入禁用清單",
+      "prohibition": "not-prohibited",
+      "note": "2027 年起不再列入監控計畫；S7 為列名清單，未列 codeine。複方產品仍須逐一核對其他成分"
+    },
+    "hydrocodone": {
+      "categoryLabel": "未列入禁用清單",
+      "prohibition": "not-prohibited",
+      "note": "2027 年起不再列入監控計畫；S7 為列名清單，未列 hydrocodone。複方產品仍須逐一核對其他成分"
+    },
+    "fentanyl": {
+      "note": "僅賽內禁用，賽內需要使用須申請 TUE；賽外使用自 2027 年起不再列入監控計畫，但仍可能在賽內檢體留下殘留"
+    },
+    "cannabidiol": {
+      "categoryLabel": "未列入禁用清單（THC 仍禁）",
+      "note": "WADA 2027 清單明載 CBD 不禁用；但自大麻植物萃取的 CBD 產品可能含不等濃度的 THC（S8 賽內禁用），選購時仍有驗出風險"
+    },
+    "thc": {
+      "note": "僅賽內禁用；屬濫用物質（Substance of Abuse），能證明於賽外使用且與運動表現無關時，2027 Code 第 10.2.3.1 條首次違規禁賽 2 個月。S8 涵蓋 THC，以及能模擬 Δ9-THC 作用的半合成與合成大麻素（如 Δ8-THC、Δ10-THC、HHC）；醫療需要須申請 TUE。尿液閾值以當年度 WADA 技術文件為準"
+    }
+  },
+  "glucocorticoidVaginalRoute": {
+    "status": "conditions-required",
+    "note": "2027 清單 S9（第 19 頁）將陰道給藥列為不禁用的局部途徑，但限製造商核准的劑量與治療適應症；本工具未核對個別製劑、劑量與適應症，請與醫師或藥師確認。"
+  },
+  "ingredientAdditions": {
+    "seladelpar": { "wadaCode": "S4.4.1", "prohibition": "in-and-out", "page": 11, "derivation": "WADA 2027 S4.4.1 第 11 頁列名的 PPARδ 促效劑例示。" },
+    "slu-pp-332": { "wadaCode": "S4.4.1", "prohibition": "in-and-out", "page": 11, "derivation": "WADA 2027 S4.4.1 第 11 頁列名。" },
+    "slu-pp-915": { "wadaCode": "S4.4.1", "prohibition": "in-and-out", "page": 11, "derivation": "WADA 2027 S4.4.1 第 11 頁列名。" }
+  },
+  "ingredientOverrides": {
+    "imlunestrant": { "wadaCode": "S4.2", "prohibition": "in-and-out", "page": 10, "derivation": "WADA 2027 S4.2 第 10 頁列名的抗雌激素物質例示。" },
+    "eplerenone": { "wadaCode": "S5", "prohibition": "in-and-out", "page": 12, "derivation": "WADA 2027 S5 第 12 頁列名的利尿劑例示。" },
+    "finerenone": { "wadaCode": "S5", "prohibition": "in-and-out", "page": 12, "derivation": "WADA 2027 S5 第 12 頁列名的利尿劑例示。" }
+  },
+  "monitoredIngredients": {
+    "stimulants": ["caffeine", "phenylephrine", "phenylpropanolamine", "bupropion", "nicotine", "synephrine", "pipradrol"],
+    "narcotics": ["dihydrocodeine", "tapentadol"],
+    "glp1": ["semaglutide", "tirzepatide"]
+  }
+}

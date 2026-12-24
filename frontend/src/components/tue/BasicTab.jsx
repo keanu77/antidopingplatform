@@ -1,13 +1,9 @@
 import { Info, CheckCircle, Clock, HelpCircle, AlertTriangle, BarChart3 } from "lucide-react";
 import SectionCard from "./SectionCard";
-import {
-  tueDefinition,
-  approvalCriteria,
-  criteriaFootnote,
-  timingRules,
-  reviewTimeline,
-  tueEvidence,
-} from "../../data/tueGuide";
+import { tueDefinition, reviewTimeline, tueEvidence } from "../../data/tueGuide";
+import { tueGuideFor } from "../../data/tueGuideYears";
+import useContentDate from "../../utils/useContentDate";
+import { nearestRuleYear } from "../../../../shared/wada-rule-years.mjs";
 
 const TIMELINE_ICON = {
   ok: <CheckCircle className="h-5 w-5 text-green-600 mr-2 mt-0.5 flex-shrink-0" />,
@@ -16,6 +12,8 @@ const TIMELINE_ICON = {
 };
 
 function BasicTab() {
+  const { version, approvalCriteria, criteriaFootnote, timingRules } = tueGuideFor(nearestRuleYear(useContentDate()));
+
   return (
     <div className="space-y-6">
       <SectionCard icon={Info} iconBg="bg-blue-100" iconColor="text-blue-600" title="什麼是 TUE？">
@@ -42,7 +40,7 @@ function BasicTab() {
           {approvalCriteria.map((c) => (
             <div key={c.code} className="border-l-4 border-green-300 pl-4">
               <h4 className="font-semibold text-gray-900">
-                {c.title}（ISTUE {c.code}）
+                {c.title}（{version} 第 {c.code} 條）
               </h4>
               <p className="text-gray-700">{c.body}</p>
               <p className="text-sm text-gray-500 mt-1">{c.note}</p>

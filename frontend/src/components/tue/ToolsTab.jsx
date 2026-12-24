@@ -2,7 +2,9 @@ import { CheckCircle, ExternalLink } from "lucide-react";
 import TaiwanDrugLookupCard from "../TaiwanDrugLookupCard";
 import DrugLookup from "./DrugLookup";
 import DecisionTool from "./DecisionTool";
-import { applicationChecklist } from "../../data/tueGuide";
+import { tueGuideFor } from "../../data/tueGuideYears";
+import useContentDate from "../../utils/useContentDate";
+import { nearestRuleYear } from "../../../../shared/wada-rule-years.mjs";
 
 const RESOURCE_LINKS = [
   {
@@ -25,6 +27,8 @@ const TONE = {
 };
 
 function ToolsTab() {
+  const { applicationChecklist } = tueGuideFor(nearestRuleYear(useContentDate()));
+
   return (
     <div className="space-y-6">
       <DrugLookup />

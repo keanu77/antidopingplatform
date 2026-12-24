@@ -15,6 +15,7 @@ from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 FILES = ("catalog.json.gz", "manifest.json", "conflicts.json")
+RULE_FILES = ("drug-ingredient-rules.json", "drug-evidence-rules.json", "wada-2027-changes.json")
 
 
 def read_json(path):
@@ -58,6 +59,21 @@ def due_on(day, cadence):
     return day.day == 1 and (cadence == "monthly" or day.month in (1, 4, 7, 10))
 
 
+def rule_year_issues(rules, today, warning_days):
+    """Every file of one list year must cover today; only the last checked year can be close to expiry."""
+    years = {}
+    for rule in rules:
+        window = date.fromisoformat(rule["effectiveFrom"]), date.fromisoformat(rule["effectiveThrough"])
+        years.setdefault(rule["listVersion"], []).append(window)
+    if not any(all(start <= today <= end for start, end in windows) for windows in years.values()):
+        return ["rules-expired-or-not-yet-effective"], []
+    version, windows = max(years.items(), key=lambda item: min(end for _, end in item[1]))
+    end = min(end for _, end in windows)
+    if (end - today).days <= warning_days:
+        return [], [f"WADA {version} rules expire on {end}; annual review required"]
+    return [], []
+
+
 def quality_gate(before_manifest, after_manifest, before, after, rules, config, today):
     reasons, warnings = [], []
     for field in ("products", "uncancelledProducts"):
@@ -89,12 +105,9 @@ def quality_gate(before_manifest, after_manifest, before, after, rules, config, 
     age = (today - retrieved.astimezone(ZoneInfo(config["timezone"])).date()).days
     if age < -1 or age > config["maximumSourceAgeDays"]:
         reasons.append("source-date-out-of-range")
-    for rule in rules:
-        start, end = date.fromisoformat(rule["effectiveFrom"]), date.fromisoformat(rule["effectiveThrough"])
-        if not start <= today <= end:
-            reasons.append("rules-expired-or-not-yet-effective")
-        elif (end - today).days <= config["ruleExpiryWarningDays"]:
-            warnings.append(f"WADA {rule['listVersion']} rules expire on {end}; annual review required")
+    rule_reasons, rule_warnings = rule_year_issues(rules, today, config["ruleExpiryWarningDays"])
+    reasons += rule_reasons
+    warnings += rule_warnings
     return {"passed": not reasons, "reasons": sorted(set(reasons)), "warnings": sorted(set(warnings))}
 
 
@@ -188,7 +201,7 @@ def main():
         for name, folder in (("before", args.current), ("after", candidate)):
             subprocess.run(["node", str(ROOT / "scripts/audit-drug-coverage.mjs"), "--catalog-dir", str(folder), "--output", str(run / name), "--target", str(config["targetCoveragePercent"])], check=True, stdout=subprocess.DEVNULL, cwd=ROOT)
         before, after = read_json(run / "before/coverage.json"), read_json(run / "after/coverage.json")
-        rules = [read_json(ROOT / "backend/data" / name) for name in ("drug-ingredient-rules.json", "drug-evidence-rules.json")]
+        rules = [read_json(ROOT / "backend/data" / name) for name in RULE_FILES]
         report.update({"beforeSha256": before_manifest["catalogSha256"], "candidateSha256": after_manifest["catalogSha256"], "sourceRetrievedAt": after_manifest["retrievedAt"], "target": after["target"], "gate": quality_gate(before_manifest, after_manifest, before, after, rules, config, today)})
         report["approvalEvidenceIssues"] = approval_evidence_issues(rules[1], after_products, today)
         if report["approvalEvidenceIssues"]:

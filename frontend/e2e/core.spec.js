@@ -13,7 +13,7 @@ test("drug lookup remains conditional, exposes sources, and tabs support keyboar
   await page.getByRole("button", { name: "查詢", exact: true }).click();
   const result = page.getByRole("status").filter({ hasText: "Salbutamol" });
   await expect(result).toContainText("需確認使用條件");
-  await expect(result.getByRole("link", { name: /2026 禁用清單/ }).first()).toHaveAttribute("href", /wada-ama/);
+  await expect(result.getByRole("link", { name: /WADA \d{4} 禁用清單/ }).first()).toHaveAttribute("href", /wada-ama/);
   await page.getByRole("tab", { name: "實用工具" }).focus();
   await page.keyboard.press("Home");
   await expect(page.getByRole("tab", { name: "基礎知識" })).toBeFocused();

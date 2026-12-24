@@ -22,7 +22,8 @@
       "oral": "口服",
       "injection": "注射（關節內／肌腱周圍／肌肉／靜脈）",
       "topical": "局部（皮膚／鼻／眼）",
-      "rectal": "直腸"
+      "rectal": "直腸",
+      "vaginal": "陰道"
     },
     "disclaimer": "本清單僅供教育參考，實際比賽用藥合規性請以 WADA 官方禁用清單與 Global DRO（globaldro.com）查詢，並諮詢醫療與運動禁藥防制專業人員。"
   },

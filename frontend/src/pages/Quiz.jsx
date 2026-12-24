@@ -4,7 +4,7 @@ import { ArrowLeft, ArrowRight, BookOpen, CheckCircle, RotateCcw, Trash2, XCircl
 import EvidenceLinks from '../components/EvidenceLinks';
 import { learningPaths, questionLearning } from '../data/learningPaths';
 import { allQuestions, mergeAnswer, validReviewDate, progressExpiry } from '../utils/learningProgress';
-import { answerQuestion, createQuizSession, eligibleQuestions, questionEvidence, sessionResults } from '../utils/quizSession';
+import { answerQuestion, createQuizSession, eligibleQuestions, questionEvidence, questionForDate, sessionResults } from '../utils/quizSession';
 import useLearningProgress from '../utils/useLearningProgress';
 import { calendarDate, nextContentDateBoundary } from '../../../shared/content-evidence.mjs';
 
@@ -64,7 +64,7 @@ function Quiz() {
   const wrong = results.filter(result => result.correct === false);
   const scored = results.filter(result => result.correct !== null);
   const score = scored.filter(result => result.correct).length;
-  const q = session && allQuestions.find(question => question.id === session.questionIds[current]);
+  const q = session && questionForDate(allQuestions.find(question => question.id === session.questionIds[current]), asOf);
   const evidence = q && questionEvidence(q, asOf);
   const answer = session?.answers.find(item => item.questionId === q?.id);
   const revealed = Boolean(answer && evidence.valid);
@@ -122,7 +122,7 @@ function Quiz() {
     <header className="mb-7">
       <h1 ref={headingRef} tabIndex={-1} className="text-3xl font-bold scroll-mt-24">互動測驗</h1>
       <p className="mt-3 text-gray-700 leading-relaxed">用情境練習查核，讀來源後再做一次。這是自我學習，不核發官方認證或賽事資格。</p>
-      <p className="mt-2 text-sm text-gray-700">題目依標示的 2026 清單、2021 Code 與相關來源學習。歷史答案不代表日後年度允許用藥；缺來源或超過有效期的題目暫停評分。</p>
+      <p className="mt-2 text-sm text-gray-700">題目依作答當日適用的年度清單、Code 與國際標準出題，適用版本列在每題來源。歷史答案不代表日後年度允許用藥；缺來源或超過有效期的題目暫停評分。</p>
       <Link to="/sources#rule-transition" className="inline-block mt-2 text-emerald-800 underline">來源與 2026／2027 交接狀態</Link>
     </header>
     <fieldset className="mb-6"><legend className="font-semibold mb-3">依適用角色練習</legend>

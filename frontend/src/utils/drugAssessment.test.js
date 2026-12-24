@@ -18,20 +18,20 @@ describe("TFDA ingredient matching and whole-product assessment", () => {
       expect(assess(product("RIOCIGUAT"), { route: "oral", sport: "其他運動", inCompetition }).verdict).toBe("no-listed-restriction");
       expect(assess(product("RIOCIGUAT", "MANNITOL"), { route: "intravenous", inCompetition }).verdict).toBe("restricted");
     }
-    expect(assess(product("RIOCIGUAT"), { route: "oral", date: "2027-01-01" }).verdict).toBe("outdated-rules");
+    expect(assess(product("RIOCIGUAT"), { route: "oral", date: "2028-01-01" }).verdict).toBe("outdated-rules");
   });
   it("retains source-backed catalog rules and the base evidence expiry guard", () => {
     // The production registry keeps this base source pending; catalog identity is not evidence approval.
     expect(assess(product("ACETAMINOPHEN"), { route: "oral" }).verdict).toBe("unresolved");
     expect(assess(product("TRAMADOL"), { route: "oral" }).verdict).toBe("restricted");
-    expect(assess(product("ACETAMINOPHEN"), { date: "2027-01-01" }).verdict).toBe("outdated-rules");
+    expect(assess(product("ACETAMINOPHEN"), { date: "2028-01-01" }).verdict).toBe("outdated-rules");
   });
   it("named clove materials retain S3 without treating oils or all Eugenia species as the same material", () => {
     for (const name of ["CLOVE", "CLOVE POWDER", "CLOVE FLOWER", "CARYOPHILLI FLOS POWDER", "CARYOPHILLI FLORES", "FLOS CARYOPHYLLI", "CARYOPHILLIN POWDER", "CARYOPHYLLUS", "EUGENIA POWDER"]) {
       expect(matchDrugIngredient(name).rule.wadaCode).toBe("S3");
       expect(matchDrugIngredient(name).key).not.toBe("higenamine");
       for (const inCompetition of [true, false]) expect(assess(product(name, "GLYCYRRHIZA POWDER"), { route: "oral", inCompetition }).verdict).toBe("restricted");
-      expect(assess(product(name), { date: "2027-01-01" }).verdict).toBe("outdated-rules");
+      expect(assess(product(name), { date: "2028-01-01" }).verdict).toBe("outdated-rules");
     }
     for (const name of ["CLOVE UNKNOWN EXTRACT", "EUGENIA", "EUGENIA UNKNOWN SPECIES", "CITRUS SINENSIS POWDER", "MYRISTICA POWDER", "CNIDIUM RHIZOME", "COPTIS RHIZOME", "CYPERUS RHIZOME", "JAPANESE ANGELICA ROOT", "REHMANNIA ROOT"]) expect(matchDrugIngredient(name)).toBeNull();
     expect(assess(product("CLOVE OIL"), { route: "oral" }).verdict).toBe("unresolved");
@@ -44,7 +44,7 @@ describe("TFDA ingredient matching and whole-product assessment", () => {
       expect(iv.verdict).toBe("no-listed-restriction");
       expect(iv.notices.join(" ")).toContain("M2");
       expect(assess(product(name), { route: "oral" }).verdict).toBe("unresolved");
-      expect(assess(product(name), { route: "intravenous", date: "2027-01-01" }).verdict).toBe("outdated-rules");
+      expect(assess(product(name), { route: "intravenous", date: "2028-01-01" }).verdict).toBe("outdated-rules");
       expect(assess(product(name, "MANNITOL"), { route: "intravenous" }).verdict).toBe("restricted");
     }
     for (const name of ["Perfluorobutane", "Antihemophilic Factor (Recombinant), Unknown Fusion Protein", "HUMAN PLASMA PROTEINS"]) expect(matchDrugIngredient(name)).toBeNull();
@@ -92,7 +92,7 @@ describe("TFDA ingredient matching and whole-product assessment", () => {
         expect(assess(product(name), { route }).verdict).toBe("no-listed-restriction");
         expect(assess(product(name), { route: "intravenous" }).verdict).toBe("unresolved");
         expect(assess(product(name), { route: "ophthalmic" }).verdict).toBe("unresolved");
-        expect(assess(product(name), { route, date: "2027-01-01" }).verdict).toBe("outdated-rules");
+        expect(assess(product(name), { route, date: "2028-01-01" }).verdict).toBe("outdated-rules");
         expect(assess(product(name, "MORPHINE"), { route }).verdict).toBe("restricted");
       }
     }
@@ -142,7 +142,7 @@ describe("TFDA ingredient matching and whole-product assessment", () => {
     expect(matchDrugIngredient("METFORMIN HYDROCHLORIDE WITH 0.5% MAGNESIUM STEARATE").key).toBe("metformin hydrochloride with magnesium stearate");
     expect(matchDrugIngredient("METFORMIN HYDROCHLORIDE WITH UNKNOWN")).toBeNull();
     expect(matchDrugIngredient("SCOPOLIA WITH UNKNOWN")).toBeNull();
-    expect(assess(product("GELATIN"), { route: "oral", date: "2027-01-01" }).verdict).toBe("outdated-rules");
+    expect(assess(product("GELATIN"), { route: "oral", date: "2028-01-01" }).verdict).toBe("outdated-rules");
   });
   it("morphine-containing opium materials retain S7 and do not match opium-free preparations", () => {
     const names = ["OPIUM", "OPIUM POWDER", "OPIUM TINCTURE", "OPIUM CAMPHOR TINCTURE", "CAMPHORATED OPIUM TINCTURE", "OPIUM (EQUIVALENT TO 100MG ANHYDROUS MORPHINE)"];
@@ -154,7 +154,7 @@ describe("TFDA ingredient matching and whole-product assessment", () => {
       expect(assess(product(name), { route: "oral" }).verdict).toBe("restricted");
       expect(assess(product(name), { route: "oral", inCompetition: false }).verdict).toBe("no-listed-restriction");
       expect(assess(product(name, "GLYCYRRHIZA EXTRACT"), { route: "oral" }).verdict).toBe("restricted");
-      expect(assess(product(name), { route: "oral", date: "2027-01-01" }).verdict).toBe("outdated-rules");
+      expect(assess(product(name), { route: "oral", date: "2028-01-01" }).verdict).toBe("outdated-rules");
     }
     expect(matchDrugIngredient("CAMPHORATE TINCTURE, WITHOUT OPIUM")).toBeNull();
     expect(matchDrugIngredient("OPIUM WITH UNKNOWN")).toBeNull();
@@ -191,7 +191,7 @@ describe("TFDA ingredient matching and whole-product assessment", () => {
         expect(assess(product(name), { route, inCompetition: false }).verdict).toBe("no-listed-restriction");
       }
       for (const route of ["topical", "dermal", "ophthalmic"]) expect(assess(product(name), { route }).verdict).toBe("conditional");
-      expect(assess(product(name), { route: "intravenous", date: "2027-01-01" }).verdict).toBe("outdated-rules");
+      expect(assess(product(name), { route: "intravenous", date: "2028-01-01" }).verdict).toBe("outdated-rules");
     }
     expect(assess(product("NOREPINEPHRINE", "MANNITOL"), { route: "intravenous", inCompetition: false }).verdict).toBe("restricted");
   });
@@ -219,7 +219,7 @@ describe("TFDA ingredient matching and whole-product assessment", () => {
       expect(assess(product(name)).verdict).toBe("conditional");
       expect(assess(product(name), { route: "oral" }).verdict).toBe("no-listed-restriction");
       expect(assess(product(name), { route: "injection" }).verdict).toBe("unresolved");
-      expect(assess(product(name), { route: "oral", date: "2027-01-01" }).verdict).toBe("outdated-rules");
+      expect(assess(product(name), { route: "oral", date: "2028-01-01" }).verdict).toBe("outdated-rules");
     }
     expect(assess(product("ESCIN", "DIETHYLAMINE SALICYLATE"), { route: "dermal" }).verdict).toBe("no-listed-restriction");
     expect(matchDrugIngredient("EXSICCATED FRUCTUS CARDUI MARIAE EXTRACT").key).toBe("exsiccated fructus cardui mariae extract");
@@ -340,7 +340,7 @@ describe("TFDA ingredient matching and whole-product assessment", () => {
     expect(matchDrugIngredient("DORZOLAMIDE").rule.wadaCode).toBe("S5");
   });
   it("future and previous year queries suppress individual permissions too", () => {
-    for (const date of ["2027-01-01", "2025-12-31", "", "not-a-date", "2026-02-30"]) {
+    for (const date of ["2028-01-01", "2025-12-31", "", "not-a-date", "2026-02-30"]) {
       const r = assess(product("PARACETAMOL"), { date });
       expect(r.verdict).toBe("outdated-rules");
       expect(r.ingredients[0].assessment.verdict).toBe("unknown");
@@ -390,7 +390,7 @@ describe("TFDA ingredient matching and whole-product assessment", () => {
       const outside = assess(product(name), { sport: "自由潛水（CMAS）", inCompetition: false });
       expect(outside.verdict).toBe("conditional");
       expect(outside.ingredients[0].assessment.reasons.join(" ")).toContain("72 小時");
-      expect(assess(product(name), { sport: "自由潛水（CMAS）", date: "2027-01-01" }).verdict).toBe("outdated-rules");
+      expect(assess(product(name), { sport: "自由潛水（CMAS）", date: "2028-01-01" }).verdict).toBe("outdated-rules");
     }
   });
   it("S2 male-only rules never guess missing applicability or override another ingredient", () => {
@@ -400,7 +400,7 @@ describe("TFDA ingredient matching and whole-product assessment", () => {
       expect(assess(p, { sex: "invalid" }).verdict).toBe("conditional");
       expect(assess(p, { sex: "male", inCompetition: false }).verdict).toBe("restricted");
       expect(assess(p, { sex: "female" }).verdict).toBe("no-listed-restriction");
-      expect(assess(p, { sex: "female", date: "2027-01-01" }).verdict).toBe("outdated-rules");
+      expect(assess(p, { sex: "female", date: "2028-01-01" }).verdict).toBe("outdated-rules");
     }
     expect(assess(product("GOSERELIN", "TRAMADOL"), { sex: "female" }).verdict).toBe("restricted");
     expect(assess(product("SOMATROPIN"), { sex: "female" }).verdict).toBe("restricted");
@@ -484,7 +484,7 @@ describe("TFDA ingredient matching and whole-product assessment", () => {
         expect(assess(p, { route }).containsS5).toBe(false);
       }
       expect(assess(p, { route: "unconfirmed-route" }).verdict).toBe("unresolved");
-      expect(assess(p, { route: "oral", date: "2027-01-01" }).verdict).toBe("outdated-rules");
+      expect(assess(p, { route: "oral", date: "2028-01-01" }).verdict).toBe("outdated-rules");
     }
   });
   it("plasma-expander names never absorb chemically distinct polymer derivatives", () => {
@@ -503,7 +503,7 @@ describe("TFDA ingredient matching and whole-product assessment", () => {
       expect(result.containsS5).toBe(false);
       expect(result.notices.join(" ")).toContain("M2");
       expect(assess(product(name, "DEXTRAN 40"), { route: "intravenous" }).verdict).toBe("restricted");
-      expect(assess(product(name), { date: "2027-01-01" }).verdict).toBe("outdated-rules");
+      expect(assess(product(name), { date: "2028-01-01" }).verdict).toBe("outdated-rules");
     }
   });
   it("new primary classifications retain S4 timing and S9 route boundaries", () => {
@@ -516,7 +516,7 @@ describe("TFDA ingredient matching and whole-product assessment", () => {
       for (const route of ["oral", "intravenous", "rectal"]) expect(assess(product(name), { route }).verdict).toBe("restricted");
       expect(assess(product(name), { route: "dermal" }).verdict).toBe("conditional");
       expect(assess(product(name), { route: "oral", inCompetition: false }).verdict).toBe("no-listed-restriction");
-      expect(assess(product(name), { date: "2027-01-01" }).verdict).toBe("outdated-rules");
+      expect(assess(product(name), { date: "2028-01-01" }).verdict).toBe("outdated-rules");
     }
     expect(matchDrugIngredient("FLUCLORONIDE").key).toBe("fluclorolone");
     expect(matchDrugIngredient("FLUCLORONIDE").key).not.toBe("fluocinonide");
@@ -577,7 +577,7 @@ describe("TFDA ingredient matching and whole-product assessment", () => {
     expect(assess(p, { inCompetition: false }).verdict).toBe("no-listed-restriction");
     expect(assess(p, { route: "invalid", epinephrineUse: "local-anesthetic" }).verdict).toBe("unresolved");
     expect(assess(product("EPINEPHRINE", "TRAMADOL"), { route: "non-intravenous-injection", epinephrineUse: "local-anesthetic" }).verdict).toBe("restricted");
-    expect(assess(p, { route: "ophthalmic", date: "2027-01-01" }).verdict).toBe("outdated-rules");
+    expect(assess(p, { route: "ophthalmic", date: "2028-01-01" }).verdict).toBe("outdated-rules");
     expect(matchDrugIngredient("NOREPINEPHRINE")?.key).not.toBe("epinephrine");
   });
 });

@@ -1,4 +1,4 @@
-import { describe, it, expect } from "vitest";
+import { afterAll, beforeAll, describe, it, expect, vi } from "vitest";
 import {
   evaluateDrug,
   availableRoutes,
@@ -7,6 +7,11 @@ import {
   ROUTE_LABELS,
   VERDICT_META,
 } from "./tueDecision.js";
+import data from "../../../backend/data/substances.json";
+
+// 樣本為 2026 規則；固定日期，避免跨年後因規則到期而改變結果。
+beforeAll(() => { vi.setSystemTime(new Date("2026-10-23T12:00:00+08:00")); });
+afterAll(() => { vi.useRealTimers(); });
 
 // 貼近 backend/data/substances.json schema 的代表性樣本，
 // 每種 prohibition 分支各一，用以驗證決策引擎邏輯（非資料正確性）。
@@ -252,7 +257,7 @@ describe("輔助函式", () => {
     expect(requiresCompetitionContext(salbutamol)).toBe(false);
     expect(requiresCompetitionContext(guanfacine)).toBe(false);
   });
-  it("VERDICT_META 覆蓋所有可能 verdict（含 in-competition）、ROUTE_LABELS 含五途徑", () => {
+  it("VERDICT_META 覆蓋所有可能 verdict（含 in-competition）、ROUTE_LABELS 含六途徑", () => {
     [
       "permitted",
       "permitted-threshold",
@@ -262,6 +267,7 @@ describe("輔助函式", () => {
       "monitored",
       "unknown",
     ].forEach((v) => expect(VERDICT_META[v]).toBeTruthy());
-    expect(Object.keys(ROUTE_LABELS)).toHaveLength(5);
+    expect(Object.keys(ROUTE_LABELS)).toEqual(Object.keys(data._meta.routeLabels));
+    expect(ROUTE_LABELS.vaginal).toBe("陰道");
   });
 });

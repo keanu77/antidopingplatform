@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { learningPaths, questionLearning, sharedLearningSources } from './learningPaths';
+import { learningPaths, questionLearning, sharedLearningSourcesFor } from './learningPaths';
 import { learningRoles } from './learningRoles';
 import { scenarioQuestions, knowledgeQuestions } from './quiz';
 import { registry } from '../../../shared/content-evidence.mjs';
@@ -34,7 +34,11 @@ describe('role learning paths', () => {
     }
     expect(learningPaths.find(path => path.id === 'coach').course).toContain('Coaches');
     expect(learningPaths.find(path => path.id === 'medical').course).toContain('Medical');
-    expect(sharedLearningSources.every(id => registry.sources[id]?.url.startsWith('https://'))).toBe(true);
+    for (const [date, list] of [['2026-12-31', 'list-2026'], ['2027-01-01', 'list-2027']]) {
+      const sources = sharedLearningSourcesFor(date);
+      expect(sources[0]).toBe(list);
+      expect(sources.every(id => registry.sources[id]?.url.startsWith('https://'))).toBe(true);
+    }
   });
 
   it('maps every quiz question to valid roles, a competency and an exact learning route', () => {

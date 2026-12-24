@@ -28,6 +28,9 @@ test("riociguat remains conditional for CMAS, preserves deep links, and expires 
   await expect(page.locator("#drug-detail-heading")).toHaveText("愛定保肺膜衣錠2.5毫克");
   await expect(page).toHaveURL(url);
   await page.getByLabel("使用日期", { exact: true }).fill("2027-01-01");
+  await expect(detail.getByText(/· WADA 2027/)).toHaveCount(2);
+  await expect(detail.getByText("有使用條件，尚不能判定可用", { exact: true })).toHaveCount(2);
+  await page.getByLabel("使用日期", { exact: true }).fill("2028-01-01");
   await expect(detail.getByText("超出規則適用年份，請重新查證", { exact: true })).toHaveCount(2);
 });
 

@@ -1,19 +1,17 @@
 import { Users, FileText, ClipboardList, Clock, RefreshCw, AlertTriangle } from "lucide-react";
 import SectionCard from "./SectionCard";
-import {
-  applicantLevels,
-  applicationSteps,
-  documentationStandard,
-  retroactiveGrounds,
-  retroactiveFairness,
-  retroactiveNote,
-  lifecycleItems,
-  noTueConsequence,
-} from "../../data/tueGuide";
+import { applicantLevels, documentationStandard, noTueConsequence } from "../../data/tueGuide";
+import { tueGuideFor } from "../../data/tueGuideYears";
+import useContentDate from "../../utils/useContentDate";
+import { nearestRuleYear } from "../../../../shared/wada-rule-years.mjs";
 
 function ApplicationTab() {
+  const { version, applicationSteps, retroactiveIntro, retroactiveGrounds, retroactiveFairness, retroactiveNote, lifecycleItems } =
+    tueGuideFor(nearestRuleYear(useContentDate()));
+
   return (
     <div className="space-y-6">
+      <p className="text-sm text-gray-600">條號與申請規則依 {version}，隨使用當日的適用年度更新。</p>
       <SectionCard icon={Users} iconBg="bg-purple-100" iconColor="text-purple-600" title="向誰申請？">
         <div className="space-y-3">
           {applicantLevels.map((a) => (
@@ -64,7 +62,7 @@ function ApplicationTab() {
       </SectionCard>
 
       <SectionCard icon={Clock} iconBg="bg-red-100" iconColor="text-red-600" title="來不及事前申請：追溯 TUE">
-        <p className="text-gray-700 mb-3">ISTUE 第 4.1 條列出五種可以事後申請的情形：</p>
+        <p className="text-gray-700 mb-3">{retroactiveIntro}</p>
         <ul className="space-y-2">
           {retroactiveGrounds.map((g) => (
             <li key={g.code} className="flex items-start text-gray-700">

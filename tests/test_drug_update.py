@@ -51,6 +51,22 @@ class DrugUpdateTests(unittest.TestCase):
         self.assertIn("source-date-out-of-range", reasons)
         self.assertTrue(self.gate(today=date(2026, 11, 5))["warnings"])
 
+    def test_checked_next_year_extends_the_gate_until_its_own_expiry(self):
+        next_year = {"effectiveFrom": "2027-01-01", "effectiveThrough": "2027-12-31", "listVersion": "2027"}
+        issues = lambda rules, day: update.rule_year_issues(rules, day, 90)
+        self.assertEqual(issues(self.rules + [next_year], date(2026, 12, 24)), ([], []))
+        self.assertEqual(issues(self.rules + [next_year], date(2027, 1, 1)), ([], []))
+        self.assertIn("WADA 2027", issues(self.rules + [next_year], date(2027, 12, 1))[1][0])
+        self.assertEqual(issues(self.rules + [next_year], date(2028, 1, 1))[0], ["rules-expired-or-not-yet-effective"])
+        partial = {**next_year, "effectiveFrom": "2027-02-01"}
+        self.assertEqual(issues(self.rules + [next_year, partial], date(2027, 1, 1))[0], ["rules-expired-or-not-yet-effective"])
+
+    def test_production_rule_files_cover_consecutive_years(self):
+        rules = [update.read_json(ROOT / "backend/data" / name) for name in update.RULE_FILES]
+        for day in (date(2026, 12, 31), date(2027, 1, 1), date(2027, 12, 31)):
+            self.assertEqual(update.rule_year_issues(rules, day, 0)[0], [])
+        self.assertTrue(update.rule_year_issues(rules, date(2028, 1, 1), 0)[0])
+
     def test_unrelated_audit_is_rejected(self):
         after = copy.deepcopy(self.audit)
         after.update(catalogSha256="wrong", ruleCodeSha256="new rules")

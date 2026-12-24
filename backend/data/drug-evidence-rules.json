@@ -709,7 +709,7 @@
     "wada-monitoring2026": {
       "title": "WADA 2026 Monitoring Program",
       "url": "https://www.wada-ama.org/sites/default/files/2025-09/2026_list_monitoring_program_en_final_clean_september_2025.pdf",
-      "checkedAt": "2026-10-23"
+      "checkedAt": "2026-12-24"
     },
     "tada6278": {
       "title": "TADA 公開商品查詢：衛署藥製字第023755號",
@@ -9378,7 +9378,6 @@
         "apronalide",
         "bromisovalum",
         "guaifenesin",
-        "dihydrocodeine",
         "riboflavin",
         "alminoprofen"
       ]
@@ -13712,9 +13711,10 @@
         "semaglutide",
         "tirzepatide",
         "pipradrol",
-        "tapentadol"
+        "tapentadol",
+        "dihydrocodeine"
       ],
-      "derivation": "列入 2026 監控計畫，不是禁用清單；semaglutide/tirzepatide 為賽內與賽外監控，pipradrol/tapentadol 為賽內監控。"
+      "derivation": "列入 2026 監控計畫，不是禁用清單；semaglutide/tirzepatide 為賽內與賽外監控，pipradrol/tapentadol/dihydrocodeine 為賽內監控。"
     },
     {
       "source": "tada6278",

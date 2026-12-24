@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { registry } from '../../../shared/content-evidence.mjs';
 import { scenarioQuestions, knowledgeQuestions } from '../data/quiz';
-import { answerQuestion, createQuizSession, eligibleQuestions, questionEvidence, sessionResults } from './quizSession';
+import { answerQuestion, createQuizSession, eligibleQuestions, questionEvidence, questionForDate, sessionResults } from './quizSession';
 
 const questions = [...scenarioQuestions, ...knowledgeQuestions];
 const day = '2026-10-23';
@@ -45,18 +45,39 @@ describe('stable quiz sessions', () => {
 });
 
 describe('quiz evidence gates', () => {
-  it('suspends all current questions at the 2027 rule boundary', () => {
+  it('keeps only questions checked against the 2027 rules after the boundary', () => {
     expect(eligibleQuestions(questions, '2026-12-31')).toHaveLength(16);
-    expect(eligibleQuestions(questions, '2027-01-01')).toEqual([]);
+    const next = eligibleQuestions(questions, '2027-01-01');
+    expect(next.map(q => q.id)).toEqual(questions.map(q => q.id).filter(id => id !== 'kn4'));
+    expect(eligibleQuestions(questions, '2028-01-01')).toEqual([]);
+  });
+
+  it('rewords year-specific questions without changing options or the answer', () => {
+    for (const question of questions) {
+      const versions = Object.keys(registry.entries[`quiz:${question.id}`].editions ?? {});
+      for (const [version, edition] of Object.entries(question.editions ?? {})) {
+        expect(versions).toContain(version);
+        expect(Object.keys(edition).every(key => ['question', 'explanation'].includes(key))).toBe(true);
+      }
+      const next = questionForDate(question, '2027-01-01');
+      expect(next.options).toBe(question.options);
+      expect(next.correctIndex).toBe(question.correctIndex);
+      expect(questionForDate(question, day)).toBe(question);
+      if (question.id !== 'kn4' && question.id !== 'kn8') expect(next.question + next.explanation).not.toContain('2026');
+    }
+    const semaglutide = questions.find(q => q.id === 'sc7');
+    expect(questionForDate(semaglutide, '2027-01-01').question).toContain('2027');
+    expect(questionForDate(questions.find(q => q.id === 'kn2'), '2027-01-01').explanation).toMatch(/非特定物質四年.*三年/);
   });
 
   it('rechecks evidence at answer time and result time if a session crosses expiry', () => {
     const question = questions[0];
     const session = createQuizSession('scenario', [question]);
-    expect(answerQuestion(session, question, question.correctIndex, '2027-01-01')).toBe(session);
+    expect(answerQuestion(session, question, question.correctIndex, '2028-01-01')).toBe(session);
     const answered = answerQuestion(session, question, question.correctIndex, '2026-12-31');
     expect(sessionResults(answered, questions, '2026-12-31')[0].correct).toBe(true);
-    expect(sessionResults(answered, questions, '2027-01-01')[0].correct).toBeNull();
+    expect(sessionResults(answered, questions, '2027-01-01')[0].correct).toBe(true);
+    expect(sessionResults(answered, questions, '2028-01-01')[0].correct).toBeNull();
   });
 
   it.each(['pending_verification', 'superseded', 'withdrawn'])('excludes %s sources rather than scoring them', status => {

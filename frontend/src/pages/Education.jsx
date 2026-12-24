@@ -13,8 +13,6 @@ import {
   Scale,
   Gavel,
   ListChecks,
-  Award,
-  Sparkles,
 } from "lucide-react";
 import { educationAPI, casesAPI } from "../services/api";
 import { Link } from "react-router-dom";
@@ -22,6 +20,10 @@ import CaseReviewNotice from "../components/CaseReviewNotice";
 import SupplementsTab from "../components/education/SupplementsTab";
 import TopicTabs from "../components/TopicTabs";
 import useTopicTab from "../utils/useTopicTab";
+import useContentDate from "../utils/useContentDate";
+import { registry } from "../../../shared/content-evidence.mjs";
+import { nearestRuleYear } from "../../../shared/wada-rule-years.mjs";
+import SpiritOfSport from "../components/education/SpiritOfSport";
 
 const TABS = [
   { id: "substances", label: "禁藥知識" },
@@ -36,6 +38,7 @@ const LEARNING_CASE_IDS = ["3", "8", "26", "48", "sun-yang-2018", "sia-peter-bol
 
 function Education() {
   const [activeTab, setActiveTab] = useTopicTab(TABS.map(tab => tab.id), "substances");
+  const ruleYear = nearestRuleYear(useContentDate());
   const [wadaCategories, setWadaCategories] = useState([]);
   const [medicalSpecialties, setMedicalSpecialties] = useState([]);
   const [adrv, setAdrv] = useState(null);
@@ -320,8 +323,8 @@ function Education() {
                   </h2>
                 </div>
                 <p className="text-gray-600 mb-6">
-                  依《世界運動禁藥管制規範》（World Anti-Doping Code 2021）第 2.1–2.11
-                  條，違規並不限於「藥檢陽性」，共有十一種型態。
+                  依《世界運動禁藥管制規範》（World Anti-Doping Code）第 2.1–2.11
+                  條，違規並不限於「藥檢陽性」，共有十一種型態；2021 年版與 2027 年版的類型與條號相同。
                 </p>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   {adrv.adrvTypes.map((type) => (
@@ -360,42 +363,7 @@ function Education() {
                 </div>
               </section>
 
-              {/* 運動精神十二項價值 */}
-              <section>
-                <div className="flex items-center mb-4">
-                  <Sparkles className="h-6 w-6 mr-2 text-primary-600" />
-                  <h2 className="text-2xl font-bold text-gray-900">
-                    運動精神的十二項價值
-                  </h2>
-                </div>
-                <p className="text-gray-600 mb-6">
-                  運動禁藥防制的核心是守護「運動精神」（The Spirit of Sport）。2021
-                  年版規範新增「運動員權利」，共十二項價值。
-                </p>
-                <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-                  {adrv.spiritValues.map((v) => (
-                    <div
-                      key={v.valueEn}
-                      className="bg-white rounded-lg shadow p-4 border-l-4 border-primary-200"
-                    >
-                      <div className="flex items-center justify-between mb-1">
-                        <div className="flex items-center">
-                          <Award className="h-4 w-4 mr-2 text-primary-600 flex-shrink-0" />
-                          <span className="font-semibold text-gray-900">
-                            {v.value}
-                          </span>
-                        </div>
-                        {v.isNew2021 && (
-                          <span className="px-2 py-0.5 bg-amber-400 text-amber-900 text-xs font-semibold rounded-full flex-shrink-0">
-                            2021 新增
-                          </span>
-                        )}
-                      </div>
-                      <p className="text-xs text-gray-400">{v.valueEn}</p>
-                    </div>
-                  ))}
-                </div>
-              </section>
+              <SpiritOfSport values={adrv.spiritValues} edition={adrv.spiritEditions?.[ruleYear]} />
 
               {/* 禁用清單三層結構 */}
               <section>
@@ -490,7 +458,7 @@ function Education() {
 
       <div role="tabpanel" id="education-panel-specialties" aria-labelledby="education-tab-specialties" tabIndex={0} hidden={activeTab !== "specialties"}>
       {/* Medical Specialties Tab: use the same reviewed data as the API. */}
-      {activeTab === "specialties" && <p className="mb-4 text-sm text-gray-600">用藥選擇須依診斷與病情由醫師決定，請勿自行停藥；替代方向不等於個人治療建議或自動符合運動禁藥防制規定。禁用分類與例外依 <a className="underline text-primary-700" href="https://www.wada-ama.org/sites/default/files/2025-09/2026list_en_final_clean_september_2025.pdf" target="_blank" rel="noopener noreferrer">2026 WADA 清單</a>核對。</p>}
+      {activeTab === "specialties" && <p className="mb-4 text-sm text-gray-600">用藥選擇須依診斷與病情由醫師決定，請勿自行停藥；替代方向不等於個人治療建議或自動符合運動禁藥防制規定。禁用分類與例外依 <a className="underline text-primary-700" href={registry.sources[`list-${ruleYear}`].url} target="_blank" rel="noopener noreferrer">{ruleYear} WADA 清單</a>核對。</p>}
       {activeTab === "specialties" && (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {medicalSpecialties.map((specialty) => ({

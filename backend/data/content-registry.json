@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-10-23",
+  "updatedAt": "2026-12-24",
   "statusLabels": {
     "source_checked": "已核對列明來源",
     "pending_verification": "待核對，停止確定判定",
@@ -20,16 +20,16 @@
       "sourceId": "list-2026"
     },
     "wada-2027": {
-      "label": "2027 禁用清單（已公布，平台未啟用）",
+      "label": "2027 禁用清單／監控計畫",
       "ruleYear": 2027,
       "publishedAt": "2026-09-21",
       "effectiveFrom": "2027-01-01",
       "effectiveUntil": "2028-01-01",
-      "activationStatus": "published_not_activated",
-      "verifiedAt": "2026-10-23",
-      "nextReviewAt": "2026-12-31",
+      "activationStatus": "active",
+      "verifiedAt": "2026-12-24",
+      "nextReviewAt": "2027-12-31",
       "sourceId": "list-2027",
-      "note": "僅核實公告及生效日期；尚未逐條完成平台規則遷移與測試，不自動啟用。"
+      "note": "已逐頁對照 2027 清單修訂追蹤版；2027-01-01 起依日期適用，之前仍適用 2026 版。"
     },
     "code-2021": {
       "label": "2021 Code（2026 適用）",
@@ -41,6 +41,18 @@
       "nextReviewAt": "2026-12-31",
       "sourceId": "code-2021"
     },
+    "code-2027": {
+      "label": "2027 Code",
+      "ruleYear": 2027,
+      "publishedAt": "2025-12-05",
+      "effectiveFrom": "2027-01-01",
+      "effectiveUntil": "2028-01-01",
+      "activationStatus": "active",
+      "verifiedAt": "2026-12-24",
+      "nextReviewAt": "2027-12-31",
+      "sourceId": "code-2027",
+      "note": "有效迄日是平台每年重新核對的上限，不是 Code 的失效日。依 2026-02 公布的定稿核對。"
+    },
     "isti-2023": {
       "label": "2023 ISTI（2026 適用）",
       "ruleYear": 2023,
@@ -50,6 +62,18 @@
       "verifiedAt": "2026-10-23",
       "nextReviewAt": "2026-12-31",
       "sourceId": "isti-2023"
+    },
+    "ist-2027": {
+      "label": "2027 IST 檢測國際標準",
+      "ruleYear": 2027,
+      "publishedAt": "2026-09-10",
+      "effectiveFrom": "2027-01-01",
+      "effectiveUntil": "2028-01-01",
+      "activationStatus": "active",
+      "verifiedAt": "2026-12-24",
+      "nextReviewAt": "2027-12-31",
+      "sourceId": "ist-2027",
+      "note": "有效迄日是平台每年重新核對的上限，不是標準的失效日。原 ISTI 於 2027 年起更名為 IST。"
     },
     "ctada-2026": {
       "label": "CTADA 115 年賽會公告",
@@ -80,14 +104,29 @@
       "publisher": "WADA"
     },
     "list-2027": {
-      "title": "WADA 2027 禁用清單公告（2026-09-21）",
-      "url": "https://www.wada-ama.org/en/resources/2027-prohibited-list",
+      "title": "WADA 2027 禁用清單",
+      "url": "https://www.wada-ama.org/sites/default/files/2026-11/2027list_en_final_clean_4_nov_2026.pdf",
+      "publisher": "WADA"
+    },
+    "list-2027-changes": {
+      "title": "WADA 2027 禁用清單修訂追蹤版",
+      "url": "https://www.wada-ama.org/sites/default/files/2026-11/2027list_en_final_tracked_changes_04_november_2026.pdf",
+      "publisher": "WADA"
+    },
+    "list-2027-notes": {
+      "title": "WADA 2027 清單主要修訂摘要與說明",
+      "url": "https://www.wada-ama.org/sites/default/files/2026-09/2027_list_explanatory_note_en_final_17_august_2026_1.pdf",
       "publisher": "WADA"
     },
     "monitoring-2026": {
       "title": "WADA 2026 監控計畫",
       "url": "https://www.wada-ama.org/sites/default/files/2025-09/2026_list_monitoring_program_en_final_clean_september_2025.pdf",
       "publisher": "WADA"
+    },
+    "monitoring-2027": {
+      "title": "WADA 2027 監控計畫",
+      "url": "https://www.nada.at/files/doc/Listen/Monitoring-Program-2027.pdf",
+      "publisher": "WADA（NADA Austria 提供）"
     },
     "list-faq": {
       "title": "WADA 禁用清單官方 FAQ",
@@ -99,15 +138,30 @@
       "url": "https://www.wada-ama.org/sites/default/files/resources/files/2021_wada_code.pdf",
       "publisher": "WADA"
     },
+    "code-2027": {
+      "title": "2027 World Anti-Doping Code（2026-02 定稿）",
+      "url": "https://www.playtruejapan.org/entry_img/2027_world_anti-doping_code_code_final_feb_2026_0.pdf",
+      "publisher": "WADA（JADA 提供）"
+    },
     "isti-2023": {
       "title": "2023 ISTI 採樣與調查標準",
       "url": "https://www.wada-ama.org/sites/default/files/2022-12/isti_2023_w_annex_k_final_clean.pdf",
       "publisher": "WADA"
     },
+    "ist-2027": {
+      "title": "2027 IST 檢測國際標準",
+      "url": "https://antidoping.sk/data/files/2352_2027_international_standard_for_testing_ist.pdf",
+      "publisher": "WADA（SADA 提供）"
+    },
     "istue-2023": {
       "title": "ISTUE 治療用途豁免國際標準",
       "url": "https://www.wada-ama.org/en/resources/world-anti-doping-program/international-standard-therapeutic-use-exemptions-istue",
       "publisher": "WADA"
+    },
+    "istue-2027": {
+      "title": "2027 ISTUE 治療用途豁免國際標準",
+      "url": "https://antidoping.sk/data/files/2353_2027_international_standard_for_therapeutic_use_exemptions_istue.pdf",
+      "publisher": "WADA（SADA 提供）"
     },
     "gc-2025": {
       "title": "糖皮質激素與 TUE 指引（2025-09）",
@@ -177,7 +231,32 @@
           "action": "登錄來源與核對範圍",
           "role": "規則內容維護編輯"
         }
-      ]
+      ],
+      "editions": {
+        "wada-2027": {
+          "references": [
+            {
+              "sourceId": "list-2027",
+              "locator": "S3，頁 9"
+            },
+            {
+              "sourceId": "list-2027",
+              "locator": "S5 併用閾值物質規則及例外，頁 12"
+            }
+          ],
+          "verificationStatus": "source_checked",
+          "verifiedAt": "2026-12-24",
+          "nextReviewAt": "2027-12-31",
+          "reviewScope": "對照 2027 清單修訂追蹤版：本項所屬類別、例外與頁碼未異動。不是個別商品、診療適應症或 TUE 核准。",
+          "history": [
+            {
+              "date": "2026-12-24",
+              "action": "對照 2027 年版官方原文，登錄來源與核對範圍；2027-01-01 起適用",
+              "role": "規則內容維護編輯"
+            }
+          ]
+        }
+      }
     },
     "drug:formoterol": {
       "title": "Formoterol 福莫特羅",
@@ -205,7 +284,32 @@
           "action": "登錄來源與核對範圍",
           "role": "規則內容維護編輯"
         }
-      ]
+      ],
+      "editions": {
+        "wada-2027": {
+          "references": [
+            {
+              "sourceId": "list-2027",
+              "locator": "S3，頁 9"
+            },
+            {
+              "sourceId": "list-2027",
+              "locator": "S5 併用閾值物質規則及例外，頁 12"
+            }
+          ],
+          "verificationStatus": "source_checked",
+          "verifiedAt": "2026-12-24",
+          "nextReviewAt": "2027-12-31",
+          "reviewScope": "對照 2027 清單修訂追蹤版：本項所屬類別、例外與頁碼未異動。不是個別商品、診療適應症或 TUE 核准。",
+          "history": [
+            {
+              "date": "2026-12-24",
+              "action": "對照 2027 年版官方原文，登錄來源與核對範圍；2027-01-01 起適用",
+              "role": "規則內容維護編輯"
+            }
+          ]
+        }
+      }
     },
     "drug:salmeterol": {
       "title": "Salmeterol 沙美特羅",
@@ -229,7 +333,28 @@
           "action": "登錄來源與核對範圍",
           "role": "規則內容維護編輯"
         }
-      ]
+      ],
+      "editions": {
+        "wada-2027": {
+          "references": [
+            {
+              "sourceId": "list-2027",
+              "locator": "S3，頁 9"
+            }
+          ],
+          "verificationStatus": "source_checked",
+          "verifiedAt": "2026-12-24",
+          "nextReviewAt": "2027-12-31",
+          "reviewScope": "對照 2027 清單修訂追蹤版：本項所屬類別、例外與頁碼未異動。不是個別商品、診療適應症或 TUE 核准。",
+          "history": [
+            {
+              "date": "2026-12-24",
+              "action": "對照 2027 年版官方原文，登錄來源與核對範圍；2027-01-01 起適用",
+              "role": "規則內容維護編輯"
+            }
+          ]
+        }
+      }
     },
     "drug:vilanterol": {
       "title": "Vilanterol 維蘭特羅",
@@ -253,7 +378,28 @@
           "action": "登錄來源與核對範圍",
           "role": "規則內容維護編輯"
         }
-      ]
+      ],
+      "editions": {
+        "wada-2027": {
+          "references": [
+            {
+              "sourceId": "list-2027",
+              "locator": "S3，頁 9"
+            }
+          ],
+          "verificationStatus": "source_checked",
+          "verifiedAt": "2026-12-24",
+          "nextReviewAt": "2027-12-31",
+          "reviewScope": "對照 2027 清單修訂追蹤版：本項所屬類別、例外與頁碼未異動。不是個別商品、診療適應症或 TUE 核准。",
+          "history": [
+            {
+              "date": "2026-12-24",
+              "action": "對照 2027 年版官方原文，登錄來源與核對範圍；2027-01-01 起適用",
+              "role": "規則內容維護編輯"
+            }
+          ]
+        }
+      }
     },
     "drug:clenbuterol": {
       "title": "Clenbuterol 克倫特羅",
@@ -277,7 +423,28 @@
           "action": "登錄來源與核對範圍",
           "role": "規則內容維護編輯"
         }
-      ]
+      ],
+      "editions": {
+        "wada-2027": {
+          "references": [
+            {
+              "sourceId": "list-2027",
+              "locator": "S1，頁 5–6"
+            }
+          ],
+          "verificationStatus": "source_checked",
+          "verifiedAt": "2026-12-24",
+          "nextReviewAt": "2027-12-31",
+          "reviewScope": "對照 2027 清單修訂追蹤版：本項所屬類別、例外與頁碼未異動。不是個別商品、診療適應症或 TUE 核准。",
+          "history": [
+            {
+              "date": "2026-12-24",
+              "action": "對照 2027 年版官方原文，登錄來源與核對範圍；2027-01-01 起適用",
+              "role": "規則內容維護編輯"
+            }
+          ]
+        }
+      }
     },
     "drug:insulin": {
       "title": "Insulin 胰島素",
@@ -301,7 +468,28 @@
           "action": "登錄來源與核對範圍",
           "role": "規則內容維護編輯"
         }
-      ]
+      ],
+      "editions": {
+        "wada-2027": {
+          "references": [
+            {
+              "sourceId": "list-2027",
+              "locator": "S4，頁 10–11"
+            }
+          ],
+          "verificationStatus": "source_checked",
+          "verifiedAt": "2026-12-24",
+          "nextReviewAt": "2027-12-31",
+          "reviewScope": "對照 2027 清單修訂追蹤版：本項所屬類別、例外與頁碼未異動。不是個別商品、診療適應症或 TUE 核准。",
+          "history": [
+            {
+              "date": "2026-12-24",
+              "action": "對照 2027 年版官方原文，登錄來源與核對範圍；2027-01-01 起適用",
+              "role": "規則內容維護編輯"
+            }
+          ]
+        }
+      }
     },
     "drug:glucagon": {
       "title": "Glucagon 升糖素",
@@ -329,7 +517,32 @@
           "action": "盤點入列，暫停確定答案／允許判定；等待對應證據",
           "role": "規則內容維護編輯"
         }
-      ]
+      ],
+      "editions": {
+        "wada-2027": {
+          "references": [
+            {
+              "sourceId": "list-2027",
+              "locator": "S0–S9／P1，頁 4–20；未列名不能單獨作為允許證據"
+            },
+            {
+              "sourceId": "tada",
+              "locator": "須以完整商品成分、途徑及查詢紀錄確認；目前未保存本物質的個別官方查詢證據"
+            }
+          ],
+          "verificationStatus": "pending_verification",
+          "verifiedAt": null,
+          "nextReviewAt": "2027-12-31",
+          "reviewScope": "待查：尚未保存此物質的個別官方許可證據。已盤點原資料及查詢管道，不能以未列名或常用藥身分代替核對；不構成禁用認定。",
+          "history": [
+            {
+              "date": "2026-12-24",
+              "action": "盤點 2027 版，仍缺個別許可證據，維持暫停確定判定",
+              "role": "規則內容維護編輯"
+            }
+          ]
+        }
+      }
     },
     "drug:methylphenidate": {
       "title": "Methylphenidate 派醋甲酯（利他能）",
@@ -357,7 +570,32 @@
           "action": "登錄來源與核對範圍",
           "role": "規則內容維護編輯"
         }
-      ]
+      ],
+      "editions": {
+        "wada-2027": {
+          "references": [
+            {
+              "sourceId": "list-2027",
+              "locator": "S6，頁 15–16"
+            },
+            {
+              "sourceId": "adhd-2023",
+              "locator": "3(a) 治療，頁 3；4 非禁用替代，頁 5"
+            }
+          ],
+          "verificationStatus": "source_checked",
+          "verifiedAt": "2026-12-24",
+          "nextReviewAt": "2027-12-31",
+          "reviewScope": "對照 2027 清單修訂追蹤版：本項所屬類別、例外與頁碼未異動。不是個別商品、診療適應症或 TUE 核准。",
+          "history": [
+            {
+              "date": "2026-12-24",
+              "action": "對照 2027 年版官方原文，登錄來源與核對範圍；2027-01-01 起適用",
+              "role": "規則內容維護編輯"
+            }
+          ]
+        }
+      }
     },
     "drug:amphetamine": {
       "title": "Amphetamine 安非他命",
@@ -385,7 +623,32 @@
           "action": "登錄來源與核對範圍",
           "role": "規則內容維護編輯"
         }
-      ]
+      ],
+      "editions": {
+        "wada-2027": {
+          "references": [
+            {
+              "sourceId": "list-2027",
+              "locator": "S6，頁 15–16"
+            },
+            {
+              "sourceId": "adhd-2023",
+              "locator": "3(a) 治療，頁 3；4 非禁用替代，頁 5"
+            }
+          ],
+          "verificationStatus": "source_checked",
+          "verifiedAt": "2026-12-24",
+          "nextReviewAt": "2027-12-31",
+          "reviewScope": "對照 2027 清單修訂追蹤版：本項所屬類別、例外與頁碼未異動。不是個別商品、診療適應症或 TUE 核准。",
+          "history": [
+            {
+              "date": "2026-12-24",
+              "action": "對照 2027 年版官方原文，登錄來源與核對範圍；2027-01-01 起適用",
+              "role": "規則內容維護編輯"
+            }
+          ]
+        }
+      }
     },
     "drug:modafinil": {
       "title": "Modafinil 莫達非尼",
@@ -409,7 +672,28 @@
           "action": "登錄來源與核對範圍",
           "role": "規則內容維護編輯"
         }
-      ]
+      ],
+      "editions": {
+        "wada-2027": {
+          "references": [
+            {
+              "sourceId": "list-2027",
+              "locator": "S6，頁 15–16"
+            }
+          ],
+          "verificationStatus": "source_checked",
+          "verifiedAt": "2026-12-24",
+          "nextReviewAt": "2027-12-31",
+          "reviewScope": "對照 2027 清單修訂追蹤版：本項所屬類別、例外與頁碼未異動。不是個別商品、診療適應症或 TUE 核准。",
+          "history": [
+            {
+              "date": "2026-12-24",
+              "action": "對照 2027 年版官方原文，登錄來源與核對範圍；2027-01-01 起適用",
+              "role": "規則內容維護編輯"
+            }
+          ]
+        }
+      }
     },
     "drug:cocaine": {
       "title": "Cocaine 古柯鹼",
@@ -433,7 +717,28 @@
           "action": "登錄來源與核對範圍",
           "role": "規則內容維護編輯"
         }
-      ]
+      ],
+      "editions": {
+        "wada-2027": {
+          "references": [
+            {
+              "sourceId": "list-2027",
+              "locator": "S6，頁 15–16"
+            }
+          ],
+          "verificationStatus": "source_checked",
+          "verifiedAt": "2026-12-24",
+          "nextReviewAt": "2027-12-31",
+          "reviewScope": "對照 2027 清單修訂追蹤版：本項所屬類別、例外與頁碼未異動。不是個別商品、診療適應症或 TUE 核准。",
+          "history": [
+            {
+              "date": "2026-12-24",
+              "action": "對照 2027 年版官方原文，登錄來源與核對範圍；2027-01-01 起適用",
+              "role": "規則內容維護編輯"
+            }
+          ]
+        }
+      }
     },
     "drug:pseudoephedrine": {
       "title": "Pseudoephedrine 偽麻黃鹼",
@@ -461,7 +766,32 @@
           "action": "登錄來源與核對範圍",
           "role": "規則內容維護編輯"
         }
-      ]
+      ],
+      "editions": {
+        "wada-2027": {
+          "references": [
+            {
+              "sourceId": "list-2027",
+              "locator": "S6，頁 15–16"
+            },
+            {
+              "sourceId": "list-2027",
+              "locator": "S5 併用閾值物質規則及例外，頁 12"
+            }
+          ],
+          "verificationStatus": "source_checked",
+          "verifiedAt": "2026-12-24",
+          "nextReviewAt": "2027-12-31",
+          "reviewScope": "對照 2027 清單修訂追蹤版：本項所屬類別、例外與頁碼未異動。不是個別商品、診療適應症或 TUE 核准。",
+          "history": [
+            {
+              "date": "2026-12-24",
+              "action": "對照 2027 年版官方原文，登錄來源與核對範圍；2027-01-01 起適用",
+              "role": "規則內容維護編輯"
+            }
+          ]
+        }
+      }
     },
     "drug:ephedrine": {
       "title": "Ephedrine 麻黃鹼",
@@ -489,7 +819,32 @@
           "action": "登錄來源與核對範圍",
           "role": "規則內容維護編輯"
         }
-      ]
+      ],
+      "editions": {
+        "wada-2027": {
+          "references": [
+            {
+              "sourceId": "list-2027",
+              "locator": "S6，頁 15–16"
+            },
+            {
+              "sourceId": "list-2027",
+              "locator": "S5 併用閾值物質規則及例外，頁 12"
+            }
+          ],
+          "verificationStatus": "source_checked",
+          "verifiedAt": "2026-12-24",
+          "nextReviewAt": "2027-12-31",
+          "reviewScope": "對照 2027 清單修訂追蹤版：本項所屬類別、例外與頁碼未異動。不是個別商品、診療適應症或 TUE 核准。",
+          "history": [
+            {
+              "date": "2026-12-24",
+              "action": "對照 2027 年版官方原文，登錄來源與核對範圍；2027-01-01 起適用",
+              "role": "規則內容維護編輯"
+            }
+          ]
+        }
+      }
     },
     "drug:propranolol": {
       "title": "Propranolol 普萘洛爾",
@@ -513,7 +868,28 @@
           "action": "登錄來源與核對範圍",
           "role": "規則內容維護編輯"
         }
-      ]
+      ],
+      "editions": {
+        "wada-2027": {
+          "references": [
+            {
+              "sourceId": "list-2027",
+              "locator": "P1，頁 20"
+            }
+          ],
+          "verificationStatus": "source_checked",
+          "verifiedAt": "2026-12-24",
+          "nextReviewAt": "2027-12-31",
+          "reviewScope": "對照 2027 清單修訂追蹤版：本項所屬類別、例外與頁碼未異動。不是個別商品、診療適應症或 TUE 核准。",
+          "history": [
+            {
+              "date": "2026-12-24",
+              "action": "對照 2027 年版官方原文，登錄來源與核對範圍；2027-01-01 起適用",
+              "role": "規則內容維護編輯"
+            }
+          ]
+        }
+      }
     },
     "drug:atenolol": {
       "title": "Atenolol 阿替洛爾",
@@ -537,7 +913,28 @@
           "action": "登錄來源與核對範圍",
           "role": "規則內容維護編輯"
         }
-      ]
+      ],
+      "editions": {
+        "wada-2027": {
+          "references": [
+            {
+              "sourceId": "list-2027",
+              "locator": "P1，頁 20"
+            }
+          ],
+          "verificationStatus": "source_checked",
+          "verifiedAt": "2026-12-24",
+          "nextReviewAt": "2027-12-31",
+          "reviewScope": "對照 2027 清單修訂追蹤版：本項所屬類別、例外與頁碼未異動。不是個別商品、診療適應症或 TUE 核准。",
+          "history": [
+            {
+              "date": "2026-12-24",
+              "action": "對照 2027 年版官方原文，登錄來源與核對範圍；2027-01-01 起適用",
+              "role": "規則內容維護編輯"
+            }
+          ]
+        }
+      }
     },
     "drug:furosemide": {
       "title": "Furosemide 呋塞米",
@@ -561,7 +958,28 @@
           "action": "登錄來源與核對範圍",
           "role": "規則內容維護編輯"
         }
-      ]
+      ],
+      "editions": {
+        "wada-2027": {
+          "references": [
+            {
+              "sourceId": "list-2027",
+              "locator": "S5，頁 12"
+            }
+          ],
+          "verificationStatus": "source_checked",
+          "verifiedAt": "2026-12-24",
+          "nextReviewAt": "2027-12-31",
+          "reviewScope": "對照 2027 清單修訂追蹤版：本項所屬類別、例外與頁碼未異動。不是個別商品、診療適應症或 TUE 核准。",
+          "history": [
+            {
+              "date": "2026-12-24",
+              "action": "對照 2027 年版官方原文，登錄來源與核對範圍；2027-01-01 起適用",
+              "role": "規則內容維護編輯"
+            }
+          ]
+        }
+      }
     },
     "drug:hydrochlorothiazide": {
       "title": "Hydrochlorothiazide 氫氯噻嗪",
@@ -585,7 +1003,28 @@
           "action": "登錄來源與核對範圍",
           "role": "規則內容維護編輯"
         }
-      ]
+      ],
+      "editions": {
+        "wada-2027": {
+          "references": [
+            {
+              "sourceId": "list-2027",
+              "locator": "S5，頁 12"
+            }
+          ],
+          "verificationStatus": "source_checked",
+          "verifiedAt": "2026-12-24",
+          "nextReviewAt": "2027-12-31",
+          "reviewScope": "對照 2027 清單修訂追蹤版：本項所屬類別、例外與頁碼未異動。不是個別商品、診療適應症或 TUE 核准。",
+          "history": [
+            {
+              "date": "2026-12-24",
+              "action": "對照 2027 年版官方原文，登錄來源與核對範圍；2027-01-01 起適用",
+              "role": "規則內容維護編輯"
+            }
+          ]
+        }
+      }
     },
     "drug:morphine": {
       "title": "Morphine 嗎啡",
@@ -609,7 +1048,28 @@
           "action": "登錄來源與核對範圍",
           "role": "規則內容維護編輯"
         }
-      ]
+      ],
+      "editions": {
+        "wada-2027": {
+          "references": [
+            {
+              "sourceId": "list-2027",
+              "locator": "S7，頁 17"
+            }
+          ],
+          "verificationStatus": "source_checked",
+          "verifiedAt": "2026-12-24",
+          "nextReviewAt": "2027-12-31",
+          "reviewScope": "對照 2027 清單修訂追蹤版：本項所屬類別、例外與頁碼未異動。不是個別商品、診療適應症或 TUE 核准。",
+          "history": [
+            {
+              "date": "2026-12-24",
+              "action": "對照 2027 年版官方原文，登錄來源與核對範圍；2027-01-01 起適用",
+              "role": "規則內容維護編輯"
+            }
+          ]
+        }
+      }
     },
     "drug:codeine": {
       "title": "Codeine 可待因",
@@ -633,7 +1093,36 @@
           "action": "登錄來源與核對範圍",
           "role": "規則內容維護編輯"
         }
-      ]
+      ],
+      "editions": {
+        "wada-2027": {
+          "references": [
+            {
+              "sourceId": "list-2027",
+              "locator": "S7 為列名清單，未列 codeine，頁 17"
+            },
+            {
+              "sourceId": "list-2027-notes",
+              "locator": "監控計畫移出 codeine，頁 3"
+            },
+            {
+              "sourceId": "monitoring-2027",
+              "locator": "第 5 項已無 codeine，頁 1"
+            }
+          ],
+          "verificationStatus": "source_checked",
+          "verifiedAt": "2026-12-24",
+          "nextReviewAt": "2027-12-31",
+          "reviewScope": "核對 2027 年移出監控計畫及 S7 列名範圍；不是個別商品（尤其複方）、診療適應症或 TUE 核准。",
+          "history": [
+            {
+              "date": "2026-12-24",
+              "action": "對照 2027 年版官方原文，登錄來源與核對範圍；2027-01-01 起適用",
+              "role": "規則內容維護編輯"
+            }
+          ]
+        }
+      }
     },
     "drug:tramadol": {
       "title": "Tramadol 曲馬多",
@@ -657,7 +1146,32 @@
           "action": "登錄來源與核對範圍",
           "role": "規則內容維護編輯"
         }
-      ]
+      ],
+      "editions": {
+        "wada-2027": {
+          "references": [
+            {
+              "sourceId": "list-2027",
+              "locator": "S7，頁 17"
+            },
+            {
+              "sourceId": "list-2027-notes",
+              "locator": "監控計畫移出賽外 tramadol，頁 3"
+            }
+          ],
+          "verificationStatus": "source_checked",
+          "verifiedAt": "2026-12-24",
+          "nextReviewAt": "2027-12-31",
+          "reviewScope": "核對 S7 賽內禁用未異動，以及賽外監控於 2027 年結束；不是個別商品、診療適應症或 TUE 核准。",
+          "history": [
+            {
+              "date": "2026-12-24",
+              "action": "對照 2027 年版官方原文，登錄來源與核對範圍；2027-01-01 起適用",
+              "role": "規則內容維護編輯"
+            }
+          ]
+        }
+      }
     },
     "drug:prednisolone": {
       "title": "Prednisolone 潑尼松龍",
@@ -690,7 +1204,32 @@
           "action": "補齊 S9 吸入與局部途徑的核准劑量及治療適應症條件，停止無條件允許",
           "role": "規則內容維護編輯"
         }
-      ]
+      ],
+      "editions": {
+        "wada-2027": {
+          "references": [
+            {
+              "sourceId": "list-2027",
+              "locator": "S9，頁 19；局部途徑增列陰道給藥"
+            },
+            {
+              "sourceId": "gc-2025",
+              "locator": "途徑、清除期表與回溯 TUE，頁 2–5"
+            }
+          ],
+          "verificationStatus": "source_checked",
+          "verifiedAt": "2026-12-24",
+          "nextReviewAt": "2027-12-31",
+          "reviewScope": "核對 2027 清單 S9：禁用途徑未異動，不禁用的局部途徑增列陰道給藥。清除期沿用 2025-09 指引，未查得 2027 更新版。不是個別商品、診療適應症或 TUE 核准。",
+          "history": [
+            {
+              "date": "2026-12-24",
+              "action": "對照 2027 年版官方原文，登錄來源與核對範圍；2027-01-01 起適用",
+              "role": "規則內容維護編輯"
+            }
+          ]
+        }
+      }
     },
     "drug:dexamethasone": {
       "title": "Dexamethasone 地塞米松",
@@ -723,7 +1262,32 @@
           "action": "補齊 S9 吸入與局部途徑的核准劑量及治療適應症條件，停止無條件允許",
           "role": "規則內容維護編輯"
         }
-      ]
+      ],
+      "editions": {
+        "wada-2027": {
+          "references": [
+            {
+              "sourceId": "list-2027",
+              "locator": "S9，頁 19；局部途徑增列陰道給藥"
+            },
+            {
+              "sourceId": "gc-2025",
+              "locator": "途徑、清除期表與回溯 TUE，頁 2–5"
+            }
+          ],
+          "verificationStatus": "source_checked",
+          "verifiedAt": "2026-12-24",
+          "nextReviewAt": "2027-12-31",
+          "reviewScope": "核對 2027 清單 S9：禁用途徑未異動，不禁用的局部途徑增列陰道給藥。清除期沿用 2025-09 指引，未查得 2027 更新版。不是個別商品、診療適應症或 TUE 核准。",
+          "history": [
+            {
+              "date": "2026-12-24",
+              "action": "對照 2027 年版官方原文，登錄來源與核對範圍；2027-01-01 起適用",
+              "role": "規則內容維護編輯"
+            }
+          ]
+        }
+      }
     },
     "drug:hydrocortisone": {
       "title": "Hydrocortisone 氫化可體松",
@@ -756,7 +1320,32 @@
           "action": "補齊 S9 吸入與局部途徑的核准劑量及治療適應症條件，停止無條件允許",
           "role": "規則內容維護編輯"
         }
-      ]
+      ],
+      "editions": {
+        "wada-2027": {
+          "references": [
+            {
+              "sourceId": "list-2027",
+              "locator": "S9，頁 19；局部途徑增列陰道給藥"
+            },
+            {
+              "sourceId": "gc-2025",
+              "locator": "途徑、清除期表與回溯 TUE，頁 2–5"
+            }
+          ],
+          "verificationStatus": "source_checked",
+          "verifiedAt": "2026-12-24",
+          "nextReviewAt": "2027-12-31",
+          "reviewScope": "核對 2027 清單 S9：禁用途徑未異動，不禁用的局部途徑增列陰道給藥。清除期沿用 2025-09 指引，未查得 2027 更新版。不是個別商品、診療適應症或 TUE 核准。",
+          "history": [
+            {
+              "date": "2026-12-24",
+              "action": "對照 2027 年版官方原文，登錄來源與核對範圍；2027-01-01 起適用",
+              "role": "規則內容維護編輯"
+            }
+          ]
+        }
+      }
     },
     "drug:triamcinolone": {
       "title": "Triamcinolone 曲安奈德",
@@ -789,7 +1378,32 @@
           "action": "補齊 S9 吸入與局部途徑的核准劑量及治療適應症條件，停止無條件允許",
           "role": "規則內容維護編輯"
         }
-      ]
+      ],
+      "editions": {
+        "wada-2027": {
+          "references": [
+            {
+              "sourceId": "list-2027",
+              "locator": "S9，頁 19；局部途徑增列陰道給藥"
+            },
+            {
+              "sourceId": "gc-2025",
+              "locator": "途徑、清除期表與回溯 TUE，頁 2–5"
+            }
+          ],
+          "verificationStatus": "source_checked",
+          "verifiedAt": "2026-12-24",
+          "nextReviewAt": "2027-12-31",
+          "reviewScope": "核對 2027 清單 S9：禁用途徑未異動，不禁用的局部途徑增列陰道給藥。清除期沿用 2025-09 指引，未查得 2027 更新版。不是個別商品、診療適應症或 TUE 核准。",
+          "history": [
+            {
+              "date": "2026-12-24",
+              "action": "對照 2027 年版官方原文，登錄來源與核對範圍；2027-01-01 起適用",
+              "role": "規則內容維護編輯"
+            }
+          ]
+        }
+      }
     },
     "drug:betamethasone": {
       "title": "Betamethasone 倍他米松",
@@ -822,7 +1436,32 @@
           "action": "補齊 S9 吸入與局部途徑的核准劑量及治療適應症條件，停止無條件允許",
           "role": "規則內容維護編輯"
         }
-      ]
+      ],
+      "editions": {
+        "wada-2027": {
+          "references": [
+            {
+              "sourceId": "list-2027",
+              "locator": "S9，頁 19；局部途徑增列陰道給藥"
+            },
+            {
+              "sourceId": "gc-2025",
+              "locator": "途徑、清除期表與回溯 TUE，頁 2–5"
+            }
+          ],
+          "verificationStatus": "source_checked",
+          "verifiedAt": "2026-12-24",
+          "nextReviewAt": "2027-12-31",
+          "reviewScope": "核對 2027 清單 S9：禁用途徑未異動，不禁用的局部途徑增列陰道給藥。清除期沿用 2025-09 指引，未查得 2027 更新版。不是個別商品、診療適應症或 TUE 核准。",
+          "history": [
+            {
+              "date": "2026-12-24",
+              "action": "對照 2027 年版官方原文，登錄來源與核對範圍；2027-01-01 起適用",
+              "role": "規則內容維護編輯"
+            }
+          ]
+        }
+      }
     },
     "drug:methylprednisolone": {
       "title": "Methylprednisolone 甲基培尼皮質醇",
@@ -855,7 +1494,32 @@
           "action": "補齊 S9 吸入與局部途徑的核准劑量及治療適應症條件，停止無條件允許",
           "role": "規則內容維護編輯"
         }
-      ]
+      ],
+      "editions": {
+        "wada-2027": {
+          "references": [
+            {
+              "sourceId": "list-2027",
+              "locator": "S9，頁 19；局部途徑增列陰道給藥"
+            },
+            {
+              "sourceId": "gc-2025",
+              "locator": "途徑、清除期表與回溯 TUE，頁 2–5"
+            }
+          ],
+          "verificationStatus": "source_checked",
+          "verifiedAt": "2026-12-24",
+          "nextReviewAt": "2027-12-31",
+          "reviewScope": "核對 2027 清單 S9：禁用途徑未異動，不禁用的局部途徑增列陰道給藥。清除期沿用 2025-09 指引，未查得 2027 更新版。不是個別商品、診療適應症或 TUE 核准。",
+          "history": [
+            {
+              "date": "2026-12-24",
+              "action": "對照 2027 年版官方原文，登錄來源與核對範圍；2027-01-01 起適用",
+              "role": "規則內容維護編輯"
+            }
+          ]
+        }
+      }
     },
     "drug:budesonide": {
       "title": "Budesonide 布地奈德",
@@ -888,7 +1552,32 @@
           "action": "補齊 S9 吸入與局部途徑的核准劑量及治療適應症條件，停止無條件允許",
           "role": "規則內容維護編輯"
         }
-      ]
+      ],
+      "editions": {
+        "wada-2027": {
+          "references": [
+            {
+              "sourceId": "list-2027",
+              "locator": "S9，頁 19；局部途徑增列陰道給藥"
+            },
+            {
+              "sourceId": "gc-2025",
+              "locator": "途徑、清除期表與回溯 TUE，頁 2–5"
+            }
+          ],
+          "verificationStatus": "source_checked",
+          "verifiedAt": "2026-12-24",
+          "nextReviewAt": "2027-12-31",
+          "reviewScope": "核對 2027 清單 S9：禁用途徑未異動，不禁用的局部途徑增列陰道給藥。清除期沿用 2025-09 指引，未查得 2027 更新版。不是個別商品、診療適應症或 TUE 核准。",
+          "history": [
+            {
+              "date": "2026-12-24",
+              "action": "對照 2027 年版官方原文，登錄來源與核對範圍；2027-01-01 起適用",
+              "role": "規則內容維護編輯"
+            }
+          ]
+        }
+      }
     },
     "drug:terbutaline": {
       "title": "Terbutaline 特布他林",
@@ -912,7 +1601,28 @@
           "action": "登錄來源與核對範圍",
           "role": "規則內容維護編輯"
         }
-      ]
+      ],
+      "editions": {
+        "wada-2027": {
+          "references": [
+            {
+              "sourceId": "list-2027",
+              "locator": "S3，頁 9"
+            }
+          ],
+          "verificationStatus": "source_checked",
+          "verifiedAt": "2026-12-24",
+          "nextReviewAt": "2027-12-31",
+          "reviewScope": "對照 2027 清單修訂追蹤版：本項所屬類別、例外與頁碼未異動。不是個別商品、診療適應症或 TUE 核准。",
+          "history": [
+            {
+              "date": "2026-12-24",
+              "action": "對照 2027 年版官方原文，登錄來源與核對範圍；2027-01-01 起適用",
+              "role": "規則內容維護編輯"
+            }
+          ]
+        }
+      }
     },
     "drug:oxycodone": {
       "title": "Oxycodone 羥考酮",
@@ -936,7 +1646,28 @@
           "action": "登錄來源與核對範圍",
           "role": "規則內容維護編輯"
         }
-      ]
+      ],
+      "editions": {
+        "wada-2027": {
+          "references": [
+            {
+              "sourceId": "list-2027",
+              "locator": "S7，頁 17"
+            }
+          ],
+          "verificationStatus": "source_checked",
+          "verifiedAt": "2026-12-24",
+          "nextReviewAt": "2027-12-31",
+          "reviewScope": "對照 2027 清單修訂追蹤版：本項所屬類別、例外與頁碼未異動。不是個別商品、診療適應症或 TUE 核准。",
+          "history": [
+            {
+              "date": "2026-12-24",
+              "action": "對照 2027 年版官方原文，登錄來源與核對範圍；2027-01-01 起適用",
+              "role": "規則內容維護編輯"
+            }
+          ]
+        }
+      }
     },
     "drug:fentanyl": {
       "title": "Fentanyl 吩坦尼",
@@ -960,7 +1691,32 @@
           "action": "登錄來源與核對範圍",
           "role": "規則內容維護編輯"
         }
-      ]
+      ],
+      "editions": {
+        "wada-2027": {
+          "references": [
+            {
+              "sourceId": "list-2027",
+              "locator": "S7，頁 17"
+            },
+            {
+              "sourceId": "list-2027-notes",
+              "locator": "監控計畫移出賽外 fentanyl，頁 3"
+            }
+          ],
+          "verificationStatus": "source_checked",
+          "verifiedAt": "2026-12-24",
+          "nextReviewAt": "2027-12-31",
+          "reviewScope": "核對 S7 賽內禁用未異動，以及賽外監控於 2027 年結束；不是個別商品、診療適應症或 TUE 核准。",
+          "history": [
+            {
+              "date": "2026-12-24",
+              "action": "對照 2027 年版官方原文，登錄來源與核對範圍；2027-01-01 起適用",
+              "role": "規則內容維護編輯"
+            }
+          ]
+        }
+      }
     },
     "drug:hydrocodone": {
       "title": "Hydrocodone 氫可酮",
@@ -984,7 +1740,36 @@
           "action": "登錄來源與核對範圍",
           "role": "規則內容維護編輯"
         }
-      ]
+      ],
+      "editions": {
+        "wada-2027": {
+          "references": [
+            {
+              "sourceId": "list-2027",
+              "locator": "S7 為列名清單，未列 hydrocodone，頁 17"
+            },
+            {
+              "sourceId": "list-2027-notes",
+              "locator": "監控計畫移出 hydrocodone，頁 3"
+            },
+            {
+              "sourceId": "monitoring-2027",
+              "locator": "第 5 項已無 hydrocodone，頁 1"
+            }
+          ],
+          "verificationStatus": "source_checked",
+          "verifiedAt": "2026-12-24",
+          "nextReviewAt": "2027-12-31",
+          "reviewScope": "核對 2027 年移出監控計畫及 S7 列名範圍；不是個別商品（尤其複方）、診療適應症或 TUE 核准。",
+          "history": [
+            {
+              "date": "2026-12-24",
+              "action": "對照 2027 年版官方原文，登錄來源與核對範圍；2027-01-01 起適用",
+              "role": "規則內容維護編輯"
+            }
+          ]
+        }
+      }
     },
     "drug:lisdexamfetamine": {
       "title": "Lisdexamfetamine（安非他命前驅藥）",
@@ -1012,7 +1797,32 @@
           "action": "登錄來源與核對範圍",
           "role": "規則內容維護編輯"
         }
-      ]
+      ],
+      "editions": {
+        "wada-2027": {
+          "references": [
+            {
+              "sourceId": "list-2027",
+              "locator": "S6，頁 15–16"
+            },
+            {
+              "sourceId": "adhd-2023",
+              "locator": "3(a) 治療，頁 3；4 非禁用替代，頁 5"
+            }
+          ],
+          "verificationStatus": "source_checked",
+          "verifiedAt": "2026-12-24",
+          "nextReviewAt": "2027-12-31",
+          "reviewScope": "對照 2027 清單修訂追蹤版：本項所屬類別、例外與頁碼未異動。不是個別商品、診療適應症或 TUE 核准。",
+          "history": [
+            {
+              "date": "2026-12-24",
+              "action": "對照 2027 年版官方原文，登錄來源與核對範圍；2027-01-01 起適用",
+              "role": "規則內容維護編輯"
+            }
+          ]
+        }
+      }
     },
     "drug:methylephedrine": {
       "title": "Methylephedrine 甲基麻黃鹼",
@@ -1040,7 +1850,32 @@
           "action": "登錄來源與核對範圍",
           "role": "規則內容維護編輯"
         }
-      ]
+      ],
+      "editions": {
+        "wada-2027": {
+          "references": [
+            {
+              "sourceId": "list-2027",
+              "locator": "S6，頁 15–16"
+            },
+            {
+              "sourceId": "list-2027",
+              "locator": "S5 併用閾值物質規則及例外，頁 12"
+            }
+          ],
+          "verificationStatus": "source_checked",
+          "verifiedAt": "2026-12-24",
+          "nextReviewAt": "2027-12-31",
+          "reviewScope": "對照 2027 清單修訂追蹤版：本項所屬類別、例外與頁碼未異動。不是個別商品、診療適應症或 TUE 核准。",
+          "history": [
+            {
+              "date": "2026-12-24",
+              "action": "對照 2027 年版官方原文，登錄來源與核對範圍；2027-01-01 起適用",
+              "role": "規則內容維護編輯"
+            }
+          ]
+        }
+      }
     },
     "drug:metoprolol": {
       "title": "Metoprolol 美托洛爾",
@@ -1064,7 +1899,28 @@
           "action": "登錄來源與核對範圍",
           "role": "規則內容維護編輯"
         }
-      ]
+      ],
+      "editions": {
+        "wada-2027": {
+          "references": [
+            {
+              "sourceId": "list-2027",
+              "locator": "P1，頁 20"
+            }
+          ],
+          "verificationStatus": "source_checked",
+          "verifiedAt": "2026-12-24",
+          "nextReviewAt": "2027-12-31",
+          "reviewScope": "對照 2027 清單修訂追蹤版：本項所屬類別、例外與頁碼未異動。不是個別商品、診療適應症或 TUE 核准。",
+          "history": [
+            {
+              "date": "2026-12-24",
+              "action": "對照 2027 年版官方原文，登錄來源與核對範圍；2027-01-01 起適用",
+              "role": "規則內容維護編輯"
+            }
+          ]
+        }
+      }
     },
     "drug:bisoprolol": {
       "title": "Bisoprolol 比索洛爾",
@@ -1088,7 +1944,28 @@
           "action": "登錄來源與核對範圍",
           "role": "規則內容維護編輯"
         }
-      ]
+      ],
+      "editions": {
+        "wada-2027": {
+          "references": [
+            {
+              "sourceId": "list-2027",
+              "locator": "P1，頁 20"
+            }
+          ],
+          "verificationStatus": "source_checked",
+          "verifiedAt": "2026-12-24",
+          "nextReviewAt": "2027-12-31",
+          "reviewScope": "對照 2027 清單修訂追蹤版：本項所屬類別、例外與頁碼未異動。不是個別商品、診療適應症或 TUE 核准。",
+          "history": [
+            {
+              "date": "2026-12-24",
+              "action": "對照 2027 年版官方原文，登錄來源與核對範圍；2027-01-01 起適用",
+              "role": "規則內容維護編輯"
+            }
+          ]
+        }
+      }
     },
     "drug:spironolactone": {
       "title": "Spironolactone 螺內酯",
@@ -1112,7 +1989,28 @@
           "action": "登錄來源與核對範圍",
           "role": "規則內容維護編輯"
         }
-      ]
+      ],
+      "editions": {
+        "wada-2027": {
+          "references": [
+            {
+              "sourceId": "list-2027",
+              "locator": "S5，頁 12"
+            }
+          ],
+          "verificationStatus": "source_checked",
+          "verifiedAt": "2026-12-24",
+          "nextReviewAt": "2027-12-31",
+          "reviewScope": "對照 2027 清單修訂追蹤版：本項所屬類別、例外與頁碼未異動。不是個別商品、診療適應症或 TUE 核准。",
+          "history": [
+            {
+              "date": "2026-12-24",
+              "action": "對照 2027 年版官方原文，登錄來源與核對範圍；2027-01-01 起適用",
+              "role": "規則內容維護編輯"
+            }
+          ]
+        }
+      }
     },
     "drug:atomoxetine": {
       "title": "Atomoxetine 阿托莫西汀（思銳）",
@@ -1145,7 +2043,32 @@
           "action": "依 ADHD 指引第4節更正：不要求先證明非禁用藥物治療失敗，才能接受興奮劑TUE。",
           "role": "規則內容維護編輯"
         }
-      ]
+      ],
+      "editions": {
+        "wada-2027": {
+          "references": [
+            {
+              "sourceId": "list-2027",
+              "locator": "S0–S9／P1，頁 4–20；未列名不能單獨作為允許證據"
+            },
+            {
+              "sourceId": "adhd-2023",
+              "locator": "3(a) 治療，頁 3；4 非禁用替代，頁 5"
+            }
+          ],
+          "verificationStatus": "source_checked",
+          "verifiedAt": "2026-12-24",
+          "nextReviewAt": "2027-12-31",
+          "reviewScope": "核對 2027 清單 S9：禁用途徑未異動，不禁用的局部途徑增列陰道給藥。清除期沿用 2025-09 指引，未查得 2027 更新版。不是個別商品、診療適應症或 TUE 核准。",
+          "history": [
+            {
+              "date": "2026-12-24",
+              "action": "對照 2027 年版官方原文，登錄來源與核對範圍；2027-01-01 起適用",
+              "role": "規則內容維護編輯"
+            }
+          ]
+        }
+      }
     },
     "drug:guanfacine": {
       "title": "Guanfacine 胍法辛",
@@ -1173,7 +2096,32 @@
           "action": "登錄來源與核對範圍",
           "role": "規則內容維護編輯"
         }
-      ]
+      ],
+      "editions": {
+        "wada-2027": {
+          "references": [
+            {
+              "sourceId": "list-2027",
+              "locator": "S0–S9／P1，頁 4–20；未列名不能單獨作為允許證據"
+            },
+            {
+              "sourceId": "adhd-2023",
+              "locator": "3(a) 治療，頁 3；4 非禁用替代，頁 5"
+            }
+          ],
+          "verificationStatus": "source_checked",
+          "verifiedAt": "2026-12-24",
+          "nextReviewAt": "2027-12-31",
+          "reviewScope": "核對 2027 清單 S9：禁用途徑未異動，不禁用的局部途徑增列陰道給藥。清除期沿用 2025-09 指引，未查得 2027 更新版。不是個別商品、診療適應症或 TUE 核准。",
+          "history": [
+            {
+              "date": "2026-12-24",
+              "action": "對照 2027 年版官方原文，登錄來源與核對範圍；2027-01-01 起適用",
+              "role": "規則內容維護編輯"
+            }
+          ]
+        }
+      }
     },
     "drug:amlodipine": {
       "title": "Amlodipine 脈優",
@@ -1201,7 +2149,32 @@
           "action": "登錄來源與核對範圍",
           "role": "規則內容維護編輯"
         }
-      ]
+      ],
+      "editions": {
+        "wada-2027": {
+          "references": [
+            {
+              "sourceId": "cardio-2018",
+              "locator": "高血壓之非禁用替代藥物類別，頁 10"
+            },
+            {
+              "sourceId": "list-2027",
+              "locator": "S5 複方利尿劑須另判，頁 12"
+            }
+          ],
+          "verificationStatus": "source_checked",
+          "verifiedAt": "2026-12-24",
+          "nextReviewAt": "2027-12-31",
+          "reviewScope": "對照 2027 清單修訂追蹤版：本項所屬類別、例外與頁碼未異動。不是個別商品、診療適應症或 TUE 核准。",
+          "history": [
+            {
+              "date": "2026-12-24",
+              "action": "對照 2027 年版官方原文，登錄來源與核對範圍；2027-01-01 起適用",
+              "role": "規則內容維護編輯"
+            }
+          ]
+        }
+      }
     },
     "drug:losartan": {
       "title": "Losartan 可悅您",
@@ -1229,7 +2202,32 @@
           "action": "登錄來源與核對範圍",
           "role": "規則內容維護編輯"
         }
-      ]
+      ],
+      "editions": {
+        "wada-2027": {
+          "references": [
+            {
+              "sourceId": "cardio-2018",
+              "locator": "高血壓之非禁用替代藥物類別，頁 10"
+            },
+            {
+              "sourceId": "list-2027",
+              "locator": "S5 複方利尿劑須另判，頁 12"
+            }
+          ],
+          "verificationStatus": "source_checked",
+          "verifiedAt": "2026-12-24",
+          "nextReviewAt": "2027-12-31",
+          "reviewScope": "對照 2027 清單修訂追蹤版：本項所屬類別、例外與頁碼未異動。不是個別商品、診療適應症或 TUE 核准。",
+          "history": [
+            {
+              "date": "2026-12-24",
+              "action": "對照 2027 年版官方原文，登錄來源與核對範圍；2027-01-01 起適用",
+              "role": "規則內容維護編輯"
+            }
+          ]
+        }
+      }
     },
     "drug:cannabidiol": {
       "title": "Cannabidiol 大麻二酚（CBD）",
@@ -1257,7 +2255,32 @@
           "action": "登錄來源與核對範圍",
           "role": "規則內容維護編輯"
         }
-      ]
+      ],
+      "editions": {
+        "wada-2027": {
+          "references": [
+            {
+              "sourceId": "list-2027",
+              "locator": "S8 附註：CBD 不禁用，頁 18"
+            },
+            {
+              "sourceId": "list-2027-notes",
+              "locator": "S8：植物萃取 CBD 可能含 THC，頁 2"
+            }
+          ],
+          "verificationStatus": "source_checked",
+          "verifiedAt": "2026-12-24",
+          "nextReviewAt": "2027-12-31",
+          "reviewScope": "核對 2027 年改寫後的 S8 條文；不是個別商品、診療適應症或 TUE 核准。",
+          "history": [
+            {
+              "date": "2026-12-24",
+              "action": "對照 2027 年版官方原文，登錄來源與核對範圍；2027-01-01 起適用",
+              "role": "規則內容維護編輯"
+            }
+          ]
+        }
+      }
     },
     "drug:meldonium": {
       "title": "Meldonium 米屈肼",
@@ -1281,7 +2304,28 @@
           "action": "登錄來源與核對範圍",
           "role": "規則內容維護編輯"
         }
-      ]
+      ],
+      "editions": {
+        "wada-2027": {
+          "references": [
+            {
+              "sourceId": "list-2027",
+              "locator": "S4，頁 10–11"
+            }
+          ],
+          "verificationStatus": "source_checked",
+          "verifiedAt": "2026-12-24",
+          "nextReviewAt": "2027-12-31",
+          "reviewScope": "對照 2027 清單修訂追蹤版：本項所屬類別、例外與頁碼未異動。不是個別商品、診療適應症或 TUE 核准。",
+          "history": [
+            {
+              "date": "2026-12-24",
+              "action": "對照 2027 年版官方原文，登錄來源與核對範圍；2027-01-01 起適用",
+              "role": "規則內容維護編輯"
+            }
+          ]
+        }
+      }
     },
     "drug:thc": {
       "title": "THC 四氫大麻酚（大麻）",
@@ -1305,7 +2349,32 @@
           "action": "登錄來源與核對範圍",
           "role": "規則內容維護編輯"
         }
-      ]
+      ],
+      "editions": {
+        "wada-2027": {
+          "references": [
+            {
+              "sourceId": "list-2027",
+              "locator": "S8，頁 18；前言濫用物質，頁 3"
+            },
+            {
+              "sourceId": "code-2027",
+              "locator": "10.2.3 濫用物質，頁 46–47"
+            }
+          ],
+          "verificationStatus": "source_checked",
+          "verifiedAt": "2026-12-24",
+          "nextReviewAt": "2027-12-31",
+          "reviewScope": "核對 2027 年改寫後的 S8 條文與 2027 Code 濫用物質處分；尿液閾值另見 WADA 技術文件。不是診療適應症或 TUE 核准。",
+          "history": [
+            {
+              "date": "2026-12-24",
+              "action": "對照 2027 年版官方原文，登錄來源與核對範圍；2027-01-01 起適用",
+              "role": "規則內容維護編輯"
+            }
+          ]
+        }
+      }
     },
     "drug:testosterone": {
       "title": "Testosterone 睪固酮",
@@ -1333,7 +2402,32 @@
           "action": "登錄來源與核對範圍",
           "role": "規則內容維護編輯"
         }
-      ]
+      ],
+      "editions": {
+        "wada-2027": {
+          "references": [
+            {
+              "sourceId": "list-2027",
+              "locator": "S1，頁 5–6"
+            },
+            {
+              "sourceId": "hypogonadism-2026",
+              "locator": "診斷與核准條件，頁 2–3"
+            }
+          ],
+          "verificationStatus": "source_checked",
+          "verifiedAt": "2026-12-24",
+          "nextReviewAt": "2027-12-31",
+          "reviewScope": "對照 2027 清單修訂追蹤版：本項所屬類別、例外與頁碼未異動。不是個別商品、診療適應症或 TUE 核准。",
+          "history": [
+            {
+              "date": "2026-12-24",
+              "action": "對照 2027 年版官方原文，登錄來源與核對範圍；2027-01-01 起適用",
+              "role": "規則內容維護編輯"
+            }
+          ]
+        }
+      }
     },
     "drug:nandrolone": {
       "title": "Nandrolone 諾龍",
@@ -1357,7 +2451,28 @@
           "action": "登錄來源與核對範圍",
           "role": "規則內容維護編輯"
         }
-      ]
+      ],
+      "editions": {
+        "wada-2027": {
+          "references": [
+            {
+              "sourceId": "list-2027",
+              "locator": "S1，頁 5–6"
+            }
+          ],
+          "verificationStatus": "source_checked",
+          "verifiedAt": "2026-12-24",
+          "nextReviewAt": "2027-12-31",
+          "reviewScope": "對照 2027 清單修訂追蹤版：本項所屬類別、例外與頁碼未異動。不是個別商品、診療適應症或 TUE 核准。",
+          "history": [
+            {
+              "date": "2026-12-24",
+              "action": "對照 2027 年版官方原文，登錄來源與核對範圍；2027-01-01 起適用",
+              "role": "規則內容維護編輯"
+            }
+          ]
+        }
+      }
     },
     "drug:paracetamol": {
       "title": "Paracetamol 乙醯胺酚",
@@ -1385,7 +2500,32 @@
           "action": "盤點入列，暫停確定答案／允許判定；等待對應證據",
           "role": "規則內容維護編輯"
         }
-      ]
+      ],
+      "editions": {
+        "wada-2027": {
+          "references": [
+            {
+              "sourceId": "list-2027",
+              "locator": "S0–S9／P1，頁 4–20；未列名不能單獨作為允許證據"
+            },
+            {
+              "sourceId": "tada",
+              "locator": "須以完整商品成分、途徑及查詢紀錄確認；目前未保存本物質的個別官方查詢證據"
+            }
+          ],
+          "verificationStatus": "pending_verification",
+          "verifiedAt": null,
+          "nextReviewAt": "2027-12-31",
+          "reviewScope": "待查：尚未保存此物質的個別官方許可證據。已盤點原資料及查詢管道，不能以未列名或常用藥身分代替核對；不構成禁用認定。",
+          "history": [
+            {
+              "date": "2026-12-24",
+              "action": "盤點 2027 版，仍缺個別許可證據，維持暫停確定判定",
+              "role": "規則內容維護編輯"
+            }
+          ]
+        }
+      }
     },
     "drug:ibuprofen": {
       "title": "Ibuprofen 布洛芬",
@@ -1413,7 +2553,32 @@
           "action": "盤點入列，暫停確定答案／允許判定；等待對應證據",
           "role": "規則內容維護編輯"
         }
-      ]
+      ],
+      "editions": {
+        "wada-2027": {
+          "references": [
+            {
+              "sourceId": "list-2027",
+              "locator": "S0–S9／P1，頁 4–20；未列名不能單獨作為允許證據"
+            },
+            {
+              "sourceId": "tada",
+              "locator": "須以完整商品成分、途徑及查詢紀錄確認；目前未保存本物質的個別官方查詢證據"
+            }
+          ],
+          "verificationStatus": "pending_verification",
+          "verifiedAt": null,
+          "nextReviewAt": "2027-12-31",
+          "reviewScope": "待查：尚未保存此物質的個別官方許可證據。已盤點原資料及查詢管道，不能以未列名或常用藥身分代替核對；不構成禁用認定。",
+          "history": [
+            {
+              "date": "2026-12-24",
+              "action": "盤點 2027 版，仍缺個別許可證據，維持暫停確定判定",
+              "role": "規則內容維護編輯"
+            }
+          ]
+        }
+      }
     },
     "drug:aspirin": {
       "title": "Aspirin 阿斯匹靈",
@@ -1441,7 +2606,32 @@
           "action": "盤點入列，暫停確定答案／允許判定；等待對應證據",
           "role": "規則內容維護編輯"
         }
-      ]
+      ],
+      "editions": {
+        "wada-2027": {
+          "references": [
+            {
+              "sourceId": "list-2027",
+              "locator": "S0–S9／P1，頁 4–20；未列名不能單獨作為允許證據"
+            },
+            {
+              "sourceId": "tada",
+              "locator": "須以完整商品成分、途徑及查詢紀錄確認；目前未保存本物質的個別官方查詢證據"
+            }
+          ],
+          "verificationStatus": "pending_verification",
+          "verifiedAt": null,
+          "nextReviewAt": "2027-12-31",
+          "reviewScope": "待查：尚未保存此物質的個別官方許可證據。已盤點原資料及查詢管道，不能以未列名或常用藥身分代替核對；不構成禁用認定。",
+          "history": [
+            {
+              "date": "2026-12-24",
+              "action": "盤點 2027 版，仍缺個別許可證據，維持暫停確定判定",
+              "role": "規則內容維護編輯"
+            }
+          ]
+        }
+      }
     },
     "drug:cetirizine": {
       "title": "Cetirizine 西替利嗪",
@@ -1469,7 +2659,32 @@
           "action": "盤點入列，暫停確定答案／允許判定；等待對應證據",
           "role": "規則內容維護編輯"
         }
-      ]
+      ],
+      "editions": {
+        "wada-2027": {
+          "references": [
+            {
+              "sourceId": "list-2027",
+              "locator": "S0–S9／P1，頁 4–20；未列名不能單獨作為允許證據"
+            },
+            {
+              "sourceId": "tada",
+              "locator": "須以完整商品成分、途徑及查詢紀錄確認；目前未保存本物質的個別官方查詢證據"
+            }
+          ],
+          "verificationStatus": "pending_verification",
+          "verifiedAt": null,
+          "nextReviewAt": "2027-12-31",
+          "reviewScope": "待查：尚未保存此物質的個別官方許可證據。已盤點原資料及查詢管道，不能以未列名或常用藥身分代替核對；不構成禁用認定。",
+          "history": [
+            {
+              "date": "2026-12-24",
+              "action": "盤點 2027 版，仍缺個別許可證據，維持暫停確定判定",
+              "role": "規則內容維護編輯"
+            }
+          ]
+        }
+      }
     },
     "drug:loratadine": {
       "title": "Loratadine 氯雷他定",
@@ -1497,7 +2712,32 @@
           "action": "盤點入列，暫停確定答案／允許判定；等待對應證據",
           "role": "規則內容維護編輯"
         }
-      ]
+      ],
+      "editions": {
+        "wada-2027": {
+          "references": [
+            {
+              "sourceId": "list-2027",
+              "locator": "S0–S9／P1，頁 4–20；未列名不能單獨作為允許證據"
+            },
+            {
+              "sourceId": "tada",
+              "locator": "須以完整商品成分、途徑及查詢紀錄確認；目前未保存本物質的個別官方查詢證據"
+            }
+          ],
+          "verificationStatus": "pending_verification",
+          "verifiedAt": null,
+          "nextReviewAt": "2027-12-31",
+          "reviewScope": "待查：尚未保存此物質的個別官方許可證據。已盤點原資料及查詢管道，不能以未列名或常用藥身分代替核對；不構成禁用認定。",
+          "history": [
+            {
+              "date": "2026-12-24",
+              "action": "盤點 2027 版，仍缺個別許可證據，維持暫停確定判定",
+              "role": "規則內容維護編輯"
+            }
+          ]
+        }
+      }
     },
     "quiz:sc1": {
       "title": "PRP / PRF 注射算不算運動禁藥？",
@@ -1525,7 +2765,32 @@
           "action": "登錄來源與核對範圍",
           "role": "規則內容維護編輯"
         }
-      ]
+      ],
+      "editions": {
+        "wada-2027": {
+          "references": [
+            {
+              "sourceId": "list-faq",
+              "locator": "What is the status of platelet derived preparations (e.g PRP and PRF)?"
+            },
+            {
+              "sourceId": "list-2027",
+              "locator": "S2.3 生長因子，頁 8"
+            }
+          ],
+          "verificationStatus": "source_checked",
+          "verifiedAt": "2026-12-24",
+          "nextReviewAt": "2027-12-31",
+          "reviewScope": "對照 2027 年版原文，核對題目與解析所列規則及限制；不是正式教育證書或診療建議。",
+          "history": [
+            {
+              "date": "2026-12-24",
+              "action": "對照 2027 年版官方原文，登錄來源與核對範圍；2027-01-01 起適用",
+              "role": "規則內容維護編輯"
+            }
+          ]
+        }
+      }
     },
     "quiz:sc2": {
       "title": "高壓氧治療算不算運動禁藥？",
@@ -1549,7 +2814,28 @@
           "action": "登錄來源與核對範圍",
           "role": "規則內容維護編輯"
         }
-      ]
+      ],
+      "editions": {
+        "wada-2027": {
+          "references": [
+            {
+              "sourceId": "list-2027",
+              "locator": "M1.2 吸入氧氣例外，頁 13"
+            }
+          ],
+          "verificationStatus": "source_checked",
+          "verifiedAt": "2026-12-24",
+          "nextReviewAt": "2027-12-31",
+          "reviewScope": "對照 2027 年版原文，核對題目與解析所列規則及限制；不是正式教育證書或診療建議。",
+          "history": [
+            {
+              "date": "2026-12-24",
+              "action": "對照 2027 年版官方原文，登錄來源與核對範圍；2027-01-01 起適用",
+              "role": "規則內容維護編輯"
+            }
+          ]
+        }
+      }
     },
     "quiz:sc3": {
       "title": "低氧艙訓練算不算運動禁藥？",
@@ -1578,7 +2864,28 @@
           "action": "補上特定運動主管機構仍可依賽會規則限制低氧艙。",
           "role": "規則內容維護編輯"
         }
-      ]
+      ],
+      "editions": {
+        "wada-2027": {
+          "references": [
+            {
+              "sourceId": "list-faq",
+              "locator": "Are hypoxic chambers permitted?"
+            }
+          ],
+          "verificationStatus": "source_checked",
+          "verifiedAt": "2026-12-24",
+          "nextReviewAt": "2027-12-31",
+          "reviewScope": "對照 2027 年版原文，核對題目與解析所列規則及限制；不是正式教育證書或診療建議。",
+          "history": [
+            {
+              "date": "2026-12-24",
+              "action": "對照 2027 年版官方原文，登錄來源與核對範圍；2027-01-01 起適用",
+              "role": "規則內容維護編輯"
+            }
+          ]
+        }
+      }
     },
     "quiz:sc4": {
       "title": "靜脈雷射 ILIB 算不算運動禁藥？",
@@ -1611,7 +2918,32 @@
           "action": "依官方 FAQ 將「可能涉及」修正為侵入式靜脈雷射屬 M1.3 禁用方法；非侵入式療程不可直接類推。",
           "role": "規則內容維護編輯"
         }
-      ]
+      ],
+      "editions": {
+        "wada-2027": {
+          "references": [
+            {
+              "sourceId": "list-faq",
+              "locator": "Is Intravenous Laser Therapy prohibited?"
+            },
+            {
+              "sourceId": "list-2027",
+              "locator": "M1.3／M2.2，頁 13"
+            }
+          ],
+          "verificationStatus": "source_checked",
+          "verifiedAt": "2026-12-24",
+          "nextReviewAt": "2027-12-31",
+          "reviewScope": "對照 2027 年版原文，核對題目與解析所列規則及限制；不是正式教育證書或診療建議。",
+          "history": [
+            {
+              "date": "2026-12-24",
+              "action": "對照 2027 年版官方原文，登錄來源與核對範圍；2027-01-01 起適用",
+              "role": "規則內容維護編輯"
+            }
+          ]
+        }
+      }
     },
     "quiz:sc5": {
       "title": "靜脈注射超過 100mL/12 小時算不算運動禁藥？",
@@ -1635,7 +2967,28 @@
           "action": "登錄來源與核對範圍",
           "role": "規則內容維護編輯"
         }
-      ]
+      ],
+      "editions": {
+        "wada-2027": {
+          "references": [
+            {
+              "sourceId": "list-2027",
+              "locator": "M2.2，頁 13"
+            }
+          ],
+          "verificationStatus": "source_checked",
+          "verifiedAt": "2026-12-24",
+          "nextReviewAt": "2027-12-31",
+          "reviewScope": "對照 2027 年版原文，核對題目與解析所列規則及限制；不是正式教育證書或診療建議。",
+          "history": [
+            {
+              "date": "2026-12-24",
+              "action": "對照 2027 年版官方原文，登錄來源與核對範圍；2027-01-01 起適用",
+              "role": "規則內容維護編輯"
+            }
+          ]
+        }
+      }
     },
     "quiz:sc6": {
       "title": "吸入式 Salbutamol（氣喘用藥）算不算運動禁藥？",
@@ -1659,7 +3012,28 @@
           "action": "登錄來源與核對範圍",
           "role": "規則內容維護編輯"
         }
-      ]
+      ],
+      "editions": {
+        "wada-2027": {
+          "references": [
+            {
+              "sourceId": "list-2027",
+              "locator": "S3，頁 9；S5 併用規則，頁 12"
+            }
+          ],
+          "verificationStatus": "source_checked",
+          "verifiedAt": "2026-12-24",
+          "nextReviewAt": "2027-12-31",
+          "reviewScope": "對照 2027 年版原文，核對題目與解析所列規則及限制；不是正式教育證書或診療建議。",
+          "history": [
+            {
+              "date": "2026-12-24",
+              "action": "對照 2027 年版官方原文，登錄來源與核對範圍；2027-01-01 起適用",
+              "role": "規則內容維護編輯"
+            }
+          ]
+        }
+      }
     },
     "quiz:sc7": {
       "title": "依 2026 年 WADA 規範，Ozempic（瘦瘦筆）的狀態是？",
@@ -1683,7 +3057,28 @@
           "action": "登錄來源與核對範圍",
           "role": "規則內容維護編輯"
         }
-      ]
+      ],
+      "editions": {
+        "wada-2027": {
+          "references": [
+            {
+              "sourceId": "monitoring-2027",
+              "locator": "第 6 項，頁 1"
+            }
+          ],
+          "verificationStatus": "source_checked",
+          "verifiedAt": "2026-12-24",
+          "nextReviewAt": "2027-12-31",
+          "reviewScope": "對照 2027 年版原文，核對題目與解析所列規則及限制；不是正式教育證書或診療建議。",
+          "history": [
+            {
+              "date": "2026-12-24",
+              "action": "對照 2027 年版官方原文，登錄來源與核對範圍；2027-01-01 起適用",
+              "role": "規則內容維護編輯"
+            }
+          ]
+        }
+      }
     },
     "quiz:sc8": {
       "title": "比賽前吃了含 pseudoephedrine 的感冒藥，會怎樣？",
@@ -1707,7 +3102,28 @@
           "action": "登錄來源與核對範圍",
           "role": "規則內容維護編輯"
         }
-      ]
+      ],
+      "editions": {
+        "wada-2027": {
+          "references": [
+            {
+              "sourceId": "list-2027",
+              "locator": "S6 pseudoephedrine 註腳，頁 16；S5，頁 12"
+            }
+          ],
+          "verificationStatus": "source_checked",
+          "verifiedAt": "2026-12-24",
+          "nextReviewAt": "2027-12-31",
+          "reviewScope": "對照 2027 年版原文，核對題目與解析所列規則及限制；不是正式教育證書或診療建議。",
+          "history": [
+            {
+              "date": "2026-12-24",
+              "action": "對照 2027 年版官方原文，登錄來源與核對範圍；2027-01-01 起適用",
+              "role": "規則內容維護編輯"
+            }
+          ]
+        }
+      }
     },
     "quiz:kn1": {
       "title": "WADA 將一個物質列入禁用清單，需要符合幾項標準中的幾項？",
@@ -1731,7 +3147,28 @@
           "action": "登錄來源與核對範圍",
           "role": "規則內容維護編輯"
         }
-      ]
+      ],
+      "editions": {
+        "code-2027": {
+          "references": [
+            {
+              "sourceId": "code-2027",
+              "locator": "4.3.1；另有 4.3.2 掩蔽作用條款，頁 25"
+            }
+          ],
+          "verificationStatus": "source_checked",
+          "verifiedAt": "2026-12-24",
+          "nextReviewAt": "2027-12-31",
+          "reviewScope": "對照 2027 年版原文，核對題目與解析所列規則及限制；不是正式教育證書或診療建議。",
+          "history": [
+            {
+              "date": "2026-12-24",
+              "action": "對照 2027 年版官方原文，登錄來源與核對範圍；2027-01-01 起適用",
+              "role": "規則內容維護編輯"
+            }
+          ]
+        }
+      }
     },
     "quiz:kn2": {
       "title": "一般初次故意違反「存在、使用或持有禁用物質／方法」規則，未適用特別或加減條款時，禁賽基準是多久？",
@@ -1755,7 +3192,28 @@
           "action": "登錄來源與核對範圍",
           "role": "規則內容維護編輯"
         }
-      ]
+      ],
+      "editions": {
+        "code-2027": {
+          "references": [
+            {
+              "sourceId": "code-2027",
+              "locator": "10.2，頁 45–48；10.4–10.9"
+            }
+          ],
+          "verificationStatus": "source_checked",
+          "verifiedAt": "2026-12-24",
+          "nextReviewAt": "2027-12-31",
+          "reviewScope": "對照 2027 年版原文，核對題目與解析所列規則及限制；不是正式教育證書或診療建議。",
+          "history": [
+            {
+              "date": "2026-12-24",
+              "action": "對照 2027 年版官方原文，登錄來源與核對範圍；2027-01-01 起適用",
+              "role": "規則內容維護編輯"
+            }
+          ]
+        }
+      }
     },
     "quiz:kn3": {
       "title": "台灣的國家運動禁藥防制機構是？",
@@ -1783,7 +3241,32 @@
           "action": "登錄來源與核對範圍",
           "role": "規則內容維護編輯"
         }
-      ]
+      ],
+      "editions": {
+        "code-2027": {
+          "references": [
+            {
+              "sourceId": "ctada-about",
+              "locator": "本會簡介／國家運動禁藥管制組織"
+            },
+            {
+              "sourceId": "code-2027",
+              "locator": "20.5 國家運動禁藥管制組織職責，頁 92"
+            }
+          ],
+          "verificationStatus": "source_checked",
+          "verifiedAt": "2026-12-24",
+          "nextReviewAt": "2027-12-31",
+          "reviewScope": "對照 2027 年版原文，核對題目與解析所列規則及限制；不是正式教育證書或診療建議。",
+          "history": [
+            {
+              "date": "2026-12-24",
+              "action": "對照 2027 年版官方原文，登錄來源與核對範圍；2027-01-01 起適用",
+              "role": "規則內容維護編輯"
+            }
+          ]
+        }
+      }
     },
     "quiz:kn4": {
       "title": "115 年台灣全中運/全大運報名是否仍需通過運動禁藥線上測驗？",
@@ -1831,7 +3314,28 @@
           "action": "登錄來源與核對範圍",
           "role": "規則內容維護編輯"
         }
-      ]
+      ],
+      "editions": {
+        "code-2027": {
+          "references": [
+            {
+              "sourceId": "code-2027",
+              "locator": "2.1.1 與註解，頁 17；10.5–10.6"
+            }
+          ],
+          "verificationStatus": "source_checked",
+          "verifiedAt": "2026-12-24",
+          "nextReviewAt": "2027-12-31",
+          "reviewScope": "對照 2027 年版原文，核對題目與解析所列規則及限制；不是正式教育證書或診療建議。",
+          "history": [
+            {
+              "date": "2026-12-24",
+              "action": "對照 2027 年版官方原文，登錄來源與核對範圍；2027-01-01 起適用",
+              "role": "規則內容維護編輯"
+            }
+          ]
+        }
+      }
     },
     "quiz:kn6": {
       "title": "咖啡因目前在 WADA 的分類是？",
@@ -1855,7 +3359,28 @@
           "action": "登錄來源與核對範圍",
           "role": "規則內容維護編輯"
         }
-      ]
+      ],
+      "editions": {
+        "wada-2027": {
+          "references": [
+            {
+              "sourceId": "monitoring-2027",
+              "locator": "第 4 項，頁 1"
+            }
+          ],
+          "verificationStatus": "source_checked",
+          "verifiedAt": "2026-12-24",
+          "nextReviewAt": "2027-12-31",
+          "reviewScope": "對照 2027 年版原文，核對題目與解析所列規則及限制；不是正式教育證書或診療建議。",
+          "history": [
+            {
+              "date": "2026-12-24",
+              "action": "對照 2027 年版官方原文，登錄來源與核對範圍；2027-01-01 起適用",
+              "role": "規則內容維護編輯"
+            }
+          ]
+        }
+      }
     },
     "quiz:kn7": {
       "title": "未成年運動員接受藥檢時，以下哪項是正確的？",
@@ -1879,7 +3404,28 @@
           "action": "登錄來源與核對範圍",
           "role": "規則內容維護編輯"
         }
-      ]
+      ],
+      "editions": {
+        "ist-2027": {
+          "references": [
+            {
+              "sourceId": "ist-2027",
+              "locator": "附錄 B：B.4.3–B.4.6，頁 69–70"
+            }
+          ],
+          "verificationStatus": "source_checked",
+          "verifiedAt": "2026-12-24",
+          "nextReviewAt": "2027-12-31",
+          "reviewScope": "對照 2027 年版原文，核對題目與解析所列規則及限制；不是正式教育證書或診療建議。",
+          "history": [
+            {
+              "date": "2026-12-24",
+              "action": "對照 2027 年版官方原文，登錄來源與核對範圍；2027-01-01 起適用",
+              "role": "規則內容維護編輯"
+            }
+          ]
+        }
+      }
     },
     "quiz:kn8": {
       "title": "2026 年 WADA 禁用清單新增了哪項禁用方法？",
@@ -1903,7 +3449,28 @@
           "action": "登錄來源與核對範圍",
           "role": "規則內容維護編輯"
         }
-      ]
+      ],
+      "editions": {
+        "wada-2027": {
+          "references": [
+            {
+              "sourceId": "list-2027",
+              "locator": "M1.4，頁 13"
+            }
+          ],
+          "verificationStatus": "source_checked",
+          "verifiedAt": "2026-12-24",
+          "nextReviewAt": "2027-12-31",
+          "reviewScope": "對照 2027 年版原文，核對題目與解析所列規則及限制；不是正式教育證書或診療建議。",
+          "history": [
+            {
+              "date": "2026-12-24",
+              "action": "對照 2027 年版官方原文，登錄來源與核對範圍；2027-01-01 起適用",
+              "role": "規則內容維護編輯"
+            }
+          ]
+        }
+      }
     },
     "legacy-quiz:1": {
       "title": "WADA禁用清單中的S1類別是指什麼？",
@@ -1927,7 +3494,28 @@
           "action": "登錄來源與核對範圍",
           "role": "規則內容維護編輯"
         }
-      ]
+      ],
+      "editions": {
+        "wada-2027": {
+          "references": [
+            {
+              "sourceId": "list-2027",
+              "locator": "S1，頁 5–6"
+            }
+          ],
+          "verificationStatus": "source_checked",
+          "verifiedAt": "2026-12-24",
+          "nextReviewAt": "2027-12-31",
+          "reviewScope": "僅核對 S1 分類；2027 清單該頁未異動。",
+          "history": [
+            {
+              "date": "2026-12-24",
+              "action": "對照 2027 年版官方原文，登錄來源與核對範圍；2027-01-01 起適用",
+              "role": "規則內容維護編輯"
+            }
+          ]
+        }
+      }
     },
     "legacy-quiz:2": {
       "title": "EPO的主要作用機制是什麼？",

@@ -1,17 +1,25 @@
 import { useState, useMemo } from "react";
 import { Search, ChevronDown, Shield, AlertTriangle } from "lucide-react";
-import { prohibitedList, timingLabels } from "../data/prohibitedList";
+import { timingLabels } from "../data/prohibitedList";
+import { prohibitedListFor } from "../data/prohibitedListYears";
 import ListLabelsGuide from "../components/ListLabelsGuide";
 import { filterProhibitedList } from "../utils/prohibitedSearch";
+import useContentDate from "../utils/useContentDate";
+import { SUPPORTED_RULE_YEARS, nearestRuleYear, ruleYearFor, ruleYearWindow } from "../../../shared/wada-rule-years.mjs";
 
 function ProhibitedList() {
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState("all");
   const [expanded, setExpanded] = useState(null);
+  const [chosenYear, setChosenYear] = useState(null);
+  const asOf = useContentDate();
+  const currentYear = ruleYearFor(asOf);
+  const year = chosenYear ?? nearestRuleYear(asOf);
+  const { effectiveFrom, effectiveThrough } = ruleYearWindow(year);
 
   const filtered = useMemo(
-    () => filterProhibitedList(search, filter),
-    [search, filter],
+    () => filterProhibitedList(search, filter, year),
+    [search, filter, year],
   );
 
   return (
@@ -24,10 +32,10 @@ function ProhibitedList() {
           </div>
           <div>
             <h1 className="text-2xl md:text-3xl font-bold text-gray-900">
-              2026 禁用清單
+              {year} 禁用清單
             </h1>
             <p className="text-gray-500 text-sm">
-              WADA International Standard Prohibited List 2026
+              WADA International Standard Prohibited List {year}
             </p>
           </div>
         </div>
@@ -36,6 +44,33 @@ function ProhibitedList() {
       <p className="mb-4 text-sm text-gray-600">
         本頁為分類摘要，收錄常見成分與別名，並非完整藥品資料庫。查無結果不代表允許使用；實際用藥須核對完整成分、途徑、劑量與比賽條件。
       </p>
+      <div className="mb-4">
+        <div role="group" aria-label="選擇清單年度" className="flex flex-wrap gap-2">
+          {SUPPORTED_RULE_YEARS.map((item) => (
+            <button
+              key={item}
+              type="button"
+              onClick={() => setChosenYear(item)}
+              aria-pressed={year === item}
+              className={`px-4 py-2 rounded-lg text-sm font-medium border ${
+                year === item
+                  ? "bg-gray-900 text-white border-gray-900"
+                  : "bg-white text-gray-700 border-gray-300 hover:border-gray-500"
+              }`}
+            >
+              {item} 年版{item === currentYear ? "（現行）" : ""}
+            </button>
+          ))}
+        </div>
+        <p className="mt-2 text-sm text-gray-600">
+          適用期間：{effectiveFrom} 至 {effectiveThrough}。請依比賽或使用當天的日期選擇年度。
+        </p>
+        {!currentYear && (
+          <p role="alert" className="mt-2 text-sm font-semibold text-amber-900">
+            今天已超出本站核對過的清單年度，以下內容僅供參考，請改查 WADA 當年度官方清單。
+          </p>
+        )}
+      </div>
       {/* Search */}
       <div className="relative mb-4">
         <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400" />
@@ -80,7 +115,7 @@ function ProhibitedList() {
 
       {/* Results count */}
       <p className="text-sm text-gray-500 mb-4" role="status">
-        顯示 {filtered.length} / {prohibitedList.length} 項
+        顯示 {filtered.length} / {prohibitedListFor(year).length} 項
       </p>
 
       {/* List */}
@@ -217,7 +252,7 @@ function ProhibitedList() {
         </div>
       )}
 
-      <ListLabelsGuide />
+      <ListLabelsGuide year={year} />
     </div>
   );
 }
