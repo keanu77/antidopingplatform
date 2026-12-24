@@ -4,17 +4,24 @@ import { timingLabels } from "../data/prohibitedList";
 import { prohibitedListFor } from "../data/prohibitedListYears";
 import ListLabelsGuide from "../components/ListLabelsGuide";
 import { filterProhibitedList } from "../utils/prohibitedSearch";
-import useContentDate from "../utils/useContentDate";
+import { useToday } from "../utils/useContentDate";
+import { rulesDateFor } from "../../../shared/content-date.mjs";
 import { SUPPORTED_RULE_YEARS, nearestRuleYear, ruleYearFor, ruleYearWindow } from "../../../shared/wada-rule-years.mjs";
+
+function yearNote(year, today) {
+  const { effectiveFrom } = ruleYearWindow(year);
+  if (year === ruleYearFor(today)) return "（現行）";
+  return today < effectiveFrom ? `（${effectiveFrom} 生效）` : "";
+}
 
 function ProhibitedList() {
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState("all");
   const [expanded, setExpanded] = useState(null);
   const [chosenYear, setChosenYear] = useState(null);
-  const asOf = useContentDate();
-  const currentYear = ruleYearFor(asOf);
-  const year = chosenYear ?? nearestRuleYear(asOf);
+  const today = useToday();
+  const currentYear = ruleYearFor(today);
+  const year = chosenYear ?? nearestRuleYear(rulesDateFor(today));
   const { effectiveFrom, effectiveThrough } = ruleYearWindow(year);
 
   const filtered = useMemo(
@@ -58,13 +65,18 @@ function ProhibitedList() {
                   : "bg-white text-gray-700 border-gray-300 hover:border-gray-500"
               }`}
             >
-              {item} 年版{item === currentYear ? "（現行）" : ""}
+              {item} 年版{yearNote(item, today)}
             </button>
           ))}
         </div>
         <p className="mt-2 text-sm text-gray-600">
           適用期間：{effectiveFrom} 至 {effectiveThrough}。請依比賽或使用當天的日期選擇年度。
         </p>
+        {today < effectiveFrom && (
+          <p className="mt-2 text-sm font-semibold text-amber-900">
+            {year} 年版自 {effectiveFrom} 生效；在此之前的比賽與用藥，請切換到 {currentYear} 年版核對。
+          </p>
+        )}
         {!currentYear && (
           <p role="alert" className="mt-2 text-sm font-semibold text-amber-900">
             今天已超出本站核對過的清單年度，以下內容僅供參考，請改查 WADA 當年度官方清單。

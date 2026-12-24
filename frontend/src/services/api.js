@@ -1,5 +1,5 @@
 import axios from "axios";
-import { calendarDate } from "../../../shared/content-date.mjs";
+import { rulesDate } from "../../../shared/content-date.mjs";
 
 // 根據環境使用不同的 API URL
 const API_BASE_URL = import.meta.env.PROD
@@ -13,10 +13,10 @@ const api = axios.create({
   },
 });
 
-// 高影響規則更新須避開瀏覽器已快取的舊分類與舊物質欄位；帶上臺灣年度，
-// 跨年後不會沿用前一年快取的判定。
+// 高影響規則更新須避開瀏覽器已快取的舊分類與舊物質欄位；帶上規則年度，
+// 換年度後不會沿用前一年快取的判定。
 const RULES_REVISION = "2026-12-24";
-const rulesParams = () => ({ rulesVersion: `${RULES_REVISION}.${calendarDate().slice(0, 4)}` });
+const rulesParams = () => ({ rulesVersion: `${RULES_REVISION}.${rulesDate().slice(0, 4)}` });
 
 // Cases API
 export const casesAPI = {

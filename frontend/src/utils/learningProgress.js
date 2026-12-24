@@ -1,6 +1,6 @@
 import { learningPaths, questionLearning } from '../data/learningPaths';
 import { scenarioQuestions, knowledgeQuestions } from '../data/quiz';
-import { registry, calendarDate, evidenceEdition, resolveRuleVersion } from '../../../shared/content-evidence.mjs';
+import { registry, evidenceEdition, resolveRuleVersion, rulesDate } from '../../../shared/content-evidence.mjs';
 import { questionEvidence } from './quizSession';
 
 export const PROGRESS_KEY = 'clean-sport-learning-v1';
@@ -25,7 +25,7 @@ export function validReviewDate(value) {
 }
 
 export function progressExpiry(now) {
-  const asOf = calendarDate(new Date(now));
+  const asOf = rulesDate(new Date(now));
   // A question already past its own rules cannot be answered, so it must not
   // expire the progress saved for the questions that are still current.
   const current = allQuestions.filter(q => questionEvidence(q, asOf).valid);
@@ -57,7 +57,7 @@ export function parseProgress(raw, now = Date.now(), revision = PROGRESS_REVISIO
       const question = allQuestions.find(q => q.id === answer?.questionId);
       if (!question || !Number.isInteger(answer.optionIndex) || !question.options[answer.optionIndex]
         || answer.option !== question.options[answer.optionIndex]
-        || !questionEvidence(question, calendarDate(new Date(now))).valid) throw new Error('Invalid saved answer');
+        || !questionEvidence(question, rulesDate(new Date(now))).valid) throw new Error('Invalid saved answer');
       return { questionId: question.id, optionIndex: answer.optionIndex, option: answer.option };
     });
     // Whitelist fields so unrelated or personal data is never carried forward.

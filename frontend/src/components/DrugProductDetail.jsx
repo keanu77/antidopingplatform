@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { ExternalLink, ArrowLeft, AlertTriangle } from "lucide-react";
 import { assessDrugProduct, DRUG_RULE_YEARS, DRUG_SPORTS } from "../utils/drugAssessment.js";
 import { taiwanDate } from "../utils/drugCatalog.js";
+import { RULES_OPEN_FROM, rulesDateFor } from "../../../shared/content-date.mjs";
 
 const tones = {
   restricted: "border-red-200 bg-red-50 text-red-950",
@@ -41,7 +42,7 @@ export default function DrugProductDetail({ product, manifest, onClose, headingR
   const [sex, setSex] = useState("");
   const [epinephrineUse, setEpinephrineUse] = useState("");
   const [concomitant, setConcomitant] = useState("unknown");
-  const [date, setDate] = useState(taiwanDate);
+  const [date, setDate] = useState(() => rulesDateFor(taiwanDate()));
   const context = useMemo(() => ({ route: route || null, sport: sport || null, sex: sex || null, epinephrineUse: epinephrineUse || null, s5Concomitant: concomitant, date }), [route, sport, sex, epinephrineUse, concomitant, date]);
   const inside = useMemo(() => assessDrugProduct(product, { ...context, inCompetition: true }), [product, context]);
   const outside = useMemo(() => assessDrugProduct(product, { ...context, inCompetition: false }), [product, context]);
@@ -76,7 +77,7 @@ export default function DrugProductDetail({ product, manifest, onClose, headingR
             <option value="">尚未確認</option><option value="systemic">一般全身用途</option><option value="local-anesthetic">已確認用於局部麻醉</option>
           </select><span className="mt-1 block text-xs font-normal text-gray-500">此例外須由醫療人員確認與局部麻醉藥共同使用，注射另須確認非靜脈途徑；不能只因配方含麻醉藥就選此例外。鼻、眼等局部給藥依上方途徑判讀。</span></label>}
         </div>
-        <p id="drug-date-help" className="mt-3 text-xs text-gray-500">依使用日期套用當年度 WADA 清單（目前支援 {DRUG_RULE_YEARS.map((rule) => rule.year).join("、")} 年）。跨年使用時，請以比賽日期再判讀一次。</p>
+        <p id="drug-date-help" className="mt-3 text-xs text-gray-500">依使用日期套用當年度 WADA 清單（目前支援 {DRUG_RULE_YEARS.map((rule) => rule.year).join("、")} 年）。{today < RULES_OPEN_FROM && `目前預設以 ${RULES_OPEN_FROM} 生效的新年度規則判讀；在此之前的使用或比賽，請改選實際日期。`}跨年使用時，請以比賽日期再判讀一次。</p>
       </fieldset>
 
       <div className="grid gap-4 sm:grid-cols-2" aria-live="polite">

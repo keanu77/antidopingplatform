@@ -1,5 +1,5 @@
 // Pure checks for scripts/check-live.mjs so the six-hour monitor alerts on rule expiry.
-import { registry as defaultRegistry, assessEvidence, calendarDate, evidenceEdition, resolveRuleVersion } from '../../shared/content-evidence.mjs';
+import { registry as defaultRegistry, assessEvidence, evidenceEdition, resolveRuleVersion, rulesDate } from '../../shared/content-evidence.mjs';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 const daysBetween = (from, to) => Math.round((Date.parse(to) - Date.parse(from)) / DAY_MS);
@@ -38,7 +38,7 @@ export function assessLiveSubstances(payload, { warnDays = 30, catalog = default
   if (salbutamol && salbutamol.evidence?.valid !== true) errors.push(`salbutamol evidence invalid: ${salbutamol.evidence?.reason || 'missing evidence'}`);
   const valid = drugs.filter(([, drug]) => drug?.evidence?.valid === true);
   if (valid.length === 0) errors.push('No served drug decision has valid evidence (rules or reviews expired?)');
-  const asOf = salbutamol?.evidence?.asOf || valid[0]?.[1]?.evidence?.asOf || today || calendarDate();
+  const asOf = salbutamol?.evidence?.asOf || valid[0]?.[1]?.evidence?.asOf || today || rulesDate();
   let soonest = null;
   for (const [, drug] of valid) {
     const served = editionLastValidDate(drug.evidence.evidenceId, drug.evidence.ruleVersion, catalog);

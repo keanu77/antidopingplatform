@@ -24,12 +24,8 @@ test('actual Pages responses expose source identity and prevent missing-evidence
     assert.doesNotMatch(pending.data.explanation,/一般允許|無需 TUE/);
   }
 });
-test('actual Pages endpoint serves the checked 2027 edition from Taiwan midnight',async t=>{
-  t.mock.timers.enable({apis:['Date'],now:new Date('2026-12-31T15:59:59Z')});
-  const before=await api('tue/substances');
-  assert.equal(before.data._meta.listVersion,'2026');assert.equal(before.data.substances.codeine.prohibition,'monitored');
-  assert.equal(before.data.substances.prednisolone.routes.vaginal,undefined);
-  t.mock.timers.setTime(new Date('2026-12-31T16:00:00Z').getTime());
+for(const day of ['2026-12-25T04:00:00Z','2027-01-01T04:00:00Z']) test(`actual Pages endpoint serves the checked 2027 edition on ${day.slice(0,10)}`,async t=>{
+  t.mock.timers.enable({apis:['Date'],now:new Date(day)});
   const after=await api('tue/substances');
   assert.equal(after.headers.get('Cache-Control'),'no-store');
   assert.equal(after.data._meta.listVersion,'2027');assert.equal(after.data.substances.codeine.prohibition,'not-prohibited');

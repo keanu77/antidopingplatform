@@ -1,33 +1,36 @@
 import { afterAll, beforeAll, describe, it, expect, vi } from "vitest";
 import data from "../../../backend/data/substances.json";
-import { evaluateDrug, VERDICT_META } from "./tueDecision.js";
+import { evaluateDrug as evaluateOn, VERDICT_META } from "./tueDecision.js";
 import { checkResultVerdict } from "../components/tue/verdictStyle.js";
 import { substancesForYear } from "../../../shared/wada-rule-years.mjs";
 
-// 判定預設採用今天的日期；固定日期，避免測試結果隨執行當天的年度改變。
-describe.each([["2026", "2026-10-23"], ["2027", "2027-06-01"]])("WADA %s", (year, day) => {
-  const substances = substancesForYear(data.substances, year);
+describe("快速查詢與情境判定使用相同安全邊界", () => {
+  // 快速查詢沒有日期欄位，一律採網站目前的規則年度；2026-12-25 起即為 2027。
+  const substances = substancesForYear(data.substances, "2027");
   const lookup = (key) => ({ ...substances[key], matchedKey: key });
-  beforeAll(() => { vi.setSystemTime(new Date(`${day}T12:00:00+08:00`)); });
+  beforeAll(() => { vi.setSystemTime(new Date("2026-12-25T12:00:00+08:00")); });
   afterAll(() => { vi.useRealTimers(); });
 
-  describe("快速查詢與情境判定使用相同安全邊界", () => {
-    it.each(["salbutamol", "formoterol", "salmeterol", "vilanterol", "prednisolone", "pseudoephedrine", "propranolol"])("%s：尚無途徑／賽內外／運動條件不能宣告允許", (key) => {
-      expect(checkResultVerdict(lookup(key))).toBe("conditions-required");
-      expect(checkResultVerdict(lookup(key))).toBe(evaluateDrug(substances[key], { inCompetition: null }).verdict);
-    });
-    it.each([null, {}, { matchedKey: null, needsTUE: null }, { matchedKey: "future", needsTUE: false, prohibition: "future-rule" }])("缺少或未知規則保持資料不足：%j", (result) => {
-      expect(checkResultVerdict(result)).toBe("unknown");
-    });
-    it("明確允許、監控與全時段禁用仍可區分", () => {
-      expect(checkResultVerdict(lookup("guanfacine"))).toBe("permitted");
-      expect(checkResultVerdict(lookup("codeine"))).toBe(year === "2026" ? "monitored" : "permitted");
-      expect(checkResultVerdict(lookup("insulin"))).toBe("needs-tue");
-      expect(checkResultVerdict(lookup("clenbuterol"))).toBe("prohibited");
-      expect(VERDICT_META["conditions-required"].tone).toBe("amber");
-    });
+  it.each(["salbutamol", "formoterol", "salmeterol", "vilanterol", "prednisolone", "pseudoephedrine", "propranolol"])("%s：尚無途徑／賽內外／運動條件不能宣告允許", (key) => {
+    expect(checkResultVerdict(lookup(key))).toBe("conditions-required");
+    expect(checkResultVerdict(lookup(key))).toBe(evaluateOn(substances[key], { inCompetition: null }).verdict);
   });
+  it.each([null, {}, { matchedKey: null, needsTUE: null }, { matchedKey: "future", needsTUE: false, prohibition: "future-rule" }])("缺少或未知規則保持資料不足：%j", (result) => {
+    expect(checkResultVerdict(result)).toBe("unknown");
+  });
+  it("明確允許與全時段禁用仍可區分", () => {
+    expect(checkResultVerdict(lookup("guanfacine"))).toBe("permitted");
+    expect(checkResultVerdict(lookup("codeine"))).toBe("permitted");
+    expect(checkResultVerdict(lookup("insulin"))).toBe("needs-tue");
+    expect(checkResultVerdict(lookup("clenbuterol"))).toBe("prohibited");
+    expect(VERDICT_META["conditions-required"].tone).toBe("amber");
+  });
+});
 
+// 指定判讀日期，避免測試結果隨執行當天的年度改變。
+describe.each([["2026", "2026-10-23"], ["2027", "2027-06-01"]])("WADA %s", (year, day) => {
+  const substances = substancesForYear(data.substances, year);
+  const evaluateDrug = (substance, options) => evaluateOn(substance, { asOf: day, ...options });
   describe("S5 併用規則：依 WADA 列名與適用時段", () => {
     const listed = ["salbutamol", "formoterol", "pseudoephedrine", "ephedrine", "methylephedrine"];
     it("現有資料僅標記列名閾值物質，不擴張至所有 Beta-2 激動劑", () => {

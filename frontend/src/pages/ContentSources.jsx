@@ -3,7 +3,8 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { registry, assessEvidence, evidenceEdition, resolveRuleVersion } from '../../../shared/content-evidence.mjs';
 import { changes2027, ruleYearFor } from '../../../shared/wada-rule-years.mjs';
 import EvidenceLinks from '../components/EvidenceLinks';
-import useContentDate from '../utils/useContentDate';
+import { useToday } from '../utils/useContentDate';
+import { rulesDateFor } from '../../../shared/content-date.mjs';
 
 const TRANSITION_SOURCES = ['list-2027', 'list-2027-changes', 'list-2027-notes', 'monitoring-2027', 'code-2027', 'ist-2027', 'istue-2027'];
 
@@ -34,15 +35,16 @@ export default function ContentSources() {
 
 function SourceRegistry({ selectedId }) {
   const [query, setQuery] = useState(selectedId);
-  const asOf = useContentDate();
+  const today = useToday();
+  const asOf = rulesDateFor(today);
   const currentYear = ruleYearFor(asOf);
   const entries = Object.entries(registry.entries).filter(([id,e]) => `${id} ${e.title}`.toLowerCase().includes(query.toLowerCase()));
   return <div className="max-w-4xl mx-auto space-y-8">
     <header><h1 className="text-3xl font-bold">來源、規則版本與核對紀錄</h1><p className="mt-3 text-gray-700">完整盤點 50 項藥物、16 題正式測驗及 70 題舊題庫。來源核對與臨床簽核是不同程序；尚無逐項具名專業簽核紀錄。</p><Link to="/editorial-policy" className="inline-block mt-3 text-primary-700 underline">編輯政策與內容更正</Link></header>
     <section id="rule-transition" className="rounded-lg border border-amber-200 bg-amber-50 p-5 space-y-3">
       <h2 className="text-xl font-bold">2026／2027 規則交接</h2>
-      <p>平台同時保存兩個年度的規則，依臺灣日期自動選用：2026-12-31 以前適用 2026 清單與 2021 Code，2027-01-01 起適用 2027 清單與 2027 Code。查詢工具可選未來的使用日期，提前確認跨年後的判定。</p>
-      <p>目前日期 {asOf} 適用：{currentYear ? `${currentYear} 年規則` : '無已核對的年度規則，停止確定判定'}。</p>
+      <p>本站自 2026-12-25 起預設以 2027 年規則顯示與判讀。2027 清單與 2027 Code 於 2027-01-01 正式生效；2026-12-31 以前的比賽與用藥仍適用 2026 清單與 2021 Code，請在禁用清單頁切換 2026 年版，或在藥品查詢改選實際使用日期。</p>
+      <p>今天是 {today}，本站套用：{currentYear ? `${currentYear} 年規則` : '無已核對的年度規則，停止確定判定'}。</p>
       <h3 className="font-semibold">2027 清單與 2026 清單的差異</h3>
       <ul className="list-disc pl-5 space-y-1 text-sm">{changes2027.changes.map(change => <li key={`${change.section}-${change.page}`}><strong>{change.section}</strong>（第 {change.page} 頁）：{change.summary}</li>)}</ul>
       <p className="text-sm">{changes2027.carryForward.basis}</p>

@@ -1,4 +1,4 @@
-import { calendarDate, registry } from '../../../shared/content-evidence.mjs';
+import { registry, rulesDate } from '../../../shared/content-evidence.mjs';
 import { nearestRuleYear } from '../../../shared/wada-rule-years.mjs';
 
 export const learningPaths = [
@@ -40,7 +40,7 @@ export const learningPaths = [
   },
 ];
 
-export const sharedLearningSourcesFor = (asOf = calendarDate()) => [`list-${nearestRuleYear(asOf)}`, 'ctada-consult', 'tada'];
+export const sharedLearningSourcesFor = (asOf = rulesDate()) => [`list-${nearestRuleYear(asOf)}`, 'ctada-consult', 'tada'];
 
 export const questionLearning = {
   sc1: { competency: '治療方法查核', roles: ['medical', 'athlete'], href: '/tue?tab=tools' },

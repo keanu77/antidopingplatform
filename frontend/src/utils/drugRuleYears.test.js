@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import changes from "../../../backend/data/wada-2027-changes.json";
 import { DRUG_RULE_YEARS, assessDrugProduct, matchDrugIngredient } from "./drugAssessment.js";
 import { ruleSetFor } from "./drugRuleSets.js";
@@ -12,6 +12,25 @@ const verdict = (name, options) => {
 };
 
 describe("WADA rule year selection", () => {
+  afterEach(() => { vi.useRealTimers(); });
+
+  it("judges by the 2027 rules when no date is given, and still honours an earlier date of use", () => {
+    vi.setSystemTime(new Date("2026-12-25T12:00:00+08:00"));
+    const product = { ingredientNames: ["SELADELPAR"], conflictingFields: [] };
+    expect(assessDrugProduct(product)).toMatchObject({ ruleYear: "2027", verdict: "restricted" });
+    expect(assessDrugProduct(product, { date: LAST_2026 })).toMatchObject({ ruleYear: "2026", verdict: "unresolved" });
+  });
+
+  // Opening on 2027 early is only safe while no 2026 prohibition is looser there.
+  it("never turns a 2026 restriction into a permission", () => {
+    const restricted = ["prohibited", "needs-tue", "in-competition"];
+    const loosened = Object.keys(ruleSetFor(LAST_2026).rules).flatMap((name) => ROUTES.flatMap((route) => [true, false].filter((inCompetition) => {
+      const context = { route, inCompetition, sport: "其他運動", sex: "male", s5Concomitant: "none" };
+      return restricted.includes(verdict(name, { ...context, date: LAST_2026 })) && !restricted.includes(verdict(name, { ...context, date: FIRST_2027 }));
+    }).map((inCompetition) => `${name}/${route}/${inCompetition}`)));
+    expect(loosened).toEqual([]);
+  });
+
   it("switches at the Taiwan calendar boundary and refuses unchecked years", () => {
     expect(DRUG_RULE_YEARS.map(({ year }) => year)).toEqual(["2026", "2027"]);
     expect(ruleSetFor(LAST_2026).year).toBe("2026");

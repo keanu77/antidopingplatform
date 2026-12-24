@@ -37,13 +37,21 @@ describe('anonymous learning progress', () => {
     expect(parseProgress(record(overrides), now)).toBeNull();
   });
 
-  it('invalidates a changed revision and expires saved 2026 answers at 2027 midnight', () => {
+  it('invalidates a changed revision and expires saved answers when their rule year ends', () => {
     expect(parseProgress(record(), now, 'new-content-revision')).toBeNull();
-    expect(progressExpiry(now)).toBe(new Date('2026-12-31T23:59:59.999+08:00').getTime());
-    const storage = storageMock(); saveProgress(storage, progress, now);
-    expect(readProgress(storage, new Date('2027-01-01T00:00:00+08:00').getTime())).toEqual(emptyProgress());
+    const december = new Date('2027-12-15T12:00:00+08:00').getTime();
+    expect(progressExpiry(december)).toBe(new Date('2027-12-31T23:59:59.999+08:00').getTime());
+    const storage = storageMock(); saveProgress(storage, { ...progress, reviewOn: null }, december);
+    expect(readProgress(storage, december).answers).toEqual([answer]);
+    expect(readProgress(storage, new Date('2028-01-01T00:00:00+08:00').getTime())).toEqual(emptyProgress());
     expect(storage.getItem(PROGRESS_KEY)).toBeNull();
     expect(contentRevision({ option: 'A' })).not.toBe(contentRevision({ option: 'B' }));
+  });
+
+  it('keeps answers across the 2027 start date because the site already uses those rules', () => {
+    const december = new Date('2026-12-30T12:00:00+08:00').getTime();
+    const storage = storageMock(); saveProgress(storage, { ...progress, reviewOn: null }, december);
+    expect(readProgress(storage, new Date('2027-01-02T12:00:00+08:00').getTime()).answers).toEqual([answer]);
   });
 
   it('keeps saving after the 2027 boundary, and stops when no question has current rules', () => {

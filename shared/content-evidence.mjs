@@ -1,7 +1,7 @@
 import registry from '../backend/data/content-registry.json' with { type: 'json' };
 import { isCalendarDate, ruleYearFor, substanceForYear, substancesForYear } from './wada-rule-years.mjs';
-import { CONTENT_TIME_ZONE, calendarDate, nextContentDateBoundary } from './content-date.mjs';
-export { registry, CONTENT_TIME_ZONE, calendarDate, nextContentDateBoundary };
+import { CONTENT_TIME_ZONE, calendarDate, nextContentDateBoundary, rulesDate, rulesDateFor } from './content-date.mjs';
+export { registry, CONTENT_TIME_ZONE, calendarDate, nextContentDateBoundary, rulesDate, rulesDateFor };
 
 // A registry entry describes its first checked rule version. Later versions that
 // were checked separately live in `editions` and never inherit silently.
@@ -15,7 +15,7 @@ export function evidenceEdition(evidenceId, ruleVersion, catalog = registry) {
 
 // Rule version whose effective window contains the date; otherwise the most
 // recent one that had already started, so the reader sees why it stopped.
-export function resolveRuleVersion(evidenceId, asOf = calendarDate(), catalog = registry) {
+export function resolveRuleVersion(evidenceId, asOf = rulesDate(), catalog = registry) {
   const entry = catalog.entries[evidenceId];
   if (!entry) return undefined;
   const candidates = [entry.ruleVersion, ...Object.keys(entry.editions ?? {})]
@@ -24,7 +24,7 @@ export function resolveRuleVersion(evidenceId, asOf = calendarDate(), catalog = 
   return candidates.find(id => asOf < catalog.versions[id].effectiveUntil) ?? candidates.at(-1) ?? entry.ruleVersion;
 }
 
-export function assessEvidence(evidenceId, ruleVersion, asOf = calendarDate(), catalog = registry) {
+export function assessEvidence(evidenceId, ruleVersion, asOf = rulesDate(), catalog = registry) {
   const entry = evidenceEdition(evidenceId, ruleVersion, catalog);
   const version = catalog.versions[ruleVersion];
   let reason = null;
@@ -44,7 +44,7 @@ export function assessEvidence(evidenceId, ruleVersion, asOf = calendarDate(), c
 }
 
 // Preserve legacy inventory shape without publishing answers that have not been checked.
-export function publicQuiz(quiz, asOf = calendarDate()) {
+export function publicQuiz(quiz, asOf = rulesDate()) {
   const evidence = assessEvidence(quiz.evidenceId, resolveRuleVersion(quiz.evidenceId, asOf), asOf);
   const { correctAnswer, explanation, ...inventory } = quiz;
   return evidence.valid
@@ -54,7 +54,7 @@ export function publicQuiz(quiz, asOf = calendarDate()) {
 
 const substanceKey = (evidenceId) => String(evidenceId ?? '').replace(/^drug:/, '');
 
-export function publicSubstance(substance, asOf = calendarDate()) {
+export function publicSubstance(substance, asOf = rulesDate()) {
   const current = substanceForYear(substanceKey(substance.evidenceId), substance, ruleYearFor(asOf));
   const evidence = assessEvidence(current.evidenceId, current.ruleVersion, asOf);
   return evidence.valid ? { ...current, evidence } : {
@@ -63,8 +63,8 @@ export function publicSubstance(substance, asOf = calendarDate()) {
   };
 }
 
-// Whole TUE dataset as served on a given Taiwan date, including the rule year label.
-export function publicSubstanceData(data, asOf = calendarDate()) {
+// Whole TUE dataset as served for a given rules date, including the rule year label.
+export function publicSubstanceData(data, asOf = rulesDate()) {
   const year = ruleYearFor(asOf);
   const substances = substancesForYear(data.substances, year);
   return { ...data, _meta: { ...data._meta, listVersion: year ?? data._meta.listVersion },
