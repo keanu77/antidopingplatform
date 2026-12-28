@@ -15,7 +15,7 @@ import {
   ListChecks,
 } from "lucide-react";
 import { educationAPI, casesAPI } from "../services/api";
-import { Link } from "react-router-dom";
+import Link from "../components/PageLink";
 import CaseReviewNotice from "../components/CaseReviewNotice";
 import SupplementsTab from "../components/education/SupplementsTab";
 import TopicTabs from "../components/TopicTabs";

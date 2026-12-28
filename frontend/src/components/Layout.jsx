@@ -1,7 +1,9 @@
 import { useState, useRef, useEffect } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { useLocation } from "react-router-dom";
+import Link from "./PageLink";
 import FeedbackBar from "./FeedbackBar";
 import PageMetadata from "./PageMetadata";
+import { routeKey } from "../data/routeMeta";
 import {
   Home,
   Search,
@@ -156,7 +158,7 @@ function DropdownMenu({ label, items, pathname, onNavigate }) {
 }
 
 function Layout({ children }) {
-  const location = useLocation();
+  const pathname = routeKey(useLocation().pathname);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const mobileToggleRef = useRef(null);
 
@@ -233,7 +235,7 @@ function Layout({ children }) {
                   key={path}
                   to={path}
                   className={`flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
-                    location.pathname === path
+                    pathname === path
                       ? "bg-emerald-50 text-emerald-700"
                       : "text-gray-600 hover:bg-gray-50 hover:text-gray-900"
                   }`}
@@ -250,14 +252,14 @@ function Layout({ children }) {
               <DropdownMenu
                 label="學習專區"
                 items={learnItems}
-                pathname={location.pathname}
+                pathname={pathname}
               />
 
               {/* More dropdown */}
               <DropdownMenu
                 label="更多"
                 items={moreItems}
-                pathname={location.pathname}
+                pathname={pathname}
               />
             </nav>
 
@@ -295,7 +297,7 @@ function Layout({ children }) {
                       to={path}
                       onClick={handleLinkClick}
                       className={`flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-medium transition-colors ${
-                        location.pathname === path
+                        pathname === path
                           ? "bg-emerald-50 text-emerald-700"
                           : "text-gray-600 hover:bg-gray-50 hover:text-gray-900"
                       }`}

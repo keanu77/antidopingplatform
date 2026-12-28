@@ -1,5 +1,5 @@
 import { ExternalLink, Landmark } from "lucide-react";
-import { Link } from "react-router-dom";
+import Link from "./PageLink";
 import { TAIWAN_DRUG_LOOKUPS } from "../data/taiwanDrugLookups";
 
 function TaiwanDrugLookupCard() {

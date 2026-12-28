@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import Link from '../components/PageLink';
 
 export default function EditorialPolicy() {
   const correctionEmail = 'mailto:keanu.firefox@gmail.com?subject='+encodeURIComponent('運動禁藥平台內容更正')+'&body='+encodeURIComponent('頁面網址或來源識別碼：\n疑似錯誤的原句：\n建議修正與官方來源（頁碼／章節）：\n適用年份與公告日期：\n\n請勿附個人病歷、檢體或帳號等敏感資料。');

@@ -7,7 +7,7 @@
 import { readFileSync, writeFileSync, mkdirSync, mkdtempSync, rmSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { routesMeta, SITE_URL, caseMeta } from "../src/data/routeMeta.js";
+import { routesMeta, SITE_URL, caseMeta, pageHref, canonicalUrl } from "../src/data/routeMeta.js";
 import { build } from "esbuild";
 import { createRequire } from "node:module";
 
@@ -42,10 +42,10 @@ const paragraph = (text) => `<p>${escapeHtml(text || "")}</p>`;
 const section = (title, text) => `<section><h2>${escapeHtml(title)}</h2>${paragraph(text)}</section>`;
 const safeLink = (url, title) => {
   try { if (!/^https?:$/.test(new URL(url, SITE_URL).protocol)) return ""; } catch { return ""; }
-  return `<a href="${escapeHtml(url)}">${escapeHtml(title)}</a>`;
+  return `<a href="${escapeHtml(pageHref(url))}">${escapeHtml(title)}</a>`;
 };
 function pageBody(route, extra = "") {
-  return `<main id="main-content" class="max-w-4xl mx-auto p-6 space-y-6"><nav aria-label="主要導覽">${safeLink("/", "首頁")} · ${safeLink("/learning", "三角色學習")} · ${safeLink("/tue?tab=tools", "用藥條件工具")}</nav><h1>${escapeHtml(route.title.split(" | ")[0])}</h1>${paragraph(route.description)}${extra}<p>教育內容須按適用年度及個案情況解讀，不能代替官方商品查詢或 TUE 核准。</p><footer>${safeLink("/sources", "來源與版本")} · ${safeLink("/editorial-policy", "編輯政策與勘誤")}</footer></main>`;
+  return `<main id="main-content" class="max-w-4xl mx-auto p-6 space-y-6"><nav aria-label="主要導覽">${safeLink("/", "首頁")} · ${safeLink("/learning", "三角色學習")} · ${safeLink("/drug-search", "西藥查詢")} · ${safeLink("/tue?tab=tools", "用藥條件工具")}</nav><h1>${escapeHtml(route.title.split(" | ")[0])}</h1>${paragraph(route.description)}${extra}<p>教育內容須按適用年度及個案情況解讀，不能代替官方商品查詢或 TUE 核准。</p><footer>${safeLink("/sources", "來源與版本")} · ${safeLink("/editorial-policy", "編輯政策與勘誤")}</footer></main>`;
 }
 function staticBody(route) {
   const rendered = staticPage(route.path);
@@ -161,7 +161,7 @@ function emit(routePath, { title, description, url }, outPath, body, postProcess
 
 // 1) 靜態路由
 for (const route of routesMeta) {
-  const url = route.path === "/" ? `${SITE_URL}/` : `${SITE_URL}${route.path}`;
+  const url = canonicalUrl(route.path);
   const outPath =
     route.path === "/"
       ? join(distDir, "index.html")
@@ -173,14 +173,16 @@ for (const route of routesMeta) {
 for (const item of cases) {
   if (!/^[a-zA-Z0-9_-]+$/.test(String(item.id))) throw new Error("Unsafe case ID");
   const meta = caseMeta(item);
-  emit(meta.path, { ...meta, url: `${SITE_URL}${meta.path}` }, join(distDir, meta.path, "index.html"), caseBody(item));
+  emit(meta.path, { ...meta, url: canonicalUrl(meta.path) }, join(distDir, meta.path, "index.html"), caseBody(item));
 }
 const notFound = { path: "/404", title: "頁面未找到 | 乾淨運動從你我開始", description: "找不到此頁面。請返回首頁或使用案例搜尋。" };
 emit("/404", { ...notFound, url: `${SITE_URL}/404` }, join(distDir, "404.html"), pageBody(notFound), (html) => html.replace("</head>", '<meta name="robots" content="noindex, follow" /></head>'));
 // Preserve historical aliases as permanent redirects, without a wildcard SPA rewrite.
-writeFileSync(join(distDir, "_redirects"), Object.entries(aliases).map(([from, to]) => `/cases/${from} /cases/${to} 301`).join("\n") + "\n");
+writeFileSync(join(distDir, "_redirects"), Object.entries(aliases).flatMap(([from, to]) =>
+  ["", "/"].map(suffix => `/cases/${from}${suffix} ${pageHref(`/cases/${to}`)} 301`)
+).join("\n") + "\n");
 const paths = [...routesMeta.map((r) => r.path), ...cases.map((c) => `/cases/${c.id}`)];
-writeFileSync(join(distDir, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${paths.map((path) => `<url><loc>${SITE_URL}${escapeHtml(path)}</loc></url>`).join("")}</urlset>`);
+writeFileSync(join(distDir, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${paths.map((path) => `<url><loc>${escapeHtml(canonicalUrl(path))}</loc></url>`).join("")}</urlset>`);
 console.log(`[prerender] 已產生 ${count} 個具正文的 HTML；未知路徑使用 HTTP 404`);
 
 if (failed.length) {

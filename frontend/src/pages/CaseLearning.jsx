@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import Link from '../components/PageLink';
 import teaching from '../../../data/case-teaching.json';
 import queue from '../../../data/case-evidence-queue.json';
 const outcomeLabel = value => value == null ? '未知／未公開' : value ? '是' : '否（依既有來源）';

@@ -1,6 +1,7 @@
 import { lazy, Suspense } from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import Layout from "./components/Layout";
+import DrugSearchGuide from "./components/DrugSearchGuide";
 import ErrorBoundary from "./components/ErrorBoundary";
 import Home from "./pages/Home";
 import CaseList from "./pages/CaseList";
@@ -43,7 +44,9 @@ function App() {
               <Route path="/statistics" element={<Statistics />} />
               <Route path="/education" element={<Education />} />
               <Route path="/tue" element={<TUE />} />
-              <Route path="/drug-search" element={<DrugSearch />} />
+              <Route path="/drug-search" element={
+                <Suspense fallback={<DrugSearchGuide />}><DrugSearch /></Suspense>
+              } />
               <Route path="/prohibited-list" element={<ProhibitedList />} />
               <Route path="/quiz" element={<Quiz />} />
               <Route path="/learning" element={<Learning />} />

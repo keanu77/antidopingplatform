@@ -1,4 +1,5 @@
-import { Link, useSearchParams } from 'react-router-dom';
+import { useSearchParams } from 'react-router-dom';
+import Link from '../components/PageLink';
 import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, BookOpen, CheckCircle, RotateCcw, Trash2, XCircle, Zap } from 'lucide-react';
 import EvidenceLinks from '../components/EvidenceLinks';
