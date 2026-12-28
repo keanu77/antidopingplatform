@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
-import { Link, useLocation, useSearchParams } from 'react-router-dom';
+import { useLocation, useSearchParams } from 'react-router-dom';
+import Link from '../components/PageLink';
 import { ArrowRight, BookOpen, Printer, Trash2 } from 'lucide-react';
 import EvidenceLinks from '../components/EvidenceLinks';
 import { learningPaths, sharedLearningSourcesFor } from '../data/learningPaths';
@@ -97,7 +98,7 @@ export default function Learning() {
       </div>
       <p className="text-sm text-gray-700 mb-4">這份清單只提醒要準備的事項。請勿在本平台輸入或上傳姓名、診斷、用藥或其他個人健康資料。</p>
       <ul className="space-y-3">{path.checklist.map(item => <li key={item} className="flex gap-3"><span aria-hidden="true">□</span><span>{item}</span></li>)}</ul>
-      <p className="mt-5 text-sm text-gray-700">準備清單不能代替醫療評估、官方查核或 TUE 核准。規則來源及適用年度：{SITE_URL}/sources</p>
+      <p className="mt-5 text-sm text-gray-700">準備清單不能代替醫療評估、官方查核或 TUE 核准。規則來源及適用年度：{SITE_URL}/sources/</p>
     </section>
 
     <section className="mb-8 grid md:grid-cols-2 gap-6" aria-label="練習與官方課程">

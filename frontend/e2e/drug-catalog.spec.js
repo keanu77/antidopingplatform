@@ -81,3 +81,43 @@ test("drug search is accessible, responsive and missing results do not imply per
   await page.getByRole("button", { name: "查詢", exact: true }).click();
   await expect(page.getByText(/查無資料不代表不含禁用物質/)).toBeVisible();
 });
+
+test("drug guidance is usable without JavaScript or catalog downloads", async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false, baseURL });
+  try {
+    const page = await context.newPage();
+    const response = await page.goto("/drug-search/");
+    expect(response.status()).toBe(200);
+    await expect(page.getByRole("heading", { name: "西藥商品與禁用成分查詢" })).toBeVisible();
+    await expect(page.getByText(/查無資料不代表可用/)).toBeVisible();
+    await expect(page.getByRole("heading", { name: "3. 核對使用條件" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "到 TADA 官方系統核對" })).toBeVisible();
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://antidopingplatform.sportsmedicine.tw/drug-search/");
+    await expect(page.locator('a[href="/prohibited-list/"]')).toHaveCount(1);
+  } finally {
+    await context.close();
+  }
+});
+
+test("catalog failures keep guidance visible, block results and allow recovery", async ({ page }) => {
+  let down = true;
+  let attempts = 0;
+  await page.route("**/drug-data/manifest.json", async route => {
+    attempts++;
+    if (down) await route.fulfill({ status: 503, body: "unavailable" });
+    else await route.continue();
+  });
+  await page.goto("/drug-search/");
+  await expect(page.getByRole("alert")).toContainText("無法下載");
+  expect(attempts).toBe(2);
+  await expect(page.getByRole("heading", { name: "2. 確認每個成分" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "到 TADA 官方系統核對" })).toBeVisible();
+  const search = page.getByRole("button", { name: "查詢", exact: true });
+  await expect(search).toBeDisabled();
+  await expect(page.getByRole("region", { name: "藥品搜尋結果" })).toHaveCount(0);
+  down = false;
+  await page.getByRole("button", { name: "重新載入資料" }).click();
+  await expect(search).toBeEnabled();
+  await expect(page.getByRole("alert")).toHaveCount(0);
+  await expect(page.locator('meta[property="og:url"]')).toHaveAttribute("content", "https://antidopingplatform.sportsmedicine.tw/drug-search/");
+});

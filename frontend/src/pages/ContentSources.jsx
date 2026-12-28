@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { useSearchParams } from 'react-router-dom';
+import Link from '../components/PageLink';
 import { registry, assessEvidence, evidenceEdition, resolveRuleVersion } from '../../../shared/content-evidence.mjs';
 import { changes2027, ruleYearFor } from '../../../shared/wada-rule-years.mjs';
 import EvidenceLinks from '../components/EvidenceLinks';

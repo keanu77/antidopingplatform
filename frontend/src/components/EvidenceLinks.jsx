@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import Link from './PageLink';
 import { registry, assessEvidence, evidenceEdition, resolveRuleVersion } from '../../../shared/content-evidence.mjs';
 
 export default function EvidenceLinks({ evidenceId }) {

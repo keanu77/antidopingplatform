@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
-import { useParams, Link, useNavigate } from "react-router-dom";
+import { useParams, useNavigate } from "react-router-dom";
+import Link from "../components/PageLink";
 import {
   ArrowLeft,
   AlertTriangle,
@@ -14,7 +15,7 @@ import { casesAPI } from "../services/api";
 import CaseReviewNotice from "../components/CaseReviewNotice";
 import { hasSubstanceCategoryLabel } from "../utils/substanceCategory";
 import { applyPageMeta } from "../utils/pageMeta";
-import { caseMeta } from "../data/routeMeta";
+import { caseMeta, SITE_NAME } from "../data/routeMeta";
 
 function CaseDetail() {
   const { id } = useParams();
@@ -31,24 +32,24 @@ function CaseDetail() {
     setLoadError(null);
     casesAPI.getById(id)
       .then((response) => {
-        if (active) setCaseData(response.data);
+        if (!active) return;
+        setCaseData(response.data);
+        applyPageMeta(caseMeta(response.data));
       })
       .catch((error) => {
         if (!active) return;
         console.error("Failed to load case:", error);
-        setLoadError(error.response?.status === 404 ? "notFound" : "loadFailed");
+        const missing = error.response?.status === 404;
+        setLoadError(missing ? "notFound" : "loadFailed");
+        if (missing) {
+          applyPageMeta({ path: `/cases/${encodeURIComponent(id)}`, title: `頁面未找到 | ${SITE_NAME}`, description: "案例不存在", noindex: true });
+        }
       })
       .finally(() => {
         if (active) setLoading(false);
       });
     return () => { active = false; };
   }, [id, retryCount]);
-
-  useEffect(() => {
-    if (caseData) {
-      applyPageMeta(caseMeta(caseData));
-    }
-  }, [caseData]);
 
   if (loading) {
     return (

@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback, useMemo, useRef } from "react";
-import { Link, useSearchParams, useNavigationType } from "react-router-dom";
+import { useSearchParams, useNavigationType } from "react-router-dom";
+import Link from "../components/PageLink";
 import {
   Search,
   Filter,

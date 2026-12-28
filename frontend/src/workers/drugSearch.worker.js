@@ -5,8 +5,23 @@ let loading, manifest, index;
 let catalogRoot, selectedCatalog;
 const shardCache = new Map();
 
+// Retry only the small, unversioned manifest, once within the original
+// deadline. Never retry validation failures or reuse an older catalog.
+async function fetchManifest(path, signal) {
+  const options = { cache: "no-cache", signal };
+  try {
+    const response = await fetch(path, options);
+    if (![408, 500, 502, 503, 504].includes(response.status)) return response;
+  } catch (error) {
+    if (signal.aborted || error.name !== "TypeError") throw error;
+  }
+  await new Promise(resolve => setTimeout(resolve, 350));
+  return fetch(path, options);
+}
+
 async function fetchJson(path, checksum) {
-  const response = await fetch(path, { cache: checksum ? "default" : "no-cache", signal: AbortSignal.timeout(45_000) });
+  const signal = AbortSignal.timeout(45_000);
+  const response = checksum ? await fetch(path, { signal }) : await fetchManifest(path, signal);
   if (!response.ok) throw new Error("查詢資料暫時無法下載，請稍後重試。");
   const bytes = await response.arrayBuffer();
   if (checksum) {

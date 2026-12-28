@@ -76,3 +76,23 @@ export const routesMeta = [
 export function caseMeta(item) {
   return { path: `/cases/${item.id || item._id}`, title: `${item.athleteName} | 乾淨運動從你我開始`, description: (item.eventBackground || item.summary || "查看案例事實、程序、查核限制與來源。").slice(0, 180) };
 }
+
+// Pages serves each pre-rendered HTML page from a directory. Keep route keys
+// separate from public links so query strings and in-page anchors stay intact.
+const pageRoutes = new Set(routesMeta.map(route => route.path));
+
+export function routeKey(pathname) {
+  return pathname.replace(/\/+$/, "") || "/";
+}
+
+export function pageHref(href) {
+  if (typeof href !== "string" || !href.startsWith("/") || href.startsWith("//")) return href;
+  const pathname = href.split(/[?#]/, 1)[0];
+  const key = routeKey(pathname);
+  if (!pageRoutes.has(key) && !/^\/cases\/[a-zA-Z0-9_-]+$/.test(key)) return href;
+  return (key === "/" ? key : key + "/") + href.slice(pathname.length);
+}
+
+export function canonicalUrl(path) {
+  return SITE_URL + pageHref(path.split(/[?#]/, 1)[0]);
+}

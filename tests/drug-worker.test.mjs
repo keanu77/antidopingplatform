@@ -12,13 +12,15 @@ execFileSync(process.execPath, ["scripts/prepare-drug-assets.mjs", "--include-ar
 const expectedCount = JSON.parse(await readFile(root + "data/drugs/manifest.json", "utf8")).counts.products;
 const bundle = await build({ entryPoints: [root + "frontend/src/workers/drugSearch.worker.js"], bundle: true, write: false, format: "iife", platform: "browser" });
 
-function workerHarness(transform = (bytes) => bytes) {
+function workerHarness(transform = (bytes) => bytes, beforeFetch = () => null) {
   const responses = new Map();
   let id = 0;
   const self = { postMessage(data) { responses.get(data.id)(data); } };
   const context = vm.createContext({
-    self, crypto: webcrypto, TextDecoder, TextEncoder, Uint8Array, AbortSignal,
-    fetch: async (path) => {
+    self, crypto: webcrypto, TextDecoder, TextEncoder, Uint8Array, AbortSignal, setTimeout,
+    fetch: async (path, options) => {
+      const early = beforeFetch(path, options);
+      if (early) return early;
       try {
         const bytes = await readFile(root + "frontend/public" + path);
         return new Response(transform(bytes, path));
@@ -123,4 +125,30 @@ test("missing checksum and tampered details never produce a drug assessment inpu
   const tampered = workerHarness((bytes, path) => path.endsWith("/08.json") ? Buffer.from("{}") : bytes);
   await tampered("init");
   assert.match((await tampered("detail", "tw-082ed017b404f96f7e39")).error, /版本不一致/);
+});
+
+test("network interruption retries the manifest once within a single deadline", async () => {
+  const signals = [];
+  const request = workerHarness(undefined, (path, options) => {
+    if (path !== "/drug-data/manifest.json") return;
+    signals.push(options.signal);
+    if (signals.length === 1) throw new TypeError("network disconnected");
+  });
+  assert.equal((await request("init")).result.counts.products, expectedCount);
+  assert.equal(signals.length, 2);
+  assert.equal(signals[0], signals[1]);
+});
+
+test("manifest retry is bounded and does not apply to missing, throttled or invalid data", async () => {
+  for (const [status, expected] of [[503, 2], [404, 1], [429, 1], [200, 1]]) {
+    let attempts = 0;
+    const request = workerHarness(undefined, () => {
+      attempts++;
+      return new Response("missing", { status });
+    });
+    const init = await request("init");
+    assert.equal(init.result, undefined);
+    assert.match(init.error, status === 200 ? /格式不正確/ : /暫時無法下載/);
+    assert.equal(attempts, expected);
+  }
 });

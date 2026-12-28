@@ -10,8 +10,9 @@ import Resources from '../src/pages/Resources';
 import News from '../src/pages/News';
 import ADeL from '../src/pages/ADeL';
 import Quiz from '../src/pages/Quiz';
+import DrugSearchGuide from '../src/components/DrugSearchGuide';
 
-const pages = { '/learning': Learning, '/editorial-policy': EditorialPolicy, '/tue': TUE,
+const pages = { '/drug-search': DrugSearchGuide, '/learning': Learning, '/editorial-policy': EditorialPolicy, '/tue': TUE,
   '/testing-process': TestingProcess, '/resources': Resources, '/news': News, '/adel': ADeL, '/quiz': Quiz };
 export function staticPage(path) {
   const Page = pages[path];

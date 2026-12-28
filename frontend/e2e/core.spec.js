@@ -50,12 +50,23 @@ test("initial case HTML includes facts and canonical; unknown pages return 404",
   const response = await request.get("/cases/1");
   expect(response.status()).toBe(200);
   const html = await response.text();
-  expect(html).toContain('href="https://antidopingplatform.sportsmedicine.tw/cases/1"');
+  expect(html).toContain('href="https://antidopingplatform.sportsmedicine.tw/cases/1/"');
   expect(html).toContain("已知事實");
   expect(html).toContain("來源");
+  await page.addInitScript(() => {
+    window.sawNoindex = false;
+    new MutationObserver(() => {
+      if (document.querySelector('meta[name="robots"]')?.content.includes("noindex")) window.sawNoindex = true;
+    }).observe(document, { childList: true, subtree: true, attributes: true });
+  });
   await page.goto("/cases/1");
   await expect(page.locator("main h1")).toBeVisible();
-  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /\/cases\/1$/);
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /\/cases\/1\/$/);
+  expect(await page.evaluate(() => window.sawNoindex)).toBe(false);
+  await expect(page.locator('meta[property="og:url"]')).toHaveAttribute("content", "https://antidopingplatform.sportsmedicine.tw/cases/1/");
+  await page.goto("/cases/not-a-real-case-123");
+  await expect(page.getByText("案例不存在", { exact: true })).toBeVisible();
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
   expect((await request.get("/not-a-real-page-123")).status()).toBe(404);
   expect((await request.get("/cases/not-a-real-case-123")).status()).toBe(404);
 });
@@ -65,9 +76,11 @@ test("client navigation keeps title, canonical and social metadata consistent", 
   await expect(page).toHaveTitle('ADEL 官方學習資源 | 乾淨運動從你我開始');
   await page.locator('header a[href="/"]').first().click();
   await expect(page).toHaveTitle('乾淨運動從你我開始 | 運動禁藥案例資料庫');
-  await page.locator('a[href="/learning?role=coach"]').first().click();
+  await page.locator('a[href="/learning/?role=coach"]').first().click();
   await expect(page).toHaveTitle('選手、教練與醫療人員學習路徑 | 乾淨運動從你我開始');
-  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://antidopingplatform.sportsmedicine.tw/learning');
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://antidopingplatform.sportsmedicine.tw/learning/');
+  await expect(page).toHaveURL(/\/learning\/\?role=coach$/);
+  await expect(page.locator('meta[property="og:url"]')).toHaveAttribute("content", "https://antidopingplatform.sportsmedicine.tw/learning/");
   await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', await page.title());
 });
 
@@ -84,3 +97,37 @@ for (const path of ["/", "/tue?tab=tools", "/sources?id=drug:salbutamol", "/quiz
     await testInfo.attach("lab-navigation-not-field-cwv", { body: JSON.stringify(navigation), contentType: "application/json" });
   });
 }
+
+test("in-page case navigation does not inherit list metadata during an API outage", async ({ page }) => {
+  await page.goto("/cases/");
+  const first = page.locator("a.case-result-card").first();
+  await expect(first).toBeVisible();
+  const target = await first.getAttribute("href");
+  expect(target).toMatch(/^\/cases\/[a-zA-Z0-9_-]+\/$/);
+  await page.route("**/api/cases/*", route => route.fulfill({ status: 503, body: "unavailable" }), { times: 1 });
+  await first.click();
+  await expect(page.getByRole("alert")).toContainText("載入案例失敗");
+  const expected = "https://antidopingplatform.sportsmedicine.tw" + target;
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", expected);
+  await expect(page.locator('meta[property="og:url"]')).toHaveAttribute("content", expected);
+  await page.getByRole("button", { name: "重新載入", exact: true }).click();
+  await expect(page.locator("main h1")).toBeVisible();
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", expected);
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "index, follow");
+});
+
+test("directory and legacy URLs resolve in one hop with query parameters intact", async ({ request }) => {
+  for (const [path, destination, status] of [
+    ["/tue?tab=tools", "/tue/?tab=tools", 308],
+    ["/education", "/education/", 308],
+    ["/drug-search", "/drug-search/", 308],
+    ["/cases/135", "/cases/134/", 301],
+    ["/cases/135/", "/cases/134/", 301],
+  ]) {
+    const redirect = await request.get(path, { maxRedirects: 0 });
+    expect(redirect.status()).toBe(status);
+    const url = new URL(redirect.headers().location, redirect.url());
+    expect(url.pathname + url.search).toBe(destination);
+    expect((await request.get(destination, { maxRedirects: 0 })).status()).toBe(200);
+  }
+});
